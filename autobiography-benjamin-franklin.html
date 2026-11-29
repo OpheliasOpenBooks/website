@@ -33,6 +33,14 @@
 #prose .franklin-daily-schedule th[scope=row]{width:28%;color:var(--gold);font-weight:bold}
 #prose .franklin-daily-schedule td strong,#prose .franklin-daily-schedule td em{display:block;margin-bottom:.35em}
 #prose .franklin-daily-schedule td em{color:var(--muted)}
+#prose .almanac-verse{white-space:pre-line;line-height:1.65;padding:0 .5em;font-style:italic}
+#prose .almanac-heading{font:normal 1.15em Georgia,serif;color:var(--gold);text-align:center;margin:1em 0}
+#prose .almanac-note-intro{font-size:.83em;color:var(--muted);border-left:2px solid var(--gold);padding-left:.8em}
+#prose .almanac-editorial-link{margin:1em 0 1.5em;text-align:center}
+#prose .almanac-editorial-link>a{display:inline-block;padding:8px 18px;border:1px solid var(--gold);border-radius:20px;font:italic .8em Georgia,serif;text-decoration:none;color:var(--gold)}
+#prose .almanac-editorial-note{border:1px solid var(--gold);padding:1em;margin-top:1em;text-align:left;font-size:.8em;line-height:1.65}
+#prose .almanac-editorial-note h3{font:normal 1.15em Georgia,serif;color:var(--gold);margin:0 0 .7em}
+#prose .almanac-editorial-note p{margin-bottom:.8em}
 </style>
 </head>
 <body>
@@ -346,6 +354,7 @@ function franklinNarrationChunks(paragraphs,introduction,grammar){
  const questionEnd=/\?[”’"')\]]*\s*$/;
  if(introduction)chunks.push({text:introduction,heading:true});
  for(const paragraph of paragraphs){
+  if(paragraph===almanacNoteMarker)continue;
   if(paragraph===franklinScheduleMarker){
    for(const text of franklinScheduleSpeech())chunks.push({text});
    continue;
@@ -466,6 +475,51 @@ function renderFranklinSchedule(){
  }
  figure.append(table);return figure;
 }
+const almanacNoteIntro='Editorial Note: The available transcription of these two almanac pages does not reliably preserve all the original columns. The readable poems and proverbs are reproduced here; the uncertain calendar and astronomical entries have been omitted.';
+const almanacNoteMarker='[almanac editorial note link]';
+const almanacJuneHeading='June 1736 — thirty days.';
+const almanacJulyHeading='July 1736 — thirty-one days.';
+const almanacJunePoem="Things that are bitter, bitterrer than Gall\nPhysicians say are always physical:\nNow Women's Tongues if into Powder beaten,\nMay in a Potion or a Pill be eaten,\nAnd as there's nought more bitter, I do muse,\nThat Women's Tongues in Physick they ne'er use.\nMy self and others who lead restless Lives,\nWould spare that bitter Member of our Wives.";
+const almanacJulyPoem="Who can charge Ebrio with Thirst of Wealth?\nSee he consumes his Money, Time and Health,\nIn drunken Frolicks which will all confound,\nNeglects his Farm, forgets to till his Ground,\nHis Stock grows less that might be kept with ease;\nIn nought but Guts and Debts he finds Encrease.\nIn Town reels as if he'd shove down each Wall,\nYet Walls must stand, poor Soul, or he must fall.";
+const almanacJuneSayings=["He that can have Patience, can have what he will.","Now I've a sheep and a cow, everybody bids me good morrow.","God helps them that help themselves.","Why does the blind man's wife paint herself."];
+const almanacJulySayings=["None preaches better than the ant, and she says nothing.","The absent are never without fault, nor the present without excuse.","Gifts burst rocks.","If wind blows on you thro' a hole, Make your will and take care of your soul.","The rotten Apple spoils his Companion."];
+function restoreFranklinAlmanac(paged){
+ const caption="Two pages from Poor Richard's Almanac for 1736. Size of original. Reproduced from a copy at the New York Public Library.";
+ const start=paged.findIndex(p=>p.paragraphs.includes(caption)&&p.paragraphs.includes('IV Mon. June hath xxx days.'));
+ if(start<0||start+5>=paged.length)return false;
+ const a=paged.slice(start,start+6).map(p=>p.paragraphs);
+ const flat=p=>p.replace(/\s+/g,' ').trim();
+ // Check the original six-page sequence before making any substitutions.
+ if(a[0].at(-2)!==caption||a[0].at(-1)!=='IV Mon. June hath xxx days.'||
+    a[1].length!==1||flat(a[1][0])!==flat(almanacJunePoem)||
+    a[2].length!==1||!a[2][0].startsWith('1 3 fine weather,')||!a[2][0].endsWith('24 5 St.  John Bap.')||
+    a[3].length!==3||!a[3][0].startsWith('10 Gm 4 36 8 Moon rise')||!a[3][0].endsWith('Moon sets 9 30')||
+    a[3][1]!=='V Mon. July hath xxxi days.'||flat(a[3][2])!==flat(almanacJulyPoem)||
+    a[4].length!==1||!a[4][0].startsWith('1 5 Day short 11 mi.')||!a[4][0].endsWith('24 7 opp.')||
+    !a[5][0].startsWith('Sun Jupiter 10 Cn')||!a[5][0].endsWith('Companion.')||
+    !a[5][1]?.startsWith('I considered my newspaper, also,'))return false;
+ const replacements=[
+  [...a[0].slice(0,-1),almanacNoteIntro,almanacNoteMarker,almanacJuneHeading],
+  [almanacJunePoem,almanacNoteMarker],
+  [...almanacJuneSayings.slice(0,3),almanacNoteMarker],
+  [almanacJuneSayings[3],almanacJulyHeading,almanacJulyPoem,almanacNoteMarker],
+  [...almanacJulySayings.slice(0,3),almanacNoteMarker],
+  [...almanacJulySayings.slice(3),almanacNoteMarker,...a[5].slice(1)]
+ ];
+ replacements.forEach((paragraphs,i)=>{paged[start+i].paragraphs=paragraphs;});
+ return true;
+}
+function renderAlmanacEditorialNote(){
+ const wrap=document.createElement('div');wrap.className='almanac-editorial-link';
+ const link=document.createElement('a');link.href='#almanac-editorial-note';link.textContent='Read the Editorial Note';link.setAttribute('aria-controls','almanac-editorial-note');link.setAttribute('aria-expanded','false');
+ const note=document.createElement('section');note.id='almanac-editorial-note';note.hidden=true;note.className='almanac-editorial-note';note.setAttribute('aria-label','Editorial Note — Poor Richard’s Almanac, 1736');
+ const title=document.createElement('h3');title.textContent='Editorial Note — Poor Richard’s Almanac, 1736';
+ const body=document.createElement('p');body.textContent='The 1916 edition edited by Frank Woodworth Pine reproduces two pages from the June and July 1736 issues of Poor Richard’s Almanac, from a copy at the New York Public Library. In the available electronic transcription, the original columns have become intermingled. We are therefore unable to reproduce all the information accurately. Rather than present misleading or unintelligible text, we have retained the poems and proverbs that can be read with confidence and omitted the unreliable calendar, weather and astronomical tables. Verse line breaks and month headings have been reconstructed for readability. Franklin’s surrounding autobiography remains intact, and the archival transcription is preserved.';
+ const source=document.createElement('a');source.href='https://www.gutenberg.org/ebooks/20203';source.target='_blank';source.rel='noopener noreferrer';source.textContent='Consult the original illustrated 1916 edition at Project Gutenberg';
+ note.append(title,body,source);wrap.append(link,note);
+ link.addEventListener('click',event=>{event.preventDefault();note.hidden=!note.hidden;link.setAttribute('aria-expanded',String(!note.hidden));link.textContent=note.hidden?'Read the Editorial Note':'Close the Editorial Note';});
+ return wrap;
+}
 function franklinVirtueChart(paragraph){
  const border='+----+----+----+----+----+----+----+----+';
  if(!paragraph.startsWith('EAT NOT TO DULLNESS. DRINK NOT TO ELEVATION.')||!paragraph.includes(border))return null;
@@ -496,7 +550,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
+ $('prose').replaceChildren(...page.paragraphs.map(p=>{if(p===almanacNoteMarker)return renderAlmanacEditorialNote();if(p===almanacJunePoem||p===almanacJulyPoem){const el=document.createElement('p');el.className='almanac-verse';el.textContent=p;return el;}if(p===almanacJuneHeading||p===almanacJulyHeading){const el=document.createElement('h3');el.className='almanac-heading';el.textContent=p;return el;}if(p===almanacNoteIntro){const el=document.createElement('p');el.className='almanac-note-intro';el.textContent=p;return el;}if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
@@ -539,6 +593,7 @@ function setupBook(raw){
  }
  // Modern French spelling, applied after pagination to preserve saved page positions.
  for(const page of paged)page.paragraphs=restoreFranklinSchedule(page.paragraphs.map(p=>p.replace(/\bbien venu\b/g,'bienvenue').replace(/\bfac-totum\b/gi,'factotum')));
+ restoreFranklinAlmanac(paged);
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));
  $('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
