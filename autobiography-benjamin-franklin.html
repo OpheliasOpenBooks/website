@@ -374,7 +374,8 @@ function startSpeech(startAt=speechResumeAt){
  const voice=pickVoice();
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((part,i)=>{
-   const spoken=part.text.replace(/\bbienvenue\b/gi,'byan-vuh-new');
+   // Force the long oo sound in improved as one unbroken spoken word.
+   const spoken=part.text.replace(/\bbienvenue\b/gi,'byan-vuh-new').replace(/\bimprov(?:['’]d|ed)\b/gi,word=>franklinCase(word,'improoved'));
    const u=new SpeechSynthesisUtterance(spoken);let ended=false;
    u.__opheliaPauseMs=franklinPauseAfter(part);
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
