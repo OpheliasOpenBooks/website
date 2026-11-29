@@ -976,7 +976,10 @@ function extract(doc){
   items.push({title,author,href,image:image?.getAttribute('src')||'',alt:image?.getAttribute('alt')||title+' illustration',description,genre:genreByPage[href]||'Classic Literature'});
  }
  for(const entry of catalogOnlyBooks){if(!seen.has(entry.href)){seen.add(entry.href);items.push(entry);}}
- return items;
+ // Poe’s individual editions are grouped under his dedicated collection.
+ // Keep their reader files and saved progress intact; only suppress duplicate catalog cards.
+ const collectionMembers=new Set(['tales-edgar-allan-poe.html','tales-of-the-grotesque-and-arabesque.html']);
+ return items.filter(book=>!collectionMembers.has(book.href));
 }
 function readProgress(book){
  const key=progressByPage[book.href];
