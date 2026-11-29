@@ -287,6 +287,8 @@ function franklinCase(word,replacement){
 }
 function normalizeFranklinSpeech(paragraph){
  return paragraph
+  // Historical abbreviation for memorandum, not a degree symbol.
+  .replace(/\bMem[°º]\.(?=\s+Thus far was written\b)/gi,'Memorandum.')
   // Printing term pi (disordered type) is pronounced like pie, not the letters P I.
   .replace(/(\breduced\s+to\s+)pi\b/gi,'$1pie')
   // Old Style double dating: February 1726/7 is February 1727 in modern year numbering.
