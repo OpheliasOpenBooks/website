@@ -1188,7 +1188,7 @@ partially require its aid. As our predominant character is 8, we will
 commence by assuming it as the e of the natural alphabet. To verify
 the supposition, let us observe if the 8 be seen often in couples--for
 e is doubled with great frequency in English--in such words, for
-example, as ‘meet,’ ‘.fleet,’ ‘speed,’ ‘seen,’ been,’ ‘agree,’ &c. In
+example, as ‘meet,’ ‘fleet,’ ‘speed,’ ‘seen,’ ‘been,’ ‘agree,’ et cetera. In
 the present instance we see it doubled no less than five times, although
 the cryptograph is brief.
 
