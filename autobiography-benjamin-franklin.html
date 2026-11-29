@@ -447,7 +447,7 @@ function setupBook(raw){
   state.footnoteFreePagination=1;
  }
  // Modern French spelling, applied after pagination to preserve saved page positions.
- for(const page of paged)page.paragraphs=page.paragraphs.map(p=>p.replace(/\bbien venu\b/g,'bienvenue'));
+ for(const page of paged)page.paragraphs=page.paragraphs.map(p=>p.replace(/\bbien venu\b/g,'bienvenue').replace(/\bfac-totum\b/gi,'factotum'));
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));
  $('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
