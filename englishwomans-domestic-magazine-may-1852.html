@@ -179,7 +179,8 @@ function startSpeech(startAt=speechResumeAt){
  const voice=pickVoice();
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((t,i)=>{
-   const u=new SpeechSynthesisUtterance(t);let ended=false;
+   const spoken=t.replace(/\blead(?= compound\b)/gi,'led');
+   const u=new SpeechSynthesisUtterance(spoken);let ended=false;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
    if(t==='The End.')u.__opheliaPauseMs=2000;else if(extractHeadings.has(t))u.__opheliaPauseMs=850;
