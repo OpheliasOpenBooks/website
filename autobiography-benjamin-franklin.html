@@ -287,6 +287,8 @@ function franklinCase(word,replacement){
 }
 function normalizeFranklinSpeech(paragraph){
  return paragraph
+  // Old Style double dating: February 1726/7 is February 1727 in modern year numbering.
+  .replace(/\bFebruary,\s*1726\/7\b/g,'February, seventeen twenty-seven')
   .replace(/\b(two quarto volumes,\s*)MS\.(?=\s*,\s*of his own poetry\b)/gi,'$1in manuscript')
   .replace(/\b1810\.\s*(?:--+|[—–])\s*Griffin\./g,'1810. Griffin.')
   .replace(/(\bwhen\s+I\s+could\s+not\s+)read\b/gi,'$1reed')
