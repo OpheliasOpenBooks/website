@@ -335,10 +335,8 @@ function franklinNarrationChunks(paragraphs,introduction,grammar){
     prev.text+=' '+text;
    }else batch.push({text});
   }
-  for(const part of batch){
-   // Isolate the French word so a French device voice can pronounce it naturally.
-   for(const text of part.text.split(/(\bbienvenue\b)/i).filter(x=>x.trim()))chunks.push(text.toLowerCase()==='bienvenue'?{text,lang:'fr-FR'}:{...part,text:text.trim()});
-  }
+  // Keep the French word in the same English utterance and selected narrator.
+  chunks.push(...batch);
  }
  return chunks;
 }
@@ -372,10 +370,10 @@ function startSpeech(startAt=speechResumeAt){
  const voice=pickVoice();
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((part,i)=>{
-   const frenchVoice=part.lang==='fr-FR'?voiceList.find(v=>/^fr-FR/i.test(v.lang))||voiceList.find(v=>/^fr/i.test(v.lang)):null;
-   const u=new SpeechSynthesisUtterance(part.lang==='fr-FR'&&!frenchVoice?'byan vuh new':part.text);let ended=false;
-   u.__opheliaPauseMs=part.lang==='fr-FR'?0:franklinPauseAfter(part);
-   const selectedVoice=frenchVoice||voice;u.lang=selectedVoice?.lang||'en-GB';if(selectedVoice)u.voice=selectedVoice;
+   const spoken=part.text.replace(/\bbienvenue\b/gi,'byan-vuh-new');
+   const u=new SpeechSynthesisUtterance(spoken);let ended=false;
+   u.__opheliaPauseMs=franklinPauseAfter(part);
+   u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
      started=true;utterance=u;speechCursor=startAt+i;clearTimeout(startTimer);
