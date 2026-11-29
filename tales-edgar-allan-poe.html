@@ -182,7 +182,8 @@ function goldBugSpeech(page){
   if(cipherKind(p)==='message'){flush();out.push('A cryptogram appears here in the original text.');}
   else if(cipherKind(p)==='frequency'){flush();out.push('The frequency table continues, showing the number of occurrences of each symbol.');}
   else if(cipherKind(p)==='key'){flush();out.push('A table of the deciphered symbols and their corresponding letters appears here in the original text.');}
-  else prose.push(p);
+  // Read the cipher sequence as three distinct characters, not a number or footnote.
+  else prose.push(p.replace(/;48\b/g,' semicolon, four, eight'));
  }
  flush();return out;
 }
