@@ -499,8 +499,8 @@ function restoreFranklinAlmanac(paged){
     !a[5][0].startsWith('Sun Jupiter 10 Cn')||!a[5][0].endsWith('Companion.')||
     !a[5][1]?.startsWith('I considered my newspaper, also,'))return false;
  const replacements=[
-  [...a[0].slice(0,-1),almanacNoteIntro,almanacNoteMarker,almanacJuneHeading],
-  [almanacJunePoem,almanacNoteMarker],
+  [...a[0].slice(0,-2)],
+  [caption,almanacNoteIntro,almanacNoteMarker,almanacJuneHeading,almanacJunePoem],
   [...almanacJuneSayings.slice(0,3),almanacNoteMarker],
   [almanacJuneSayings[3],almanacJulyHeading,almanacJulyPoem,almanacNoteMarker],
   [...almanacJulySayings.slice(0,3),almanacNoteMarker],
