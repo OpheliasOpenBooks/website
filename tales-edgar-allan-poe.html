@@ -199,7 +199,10 @@ function startSpeech(startAt=speechResumeAt){
  const voice=pickVoice();
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((t,i)=>{
-   const u=new SpeechSynthesisUtterance(t);let ended=false;
+   // Jupiter’s historical dialect: pronounce ob as the word “of”, never as initials.
+   // Speech only; the printed text, page divisions and bookmarks are unchanged.
+   const spoken=current.section===0?t.replace(/\bob\b/gi,word=>word[0]==='O'?'Of':'of'):t;
+   const u=new SpeechSynthesisUtterance(spoken);let ended=false;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
    if(pauseAfterIndices.has(startAt+i))u.__opheliaPauseMs=1200;
