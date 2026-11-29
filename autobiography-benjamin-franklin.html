@@ -296,8 +296,8 @@ function normalizeFranklinSpeech(paragraph){
   .replace(/(\b(?:Mr\.?|Mrs\.?|Miss|John|Deborah)\s+)Read\b/g,'$1Reed')
   // Speech-only syllable cue: transcribed has the long I of scribe.
   .replace(/\btranscrib(?:['’]d|ed)\s+it\b/gi,word=>franklinCase(word,'tran-scribed it'))
-  // Speech-only pronunciation: improved rhymes with moved, with a long oo.
-  .replace(/\bimprov(?:['’]d|ed)\b/gi,word=>franklinCase(word,'im-prooved'))
+  // Use the complete modern word to avoid the voice separating it into "I'm proved".
+  .replace(/\bimprov(?:['’]d|ed)\b/gi,word=>franklinCase(word,'improved'))
   // Modernize the archaic occupation spelling for speech only.
   .replace(/\bsope(?=-boiler\b)/gi,word=>franklinCase(word,'soap'))
   // Exact word matches only; never change possessives or unrelated words.
