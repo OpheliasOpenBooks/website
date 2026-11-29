@@ -103,6 +103,37 @@ function paginate(sections){
  });
  return out;
 }
+// The archival source stays intact; remove identified footnotes from reader pages
+// after pagination, so all remaining prose keeps its original page boundaries.
+function withoutFootnotes(text,section){
+ if(section===0)return text; // Poe's cipher contains meaningful asterisks.
+ let clean=text.replace(/\s*(?:\(\*\d*\)|\{\*\d+\}|\[\*\d+\])/g,'');
+ if(section===4)clean=clean.replace(/(other men)\s*\*\s*(have thought thus)/g,'$1 $2');
+ if(section===9)clean=clean.replace(/(floating in the Seine,)\s*\*\s*(near the shore)/g,'$1 $2');
+ return clean;
+}
+function omitFootnotePages(oldPages){
+ const cleanPages=[],oldToNew=[];
+ let removedNotes=0,removedMarkers=0;
+ for(const page of oldPages){
+   const paragraphs=[];
+   for(const p of page.paragraphs){
+     const note=(page.section===4&&/^\* Watson, Dr\. Percival, Spallanzani,/.test(p))||
+       (page.section===8&&/^\(\*\) Rousseau--Nouvelle Heloise\./.test(p))||
+       (page.section===9&&(p==='Footnotes--Marie Rogêt'||/^\(\*\d+\)\s/.test(p)))||
+       (page.section===11&&/^\{\*1\} The "Hortulus Animae/.test(p));
+     if(note){removedNotes++;continue;}
+     const clean=withoutFootnotes(p,page.section);if(clean!==p)removedMarkers++;
+     if(clean.trim())paragraphs.push(clean);
+   }
+   if(paragraphs.length){
+     oldToNew.push(cleanPages.length);
+     const epigraph=page.epigraph?{...page.epigraph,attribution:withoutFootnotes(page.epigraph.attribution,page.section)}:null;
+     cleanPages.push({...page,paragraphs,epigraph});
+   }else oldToNew.push(Math.max(0,cleanPages.length-1));
+ }
+ return {pages:cleanPages,oldToNew,removedNotes,removedMarkers};
+}
 function stop(){window.OpheliaNarration?.clearReading?.();
  speechToken++;clearTimeout(startTimer);if('speechSynthesis' in window)window.speechSynthesis.cancel();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
@@ -325,7 +356,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('bookmark').textContent=state.bookmark===state.page?'♥ Bookmarked':'♡ Bookmark this page';$('bookmarkhint').textContent=state.bookmark>=0?'Saved bookmark: page '+(state.bookmark+1):'No bookmark set';
  if(!isFirstRender)document.querySelector('.book').scrollIntoView({behavior:'instant',block:'start'});
 }
-function setupBook(raw){let parsed=parseText(raw);let paged=paginate(parsed);if(parsed.length!==12||paged.length<100)throw Error('Tales appears incomplete. All twelve stories are required.');segments=parsed;pages=paged;
+function setupBook(raw){let parsed=parseText(raw);const oldPages=paginate(parsed);const cleaned=omitFootnotePages(oldPages);let paged=cleaned.pages;if(parsed.length!==12||paged.length<100)throw Error('Tales appears incomplete. All twelve stories are required.');
+ // Migrate existing saved page and bookmark once, including removed note-only pages.
+ if(state.footnoteLayout!==1){
+   const mapIndex=index=>cleaned.oldToNew[Math.max(0,Math.min(index,oldPages.length-1))]??0;
+   state.page=mapIndex(state.page);if(state.bookmark>=0)state.bookmark=mapIndex(state.bookmark);
+   state.footnoteLayout=1;
+ }
+ segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));$('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
  $('section').disabled=$('page').disabled=$('play').disabled=false;state.page=Math.max(0,Math.min(state.page,pages.length-1));$('loadbox').classList.add('hidden');render();save();note('All twelve tales are ready. Press Read aloud to begin.');
 }
