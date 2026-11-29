@@ -248,7 +248,7 @@ function startSpeech(startAt=speechResumeAt){
  speechQueue=chunks.map((t,i)=>{
    // Jupiter’s historical dialect: pronounce ob as the word “of”, never as initials.
    // Speech only; the printed text, page divisions and bookmarks are unchanged.
-   const spoken=(current.section===0?t.replace(/\bob\b/gi,word=>word[0]==='O'?'Of':'of'):t).replace(/\bJup\b/gi,'Joope').replace(/\bjis\b/gi,word=>word[0]==='J'?'Juz':'juz');
+   const spoken=(current.section===0?t.replace(/\bob\b/gi,word=>word[0]==='O'?'Of':'of'):t).replace(/\bJup\b/gi,'Joope').replace(/\bjis\b/gi,word=>word[0]==='J'?'Juz':'juz').replace(/\bbas[\s-]+relief\b/gi,'bah relief');
    const u=new SpeechSynthesisUtterance(spoken);let ended=false;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
