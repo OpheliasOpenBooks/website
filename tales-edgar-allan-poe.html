@@ -10,6 +10,7 @@
 @media(max-width:1130px){.home{position:static;display:inline-block;margin:12px 0 0 20px}.shell{padding-top:10px}}@media(max-width:780px){.shell{padding:14px 12px 40px}.reading-layout{grid-template-columns:1fr}.reader-controls{grid-row:2;position:static;max-height:none}.content{padding:24px 19px}.book-heading{padding:22px 12px}.book-heading h1{font-size:29px}figure{margin:0 12px}.pagecount{margin:10px 0}#prose{font-size:var(--text-size,20px)}.footer-nav{padding:12px}}
 #story-figure{background:#f4edda;border-radius:3px;padding:8px}#story-figure img{max-height:520px;width:100%;object-fit:contain}#story-figure figcaption{margin:10px 0 2px}
 #story-figure img{max-height:480px;width:100%;object-fit:contain;background:#f4edda}#story-figure{background:#f4edda;padding:6px;border-radius:3px}
+#prose .poe-epigraph{max-width:38em;margin:8px auto 22px;padding:18px 22px 14px;border-block:1px solid var(--line);font-style:italic;text-align:center;color:inherit}#prose .poe-epigraph blockquote{margin:0;white-space:pre-line;text-align:center;font:inherit}#prose .poe-epigraph blockquote.prose-quote{text-align:left}#prose .poe-epigraph blockquote+blockquote{margin-top:12px}#prose .poe-epigraph figcaption{margin-top:12px;text-align:right;font:italic .82em/1.5 Georgia,serif;color:inherit}#prose .poe-literary-note{margin:0 auto 28px;text-align:center}#prose .poe-literary-note summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--gold);border-radius:24px;padding:8px 15px;font:italic .78em/1.5 Georgia,serif;color:inherit}#prose .poe-literary-note summary::-webkit-details-marker{display:none}#prose .poe-literary-note summary:hover{text-decoration:underline}#prose .poe-note-body{max-width:38em;margin:13px auto 0;font:italic .8em/1.6 Georgia,serif;text-align:left}#prose .poe-note-body a{color:inherit}#prose .poe-subtitle{text-align:center;font-size:.8em;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -58,6 +59,10 @@ let initialRender=true;
 let segments=[],pages=[],voiceList=[],speechToken=0, speaking=false,paused=false, speechQueue=[],speechCursor=0,speechResumeAt=0,pageSpeechDone=false,startTimer=null,utterance=null;
 const note=text=>{$('message').textContent=text};
 const roman=s=>s.toUpperCase();
+// Opening quotation metadata is separate from the historical text and pagination.
+const poeEpigraphs={"0":{"start":0,"end":3,"credit":"All in the Wrong","verse":true},"3":{"start":0,"end":2,"credit":"Bishop Hall","verse":true},"4":{"start":0,"end":2,"credit":"De Beranger","verse":true},"5":{"start":0,"end":2,"credit":"Joseph Glanville"},"6":{"start":0,"end":2,"credit":"Sophocles"},"7":{"start":0,"end":2,"credit":"Euripides"},"8":{"start":0,"end":2,"credit":"Sir Thomas Browne"},"9":{"start":1,"end":4,"credit":"Novalis"},"10":{"start":0,"end":2,"credit":"Seneca"},"11":{"start":0,"end":2,"credit":"La Bruyere"}};
+const poeLiteraryNotes={"0":{"title":"Literary Note · All in the Wrong","body":"An epigraph is a quotation placed at the beginning of a literary work. Poe attributes these lines to All in the Wrong, Arthur Murphy’s comedy of 1761. However, Poe scholar Thomas Ollive Mabbott notes that no matching passage occurs in the play. The verses may be Poe’s own invention. The reference to dancing madness foreshadows the mystery surrounding Legrand’s behaviour. Poe’s original attribution is preserved here.","url":"https://www.eapoe.org/works/mabbott/tom1p077.htm","source":"Read Mabbott’s scholarly note at the Edgar Allan Poe Society of Baltimore"},"3":{"title":"Literary Note · Bishop Hall’s Satires","body":"Poe attributes this comic verse to Bishop Joseph Hall’s satires. The quotation sets a satirical tone for Lionizing, a tale about fashionable acclaim and exaggerated reputation. The attribution is retained as it appears in Poe’s 1845 Tales.","url":"https://www.eapoe.org/works/tales/lione.htm","source":"Read the 1845 text at the Edgar Allan Poe Society of Baltimore"},"5":{"title":"Literary Note · Joseph Glanville","body":"The quotation alludes to Joseph Glanvill’s philosophical writings. A passage in his Essays on Several Important Subjects in Philosophy and Religion, published in 1676, has been identified as its source. Poe’s version differs from the earlier wording; we retain his attribution and spelling.","url":"https://eapoe.org/WORKS/stedwood/sw0422.htm","source":"Read the historical editors’ notes at the Edgar Allan Poe Society of Baltimore"},"10":{"title":"Literary Note · Seneca","body":"The Latin motto means, roughly, that nothing is more hateful to wisdom than excessive cleverness. Poe attributes it to Seneca. The contrast between genuine insight and over-clever reasoning is particularly fitting for this detective tale.","url":"https://www.eapoe.org/papers/psbbooks/pb20061i.htm","source":"Read the scholarly discussion at the Edgar Allan Poe Society of Baltimore"}};
+function cleanEpigraph(text){return text.replace(/_/g,'').trim();}
 function parseText(raw){
  const t=raw.replace(/\r\n?/g,'\n').replace(/\u00ad/g,'');
  const heading=/^STORY (\d{1,2})--([^\n]+)$/gm;
@@ -69,18 +74,20 @@ function parseText(raw){
  for(let i=0;i<matches.length;i++){
   const m=matches[i],next=matches[i+1];
   const body=t.slice(m.index+m[0].length,next?next.index:t.length);
-  const paragraphs=body.trim().split(/\n\s*\n+/)
-    .map(p=>p.replace(/\n\s*/g,' ').replace(/\s{2,}/g,' ').trim()).filter(Boolean);
+  const rawParagraphs=body.trim().split(/\n\s*\n+/);
+  const paragraphs=rawParagraphs.map(p=>p.replace(/\n\s*/g,' ').replace(/\s{2,}/g,' ').trim()).filter(Boolean);
   if(!paragraphs.length)throw Error('Story '+m[1]+' is empty.');
-  sections.push({name:m[2],paragraphs});
+  const spec=poeEpigraphs[i];
+  const epigraph=spec&&paragraphs[spec.end-1]?.includes(spec.credit)?{...spec,quotes:rawParagraphs.slice(spec.start,spec.end-1).map(p=>cleanEpigraph(p).replace(/^[ \t]+/gm,'').replace(/\n\s*/g,spec.verse?'\n':' ')),attribution:cleanEpigraph(paragraphs[spec.end-1]).replace(/^--\s*/,'— ').replace(/^—\s*/,'— ')}:null;
+  sections.push({name:m[2],paragraphs,epigraph});
  }
  return sections;
 }
 function paginate(sections){
  const out=[];
  sections.forEach((part,section)=>{
-  let page=[];let words=0;
-  function push(){if(page.length){out.push({section,sectionName:part.name,paragraphs:page});page=[];words=0}}
+  let page=[];let words=0;let first=true;
+  function push(){if(page.length){const epigraph=first&&part.epigraph&&page.length>=part.epigraph.end?part.epigraph:null;out.push({section,sectionName:part.name,paragraphs:page,epigraph});first=false;page=[];words=0}}
   part.paragraphs.forEach(par=>{
    const n=(par.match(/\S+/g)||[]).length;
    if(words+n>355&&page.length)push();
@@ -172,7 +179,19 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const current=pages[state.page];
+ const epi=current.epigraph;
+ let spokenParts=[],pauseAfterIndices=new Set();
+ if(epi){
+   const subtitle=current.paragraphs.slice(0,epi.start).join(' ');
+   if(subtitle)spokenParts.push(...speechChunks(subtitle));
+   spokenParts.push(...speechChunks(epi.quotes.join(' ')),...speechChunks(epi.attribution.replace(/^—\s*/,'')));
+   if(spokenParts.length)pauseAfterIndices.add(spokenParts.length-1);
+   const literaryNote=poeLiteraryNotes[current.section];
+   if(literaryNote){spokenParts.push(...speechChunks(literaryNote.title.replace(' · ',': ')+'. '+literaryNote.body));pauseAfterIndices.add(spokenParts.length-1);}
+   spokenParts.push(...speechChunks(current.paragraphs.slice(epi.end).join(' ')));
+ }else spokenParts=speechChunks(getText());
+ const chunks=spokenParts.slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;
@@ -183,6 +202,7 @@ function startSpeech(startAt=speechResumeAt){
    const u=new SpeechSynthesisUtterance(t);let ended=false;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
+   if(pauseAfterIndices.has(startAt+i))u.__opheliaPauseMs=1200;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
      started=true;utterance=u;speechCursor=startAt+i;clearTimeout(startTimer);
      note('Reading page '+(state.page+1)+' of '+pages.length+'…');updatePlay();};
@@ -211,7 +231,18 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;return el}));
+ const prose=$('prose'),epigraph=page.epigraph;
+ const para=p=>{const el=document.createElement('p');el.textContent=p;return el;};
+ if(!epigraph)prose.replaceChildren(...page.paragraphs.map(para));
+ else{
+   const subtitle=page.paragraphs.slice(0,epigraph.start).map(p=>{const el=para(p);el.className='poe-subtitle';return el;});
+   const figure=document.createElement('figure');figure.className='poe-epigraph';
+   for(const q of epigraph.quotes){const quote=document.createElement('blockquote');if(!epigraph.verse)quote.className='prose-quote';quote.textContent=q;figure.append(quote);}
+   const credit=document.createElement('figcaption');credit.textContent=epigraph.attribution;figure.append(credit);
+   const nodes=[...subtitle,figure];const literaryNote=poeLiteraryNotes[page.section];
+   if(literaryNote){const details=document.createElement('details');details.className='poe-literary-note';const label=document.createElement('summary');label.textContent='❧ '+literaryNote.title;const body=document.createElement('div');body.className='poe-note-body';body.append(document.createTextNode(literaryNote.body+' '));const link=document.createElement('a');link.href=literaryNote.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=literaryNote.source;body.append(document.createElement('br'),link);details.append(label,body);nodes.push(details);}
+   prose.replaceChildren(...nodes,...page.paragraphs.slice(epigraph.end).map(para));
+ }
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
