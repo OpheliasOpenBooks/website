@@ -287,6 +287,8 @@ function franklinCase(word,replacement){
 }
 function normalizeFranklinSpeech(paragraph){
  return paragraph
+  // Printing term pi (disordered type) is pronounced like pie, not the letters P I.
+  .replace(/(\breduced\s+to\s+)pi\b/gi,'$1pie')
   // Old Style double dating: February 1726/7 is February 1727 in modern year numbering.
   .replace(/\bFebruary,\s*1726\/7\b/g,'February, seventeen twenty-seven')
   .replace(/\b(two quarto volumes,\s*)MS\.(?=\s*,\s*of his own poetry\b)/gi,'$1in manuscript')
