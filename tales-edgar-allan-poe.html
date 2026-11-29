@@ -11,6 +11,7 @@
 #story-figure{background:#f4edda;border-radius:3px;padding:8px}#story-figure img{max-height:520px;width:100%;object-fit:contain}#story-figure figcaption{margin:10px 0 2px}
 #story-figure img{max-height:480px;width:100%;object-fit:contain;background:#f4edda}#story-figure{background:#f4edda;padding:6px;border-radius:3px}
 #prose .poe-epigraph{max-width:38em;margin:8px auto 22px;padding:18px 22px 14px;border-block:1px solid var(--line);font-style:italic;text-align:center;color:inherit}#prose .poe-epigraph blockquote{margin:0;white-space:pre-line;text-align:center;font:inherit}#prose .poe-epigraph blockquote.prose-quote{text-align:left}#prose .poe-epigraph blockquote+blockquote{margin-top:12px}#prose .poe-epigraph figcaption{margin-top:12px;text-align:right;font:italic .82em/1.5 Georgia,serif;color:inherit}#prose .poe-literary-note{margin:0 auto 28px;text-align:center}#prose .poe-literary-note summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--gold);border-radius:24px;padding:8px 15px;font:italic .78em/1.5 Georgia,serif;color:inherit}#prose .poe-literary-note summary::-webkit-details-marker{display:none}#prose .poe-literary-note summary:hover{text-decoration:underline}#prose .poe-note-body{max-width:38em;margin:13px auto 0;font:italic .8em/1.6 Georgia,serif;text-align:left}#prose .poe-note-body a{color:inherit}#prose .poe-subtitle{text-align:center;font-size:.8em;letter-spacing:.06em}
+#prose .poe-cipher{margin:18px auto 20px;padding:20px 16px;border:4px double var(--gold);border-radius:4px;text-align:center;background:rgba(150,112,57,.06)}#prose .poe-cipher figcaption{font:italic .78em/1.5 Georgia,serif;color:inherit;margin:0 0 12px}#prose .poe-cipher pre{font:normal clamp(12px,2.4vw,17px)/1.85 "Courier New",monospace;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit}#prose .poe-cipher table{border-collapse:collapse;margin:0 auto;font-size:.85em}#prose .poe-cipher th,#prose .poe-cipher td{padding:4px 15px;border-bottom:1px solid var(--line);text-align:center}#prose .po-cipher-example{font-family:"Courier New",monospace;text-align:center;overflow-wrap:anywhere}#prose .poe-cipher .poe-literary-note{margin:15px 0 0}
 </style>
 </head>
 <body>
@@ -171,6 +172,37 @@ function finishPage(token){
  if(state.autoTurn&&state.page<pages.length-1){state.page++;save();render();startSpeech(0);}
  else if(state.page===pages.length-1)note('You have finished Tales.');
 }
+// The Gold-Bug: preserve the printed cipher and analytical examples.
+const cipherExamples=new Set(['t eeth.','t ee,','the tree;4(‡?34 the,','the tree thr‡?3h the.','the tree thr...h the,','83(88, or egree,',';46(;88.','53‡‡†.','good,']);
+function cipherKind(p){if(p.startsWith('“53‡‡†305')&&p.endsWith('188;‡?;”'))return 'message';if(p.startsWith('; “ 26. 4 “ 19.'))return 'frequency';if(p.startsWith('5 represents a † “ d 8 “ e'))return 'key';return cipherExamples.has(p)?'example':null;}
+function goldBugSpeech(page){
+ const out=[];let prose=[];
+ const flush=()=>{if(prose.length){out.push(...speechChunks(prose.join(' ')));prose=[];}};
+ for(const p of page.paragraphs){
+  if(cipherKind(p)==='message'){flush();out.push('A cryptogram appears here in the original text.');}
+  else if(cipherKind(p)==='frequency'){flush();out.push('The frequency table continues, showing the number of occurrences of each symbol.');}
+  else if(cipherKind(p)==='key'){flush();out.push('A table of the deciphered symbols and their corresponding letters appears here in the original text.');}
+  else prose.push(p);
+ }
+ flush();return out;
+}
+function goldBugParagraph(p){
+ const kind=cipherKind(p);
+ if(!kind||kind==='example'){const el=document.createElement('p');el.textContent=p;if(kind)el.className='po-cipher-example';return el;}
+ const figure=document.createElement('figure');figure.className='poe-cipher';const caption=document.createElement('figcaption');
+ caption.textContent=kind==='message'?'The cryptogram as transcribed in our source':kind==='frequency'?'Frequency table (continued)':'Legrand’s deciphering key';figure.append(caption);
+ if(kind==='message'){
+  const pre=document.createElement('pre');pre.textContent=p.split(' ').join('\n');figure.append(pre);
+  const details=document.createElement('details');details.className='poe-literary-note';const summary=document.createElement('summary');summary.textContent='❧ Literary Note · The Cryptogram';const body=document.createElement('div');body.className='poe-note-body';body.textContent='Poe presents a secret message made of digits and symbols, with no spaces between its words. The detective method used to unravel it is called frequency analysis. The lines that follow include a frequency table, partial deciphering examples, and a key. They are part of the story, not stray printing marks. The solution is left for Poe to reveal in his own narrative. ';
+  const link=document.createElement('a');link.href='https://www.eapoe.org/works/tales/goldbgd.htm';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Compare the historical edition';body.append(link);details.append(summary,body);figure.append(details);
+ }else{
+  const table=document.createElement('table');const head=table.createTHead().insertRow();for(const label of ['Character',kind==='frequency'?'Occurrences':'Letter']){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}const tbody=table.createTBody();
+  const rows=kind==='frequency'?[...p.matchAll(/([^“]+?)\s*“\s*(\d+)\./g)].map(m=>[m[1].trim(),m[2]]):[...p.matchAll(/(\S+)\s+(?:represents|“)\s+([a-z])(?=\s|$)/g)].map(m=>[m[1],m[2]]);
+  for(const values of rows){const tr=tbody.insertRow();for(const v of values)tr.insertCell().textContent=v;}
+  if(rows.length!==(kind==='frequency'?13:10)){const pre=document.createElement('pre');pre.textContent=p;figure.append(pre);}else figure.append(table);
+ }
+ return figure;
+}
 function startSpeech(startAt=speechResumeAt){
  if(!soundOn){note('Sound is off. Select Sound on before starting narration.');return;}
  if(!pages.length)return;
@@ -190,7 +222,7 @@ function startSpeech(startAt=speechResumeAt){
    const literaryNote=poeLiteraryNotes[current.section];
    if(literaryNote){spokenParts.push(...speechChunks(literaryNote.title.replace(' · ',': ')+'. '+literaryNote.body));pauseAfterIndices.add(spokenParts.length-1);}
    spokenParts.push(...speechChunks(current.paragraphs.slice(epi.end).join(' ')));
- }else spokenParts=speechChunks(getText());
+ }else spokenParts=current.section===0?goldBugSpeech(current):speechChunks(getText());
  const chunks=spokenParts.slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
@@ -236,7 +268,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  const prose=$('prose'),epigraph=page.epigraph;
  const para=p=>{const el=document.createElement('p');el.textContent=p;return el;};
- if(!epigraph)prose.replaceChildren(...page.paragraphs.map(para));
+ if(!epigraph)prose.replaceChildren(...page.paragraphs.map(page.section===0?goldBugParagraph:para));
  else{
    const subtitle=page.paragraphs.slice(0,epigraph.start).map(p=>{const el=para(p);el.className='poe-subtitle';return el;});
    const figure=document.createElement('figure');figure.className='poe-epigraph';
