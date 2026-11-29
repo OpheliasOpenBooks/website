@@ -27,6 +27,12 @@
 #prose .franklin-virtue-chart th[scope=row]{text-align:left;font-weight:normal}
 #prose .franklin-virtue-chart td{font-size:1.12em;letter-spacing:.12em}
 #prose .franklin-virtue-chart figcaption{color:var(--muted);font:italic .72em/1.5 Georgia,serif;margin-top:10px}
+#prose .franklin-daily-schedule table{min-width:0;text-align:left;font-size:.85em}
+#prose .franklin-daily-schedule td{white-space:normal;letter-spacing:normal;font-size:1em;vertical-align:top}
+#prose .franklin-daily-schedule th{white-space:normal;vertical-align:top}
+#prose .franklin-daily-schedule th[scope=row]{width:28%;color:var(--gold);font-weight:bold}
+#prose .franklin-daily-schedule td strong,#prose .franklin-daily-schedule td em{display:block;margin-bottom:.35em}
+#prose .franklin-daily-schedule td em{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -340,6 +346,10 @@ function franklinNarrationChunks(paragraphs,introduction,grammar){
  const questionEnd=/\?[”’"')\]]*\s*$/;
  if(introduction)chunks.push({text:introduction,heading:true});
  for(const paragraph of paragraphs){
+  if(paragraph===franklinScheduleMarker){
+   for(const text of franklinScheduleSpeech())chunks.push({text});
+   continue;
+  }
   const chart=franklinVirtueChart(paragraph);
   const spokenParagraph=chart?'Eat not to dullness. Drink not to elevation. The accompanying weekly chart shows faults marked against each virtue, with a dot for each recorded fault.':normalizeFranklinSpeech(paragraph);
   const pieces=grammar(spokenParagraph);
@@ -416,6 +426,46 @@ function togglePlay(){
  updatePlay();
 }
 function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.max(0,Math.min(p,pages.length-1));save();render();}
+const franklinScheduleMarker='The twenty-four hours of a natural day — daily schedule';
+const franklinScheduleSource=[
+ "{ 5} Rise, wash, and address { 6} Powerful Goodness! The Morning. { } Contrive day's Question. What good { } business, and take the shall I do this day? { } resolution of the day; { 7} prosecute the present { } study, and breakfast.",
+ "8} 9} Work. 10} 11}",
+ "Noon. {12} Read, or overlook my { 1} accounts, and dine.",
+ "2} 3} Work. 4} 5} Evening. { 6} Put things in their Question. What good { 7} places. Supper. Music have I done to-day? { 8} or diversion, or conversation. { 9} Examination of { } the day.",
+ "Night. {10} Sleep. {11} {12} { 1} { 2} { 3} { 4}"
+];
+const franklinSchedule=[
+ {period:'Morning',hours:'5–8 a.m.',spokenHours:'Five to eight in the morning.',question:'What good shall I do this day?',activity:"Rise, wash, and address Powerful Goodness! Contrive day's business, and take the resolution of the day; prosecute the present study, and breakfast."},
+ {period:'',hours:'8 a.m.–noon',spokenHours:'Eight in the morning to noon.',activity:'Work.'},
+ {period:'Noon',hours:'12–2 p.m.',spokenHours:'Noon to two in the afternoon.',activity:'Read, or overlook my accounts, and dine.'},
+ {period:'',hours:'2–6 p.m.',spokenHours:'Two to six in the afternoon.',activity:'Work.'},
+ {period:'Evening',hours:'6–10 p.m.',spokenHours:'Six to ten in the evening.',question:'What good have I done to-day?',activity:'Put things in their places. Supper. Music or diversion, or conversation. Examination of the day.'},
+ {period:'Night',hours:'10 p.m.–5 a.m.',spokenHours:'Ten at night to five in the morning.',activity:'Sleep.'}
+];
+function restoreFranklinSchedule(paragraphs){
+ const i=paragraphs.findIndex((p,index)=>p===franklinScheduleSource[0]&&franklinScheduleSource.every((part,j)=>paragraphs[index+j]===part));
+ if(i<0)return paragraphs;
+ return [...paragraphs.slice(0,i),franklinScheduleMarker,...paragraphs.slice(i+franklinScheduleSource.length)];
+}
+function franklinScheduleSpeech(){
+ return franklinSchedule.map(row=>[row.spokenHours,row.question,row.activity].filter(Boolean).join(' '));
+}
+function renderFranklinSchedule(){
+ const figure=document.createElement('figure');figure.className='franklin-virtue-chart franklin-daily-schedule';
+ const table=document.createElement('table');
+ const caption=table.createCaption();caption.textContent='The twenty-four hours of a natural day';
+ const header=table.createTHead().insertRow();
+ for(const name of ['Hours','Employment']){const th=document.createElement('th');th.scope='col';th.textContent=name;header.append(th);}
+ const body=table.createTBody();
+ for(const row of franklinSchedule){
+  const tr=body.insertRow();const th=document.createElement('th');th.scope='row';th.textContent=row.hours;tr.append(th);
+  const td=tr.insertCell();
+  if(row.period){const title=document.createElement('strong');title.textContent=row.period;td.append(title);}
+  if(row.question){const question=document.createElement('em');question.textContent='Question. '+row.question;td.append(question);}
+  const activity=document.createElement('div');activity.textContent=row.activity;td.append(activity);
+ }
+ figure.append(table);return figure;
+}
 function franklinVirtueChart(paragraph){
  const border='+----+----+----+----+----+----+----+----+';
  if(!paragraph.startsWith('EAT NOT TO DULLNESS. DRINK NOT TO ELEVATION.')||!paragraph.includes(border))return null;
@@ -446,7 +496,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
+ $('prose').replaceChildren(...page.paragraphs.map(p=>{if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
@@ -488,7 +538,7 @@ function setupBook(raw){
   state.footnoteFreePagination=1;
  }
  // Modern French spelling, applied after pagination to preserve saved page positions.
- for(const page of paged)page.paragraphs=page.paragraphs.map(p=>p.replace(/\bbien venu\b/g,'bienvenue').replace(/\bfac-totum\b/gi,'factotum'));
+ for(const page of paged)page.paragraphs=restoreFranklinSchedule(page.paragraphs.map(p=>p.replace(/\bbien venu\b/g,'bienvenue').replace(/\bfac-totum\b/gi,'factotum')));
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));
  $('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
