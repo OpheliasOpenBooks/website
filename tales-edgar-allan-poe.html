@@ -12,6 +12,7 @@
 #story-figure img{max-height:480px;width:100%;object-fit:contain;background:#f4edda}#story-figure{background:#f4edda;padding:6px;border-radius:3px}
 #prose .poe-epigraph{max-width:38em;margin:8px auto 22px;padding:18px 22px 14px;border-block:1px solid var(--line);font-style:italic;text-align:center;color:inherit}#prose .poe-epigraph blockquote{margin:0;white-space:pre-line;text-align:center;font:inherit}#prose .poe-epigraph blockquote.prose-quote{text-align:left}#prose .poe-epigraph blockquote+blockquote{margin-top:12px}#prose .poe-epigraph figcaption{margin-top:12px;text-align:right;font:italic .82em/1.5 Georgia,serif;color:inherit}#prose .poe-literary-note{margin:0 auto 28px;text-align:center}#prose .poe-literary-note summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--gold);border-radius:24px;padding:8px 15px;font:italic .78em/1.5 Georgia,serif;color:inherit}#prose .poe-literary-note summary::-webkit-details-marker{display:none}#prose .poe-literary-note summary:hover{text-decoration:underline}#prose .poe-note-body{max-width:38em;margin:13px auto 0;font:italic .8em/1.6 Georgia,serif;text-align:left}#prose .poe-note-body a{color:inherit}#prose .poe-subtitle{text-align:center;font-size:.8em;letter-spacing:.06em}
 #prose .poe-cipher{margin:18px auto 20px;padding:20px 16px;border:4px double var(--gold);border-radius:4px;text-align:center;background:rgba(150,112,57,.06)}#prose .poe-cipher figcaption{font:italic .78em/1.5 Georgia,serif;color:inherit;margin:0 0 12px}#prose .poe-cipher pre{font:normal clamp(12px,2.4vw,17px)/1.85 "Courier New",monospace;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit}#prose .poe-cipher table{border-collapse:collapse;margin:0 auto;font-size:.85em}#prose .poe-cipher th,#prose .poe-cipher td{padding:4px 15px;border-bottom:1px solid var(--line);text-align:center}#prose .po-cipher-example{font-family:"Courier New",monospace;text-align:center;overflow-wrap:anywhere}#prose .poe-cipher .poe-literary-note{margin:15px 0 0}
+#prose .poe-poem{max-width:34em;margin:10px auto 34px;padding:25px clamp(8px,4vw,30px);border-block:1px solid var(--line);line-height:1.65;font-size:.96em}#prose .poe-poem::before{content:'The Haunted Palace';display:block;text-align:center;font:italic 1.3em/1.4 Georgia,serif;margin:0 0 24px;color:inherit}#prose .poe-poem-stanza{display:block;width:fit-content;max-width:100%;margin:0 auto 25px}#prose .poe-poem-stanza:last-child{margin-bottom:0}#prose .poe-poem-number{display:block;text-align:center;font-size:.8em;letter-spacing:.12em;color:var(--gold);margin:0 0 10px}#prose .poe-poem-line{display:block;white-space:normal;overflow-wrap:break-word}#prose .poe-poem-indent{padding-inline-start:1.25em}@media(max-width:560px){#prose .poe-poem{padding-inline:0}#prose .poe-poem-indent{padding-inline-start:.65em}}
 </style>
 </head>
 <body>
@@ -80,7 +81,10 @@ function parseText(raw){
   if(!paragraphs.length)throw Error('Story '+m[1]+' is empty.');
   const spec=poeEpigraphs[i];
   const epigraph=spec&&paragraphs[spec.end-1]?.includes(spec.credit)?{...spec,quotes:rawParagraphs.slice(spec.start,spec.end-1).map(p=>cleanEpigraph(p).replace(/^[ \t]+/gm,'').replace(/\n\s*/g,spec.verse?'\n':' ')),attribution:cleanEpigraph(paragraphs[spec.end-1]).replace(/^--\s*/,'— ').replace(/^—\s*/,'— ')}:null;
-  sections.push({name:m[2],paragraphs,epigraph});
+  // Retain the original line breaks of The Haunted Palace for display only.
+  const verseSource=i===4?rawParagraphs.find(p=>/^\s*I\.\s*\n\s*In the greenest of our valleys,/.test(p)):null;
+  const poem=verseSource?{text:verseSource.replace(/\n\s*/g,' ').replace(/\s{2,}/g,' ').trim(),lines:verseSource.split('\n').filter(line=>line.trim())}:null;
+  sections.push({name:m[2],paragraphs,epigraph,poem});
  }
  return sections;
 }
@@ -289,7 +293,15 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  const prose=$('prose'),epigraph=page.epigraph;
- const para=p=>{const el=document.createElement('p');el.textContent=p;return el;};
+ const para=p=>{const el=document.createElement('p');const poem=segments[page.section]?.poem;
+   if(!poem||p!==poem.text){el.textContent=p;return el;}
+   el.className='poe-poem';let stanza=null;
+   for(const line of poem.lines){const value=line.trim();const number=/^(?:I|II|III|IV|V|VI)\.$/.test(value);
+     if(number){stanza=document.createElement('span');stanza.className='poe-poem-stanza';el.append(stanza);}
+     if(!stanza){el.textContent=p;return el;}
+     const span=document.createElement('span');span.className=number?'poe-poem-number':'poe-poem-line'+(/^\s{9,}/.test(line)?' poe-poem-indent':'');span.textContent=value;stanza.append(span,document.createTextNode('\n'));
+   }return el;
+ };
  if(!epigraph)prose.replaceChildren(...page.paragraphs.map(page.section===0?goldBugParagraph:para));
  else{
    const subtitle=page.paragraphs.slice(0,epigraph.start).map(p=>{const el=para(p);el.className='poe-subtitle';return el;});
