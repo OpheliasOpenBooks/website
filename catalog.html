@@ -943,7 +943,8 @@ const catalogOnlyBooks=[
 
  {title:'Capital · Volume I',author:'Karl Marx · 1867 · English translation 1887',href:'capital-volume-1.html',image:'https://upload.wikimedia.org/wikipedia/commons/d/d4/Karl_Marx_001.jpg',alt:'Historical portrait of Karl Marx',description:"Marx examines how goods, labor, and money become capital—and what factory life and industrial power reveal about the workings of a modern economy.",genre:'Economics & Philosophy'},
  {title:'Capital · Volume II',author:'Karl Marx · 1885 · English translation 1907',href:'capital-volume-2.html',image:'https://upload.wikimedia.org/wikipedia/commons/d/d4/Karl_Marx_001.jpg',alt:'Historical portrait of Karl Marx',description:"Following goods and money as they move through the economy, Marx explores the complex rhythms of production, exchange, and the continual renewal of capital.",genre:'Economics & Philosophy'},
- {title:'Capital · Volume III',author:'Karl Marx · 1894 · Early English translation',href:'capital-volume-3.html',image:'https://upload.wikimedia.org/wikipedia/commons/d/d4/Karl_Marx_001.jpg',alt:'Historical portrait of Karl Marx',description:"Marx examines profit, competition, credit, rent, and the forces that shape the fortunes of industrial society.",genre:'Economics & Philosophy'}
+ {title:'Capital · Volume III',author:'Karl Marx · 1894 · Early English translation',href:'capital-volume-3.html',image:'https://upload.wikimedia.org/wikipedia/commons/d/d4/Karl_Marx_001.jpg',alt:'Historical portrait of Karl Marx',description:"Marx examines profit, competition, credit, rent, and the forces that shape the fortunes of industrial society.",genre:'Economics & Philosophy'},
+ {"title":"The Edgar Allan Poe Collection","author":"Edgar Allan Poe · 1809–1849","href":"edgar-allan-poe-collection.html","image":"public/art/edgar-allan-poe-collection-titleplate.svg","alt":"Victorian-inspired Gothic title plate for the Edgar Allan Poe collection","description":"Explore Poe’s poetry, Gothic tales, detective fiction, essays, letters, literary criticism and historical reception. A growing collection, with newly prepared editions released individually after editorial review.","genre":"Special Collections"}
 ];
 let books=[],letter='';
 const alphabet=['All',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
@@ -1054,7 +1055,7 @@ function card(book){
  const by=document.createElement('p');by.className='author';by.textContent=book.author;
  const desc=document.createElement('p');desc.className='blurb';desc.textContent=book.description;
  const actions=document.createElement('div');actions.className='book-actions';
- const read=document.createElement('a');read.className='read-button';read.href=book.href;read.textContent=book.href==='king-james-bible-1611.html'?'Read Only →':'Read & Listen →';
+ const read=document.createElement('a');read.className='read-button';read.href=book.href;read.textContent=book.href==='edgar-allan-poe-collection.html'?'Explore the Collection →':book.href==='king-james-bible-1611.html'?'Read Only →':'Read & Listen →';
  const share=document.createElement('button');share.type='button';share.className='card-share';share.textContent='Share';
  share.setAttribute('aria-label','Share '+book.title);
  share.addEventListener('click',()=>window.OpheliaShare?.open({title:book.title,url:new URL(book.href,location.href).href}));
