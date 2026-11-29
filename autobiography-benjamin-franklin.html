@@ -310,6 +310,8 @@ function franklinCase(word,replacement){
 }
 function normalizeFranklinSpeech(paragraph){
  return paragraph
+  // Philip Syng: speak the surname as one syllable, like sing.
+  .replace(/\bSyng\b/g,'Sing')
   // Past-tense read in Franklin's account of addressing the group: pronounce like red.
   .replace(/(\bI harangued them a little on the subject,\s*)read(?=\s+the paper\b)/gi,'$1red')
   // Historical abbreviation for memorandum, not a degree symbol.
