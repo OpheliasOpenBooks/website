@@ -423,9 +423,29 @@ const adamBedePageSixSpoken=[
   "“Nay, I’m not turning at all. I said nothing about women preaching. I said, you let the Bible alone: you’ve got a jest-book, haven’t you, that you’re very proud of? Keep your dirty fingers to that.”",
   "“Why, you are getting to be as big a saint as Seth. You are going to the preaching tonight, I should think. You’ll do nicely to lead the singing. But I don’t know what Parson Irwine will say at his grand favourite Adam Bede turning Methodist.”"
 ];
+// Page 9: speech-only modernization of the workshop dialogue.
+const adamBedePageNineOriginal=[
+  "“Well done, Adam!” said Sandy Jim, who had paused from his planing to shift his planks while Adam was speaking; “that’s the best sarmunt I’ve heared this long while. By th’ same token, my wife’s been a-plaguin’ on me to build her a oven this twelvemont.”",
+  "“There’s reason in what thee say’st, Adam,” observed Seth, gravely. “But thee know’st thyself as it’s hearing the preachers thee find’st so much fault with has turned many an idle fellow into an industrious un. It’s the preacher as empties th’ alehouse; and if a man gets religion, he’ll do his work none the worse for that.”",
+  "“On’y he’ll lave the panels out o’ th’ doors sometimes, eh, Seth?” said Wiry Ben.",
+  "“Ah, Ben, you’ve got a joke again’ me as ’ll last you your life. But it isna religion as was i’ fault there; it was Seth Bede, as was allays a wool-gathering chap, and religion hasna cured him, the more’s the pity.”",
+  "“Ne’er heed me, Seth,” said Wiry Ben, “y’ are a down-right good-hearted chap, panels or no panels; an’ ye donna set up your bristles at every bit o’ fun, like some o’ your kin, as is mayhap cliverer.”",
+  "“Seth, lad,” said Adam, taking no notice of the sarcasm against himself, “thee mustna take me unkind. I wasna driving at thee in what I said just now. Some ’s got one way o’ looking at things and some ’s got another.”",
+  "“Nay, nay, Addy, thee mean’st me no unkindness,” said Seth, “I know that well enough. Thee’t like thy dog Gyp—thee bark’st at me sometimes, but thee allays lick’st my hand after.”"
+];
+const adamBedePageNineSpoken=[
+  "“Well done, Adam!” said Sandy Jim, who had paused from his planing to shift his planks while Adam was speaking; “that’s the best sermon I’ve heard in a long while. By the same token, my wife’s been plaguing me to build her an oven for the past twelve months.”",
+  "“There’s reason in what you say, Adam,” observed Seth, gravely. “But you know yourself that it’s hearing the preachers you find so much fault with that has turned many an idle fellow into an industrious one. It’s the preacher who empties the alehouse; and if a man gets religion, he’ll do his work none the worse for that.”",
+  "“Only he’ll leave the panels out of the doors sometimes, eh, Seth?” said Wiry Ben.",
+  "“Ah, Ben, you’ve got a joke against me that will last you your life. But it was not religion that was at fault there; it was Seth Bede, who was always a wool-gathering chap, and religion has not cured him, the more’s the pity.”",
+  "“Never mind me, Seth,” said Wiry Ben, “you are a downright good-hearted chap, panels or no panels; and you do not bristle at every bit of fun, like some of your kin, who are perhaps cleverer.”",
+  "“Seth, lad,” said Adam, taking no notice of the sarcasm against himself, “you must not take me unkindly. I was not driving at you in what I said just now. Some have got one way of looking at things and some have got another.”",
+  "“Nay, nay, Addy, you mean me no unkindness,” said Seth, “I know that well enough. You’re like your dog Gyp—you bark at me sometimes, but you always lick my hand afterward.”"
+];
 function getText(){
  const page=pages[state.page];if(!page)return '';
  if(state.page===5&&page.paragraphs.length===adamBedePageSixOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixOriginal[i]))return adamBedePageSixSpoken.join(' ');
+ if(state.page===8&&page.paragraphs.length===adamBedePageNineOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageNineOriginal[i]))return adamBedePageNineSpoken.join(' ');
  const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
  return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
