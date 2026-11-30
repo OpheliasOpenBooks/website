@@ -649,6 +649,15 @@ function setupBook(raw){
  if(gazetteContinuation?.section===22&&gazetteContinuation.paragraphs.length===5&&gazetteContinuation.paragraphs[0].startsWith('As to the Religious Courtship,')&&gazetteContinuation.paragraphs[4]==='Gentlemen of the House of Representatives,'){
   gazetteContinuation.paragraphs=gazetteContinuation.paragraphs.map(p=>p.replace(/\s*\n\s*/g,' '));
  }
+ // Reflow the remaining newspaper columns (pages 280–288), not their intentional verse or shipping lists.
+ for(let i=279;i<paged.length;i++){
+  const page=paged[i];
+  if(page.section!==22)continue;
+  page.paragraphs=page.paragraphs.map(p=>{
+   if(p.startsWith('Sloop Hope, Elias Naudain,')||p.startsWith('Scooner John, Thomas Wright,')||p.startsWith('Ship London Hope, Thomas Annis,')||p.startsWith('A Swarm of Sparks, young, gay, and bold,'))return p;
+   return p.replace(/\s*\n\s*/g,' ');
+  });
+ }
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));
  $('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
