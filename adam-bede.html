@@ -571,6 +571,11 @@ const adamBedeCassonBenRannSpeech=[
     "“Idle talk! idle talk!” said Mr. Joshua Rann. “Adam an’ Seth’s two men; you wunna fit them two wi’ the same last.”",
     "“Idle talk! Idle talk!” said Mister Joshua Rann. “Adam and Seth are two different men; you won’t fit those two with the same last.”"
   ]
+,
+  [
+    "“Maybe,” said Wiry Ben, contemptuously, “but Seth’s the lad for me, though he war a Methody twice o’er. I’m fair beat wi’ Seth, for I’ve been teasin’ him iver sin’ we’ve been workin’ together, an’ he bears me no more malice nor a lamb. An’ he’s a stout-hearted feller too, for when we saw the old tree all afire a-comin’ across the fields one night, an’ we thought as it war a boguy, Seth made no more ado, but he up to’t as bold as a constable. Why, there he comes out o’ Will Maskery’s; an’ there’s Will hisself, lookin’ as meek as if he couldna knock a nail o’ the head for fear o’ hurtin’t. An’ there’s the pretty preacher woman! My eye, she’s got her bonnet off. I mun go a bit nearer.”",
+    "“Maybe,” said Wiry Ben, contemptuously, “but Seth’s the lad for me, though he were a Methodist twice over. I’m quite baffled by Seth, for I’ve been teasing him ever since we’ve been working together, and he bears me no more malice than a lamb. And he’s a stout-hearted fellow too. When we were coming across the fields one night, we saw the old tree all afire, and we thought it was a bogey. Seth made no more ado, but went straight up to it, as bold as a constable. Why, there he comes out of Will Maskery’s, and there’s Will himself, looking as meek as if he couldn’t knock a nail on the head for fear of hurting it. And there’s the pretty preacher woman! My eye, she’s got her bonnet off. I must go a bit nearer.”"
+  ]
 ];
 function adamBedeDialogueKey(p){return p.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();}
 const adamBedeCassonBenRannMap=new Map(adamBedeCassonBenRannSpeech.map(([original,spoken])=>[adamBedeDialogueKey(original),spoken]));
