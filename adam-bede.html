@@ -385,8 +385,28 @@ function chapterAnnouncementForSpeech(){
   return text;
  }
 
+// Page 6: editorial speech-only rendering of the complete workshop conversation.
+const adamBedePageSixOriginal=[
+  "“All i’ good time for that, Seth; I’ll think about that when I’m a-goin’ to settle i’ life; bachelors doesn’t want such heavy earnin’s. Happen I shall do the coortin’ an’ the religion both together, as _ye_ do, Seth; but ye wouldna ha’ me get converted an’ chop in atween ye an’ the pretty preacher, an’ carry her aff?”",
+  "“No fear o’ that, Ben; she’s neither for you nor for me to win, I doubt. Only you come and hear her, and you won’t speak lightly on her again.”",
+  "“Well, I’m half a mind t’ ha’ a look at her to-night, if there isn’t good company at th’ Holly Bush. What’ll she take for her text? Happen ye can tell me, Seth, if so be as I shouldna come up i’ time for’t. Will’t be—what come ye out for to see? A prophetess? Yea, I say unto you, and more than a prophetess—a uncommon pretty young woman.”",
+  "“Come, Ben,” said Adam, rather sternly, “you let the words o’ the Bible alone; you’re going too far now.”",
+  "“What! Are _ye_ a-turnin’ roun’, Adam? I thought ye war dead again th’ women preachin’, a while agoo?”",
+  "“Nay, I’m not turnin’ noway. I said nought about the women preachin’. I said, You let the Bible alone: you’ve got a jest-book, han’t you, as you’re rare and proud on? Keep your dirty fingers to that.”",
+  "“Why, y’ are gettin’ as big a saint as Seth. Y’ are goin’ to th’ preachin’ to-night, I should think. Ye’ll do finely t’ lead the singin’. But I don’ know what Parson Irwine ’ull say at his gran’ favright Adam Bede a-turnin’ Methody.”"
+];
+const adamBedePageSixSpoken=[
+  "“All in good time for that, Seth; I’ll think about that when I’m going to settle in life; bachelors don’t need such substantial earnings. Perhaps I shall do the courting and the religion both together, as you do, Seth; but you would not have me get converted and cut in between you and the pretty preacher, and carry her off?”",
+  "“No fear of that, Ben; she’s neither for you nor for me to win, I doubt. Only you come and hear her, and you won’t speak lightly of her again.”",
+  "“Well, I’m half a mind to have a look at her tonight, if there isn’t good company at the Holly Bush. What will she take for her text? Perhaps you can tell me, Seth, in case I should not arrive in time for it. Will it be—what did you come out to see? A prophetess? Yea, I say unto you, and more than a prophetess—an uncommonly pretty young woman.”",
+  "“Come, Ben,” said Adam, rather sternly, “you let the words of the Bible alone; you’re going too far now.”",
+  "“What! Are you turning round, Adam? I thought you were dead against women preaching, a while ago?”",
+  "“Nay, I’m not turning at all. I said nothing about women preaching. I said, you let the Bible alone: you’ve got a jest-book, haven’t you, that you’re very proud of? Keep your dirty fingers to that.”",
+  "“Why, you are getting to be as big a saint as Seth. You are going to the preaching tonight, I should think. You’ll do nicely to lead the singing. But I don’t know what Parson Irwine will say at his grand favourite Adam Bede turning Methodist.”"
+];
 function getText(){
  const page=pages[state.page];if(!page)return '';
+ if(state.page===5&&page.paragraphs.length===adamBedePageSixOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixOriginal[i]))return adamBedePageSixSpoken.join(' ');
  const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
  return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
