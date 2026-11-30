@@ -315,6 +315,9 @@ function normalizeFranklinSpeech(paragraph){
  // Page 218: use the same expanded wording for the reader and narration.
  if(paragraph===franklinProvisionsSource)return franklinProvisionsText;
  return paragraph
+  // Read plural English courtesy titles phonetically and French titles in full.
+  .replace(/\bMessrs\.(?=\s+[A-Z])/g,'Messerz')
+  .replace(/\bM\.(?=\s+(?:Dalibard|Nollet|le Roy|de Lor)\b)/gi,'Monsieur')
   // Restore the euphemistically printed oath for speech only (page 225).
   .replace(/(\bWhy the\s+)d-{2,}l(?=!)/gi,'$1devil')
   // Speak the historical Note.-- heading with a natural pause, not a literal dot.
