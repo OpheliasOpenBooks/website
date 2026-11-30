@@ -515,6 +515,23 @@ const adamBedePageSeventeenSpoken=[
   "“Nay, sir, she comes from Stonyshire, nearly thirty miles off. But she’s visiting hereabouts at Mister Poyser’s at the Hall Farm—it’s those barns and big walnut trees, right away to the left, sir. She’s the niece of Poyser’s wife, and they’ll be quite vexed with her for making a fool of herself in that way. But I’ve heard that there’s no holding these Methodists when the maggot has once got into their heads: many of them go stark staring mad with their religion. Though this young woman is quiet enough to look at, from what I can make out; I’ve not seen her myself.”",
   "“Well, I wish I had time to wait and see her, but I must get on. I’ve been out of my way for the last twenty minutes to have a look at that place in the valley. It’s Squire Donnithorne’s, I suppose?”"
 ];
+// Page 18: modernize Casson's spoken dialect, retaining historical details and units.
+const adamBedePageEighteenOriginal=[
+  "“Yes, sir, that’s Donnithorne Chase, that is. Fine hoaks there, isn’t there, sir? I should know what it is, sir, for I’ve lived butler there a-going i’ fifteen year. It’s Captain Donnithorne as is th’ heir, sir—Squire Donnithorne’s grandson. He’ll be comin’ of hage this ’ay-’arvest, sir, an’ we shall hev fine doin’s. He owns all the land about here, sir, Squire Donnithorne does.”",
+  "“Well, it’s a pretty spot, whoever may own it,” said the traveller, mounting his horse; “and one meets some fine strapping fellows about too. I met as fine a young fellow as ever I saw in my life, about half an hour ago, before I came up the hill—a carpenter, a tall, broad-shouldered fellow with black hair and black eyes, marching along like a soldier. We want such fellows as he to lick the French.”",
+  "“Aye, sir, that’s Adam Bede, that is, I’ll be bound—Thias Bede’s son everybody knows him hereabout. He’s an uncommon clever stiddy fellow, an’ wonderful strong. Lord bless you, sir—if you’ll hexcuse me for saying so—he can walk forty mile a-day, an’ lift a matter o’ sixty ston’. He’s an uncommon favourite wi’ the gentry, sir: Captain Donnithorne and Parson Irwine meks a fine fuss wi’ him. But he’s a little lifted up an’ peppery-like.”",
+  "“Well, good evening to you, landlord; I must get on.”",
+  "“Your servant, sir; good evenin’.”",
+  "The traveller put his horse into a quick walk up the village, but when he approached the Green, the beauty of the view that lay on his right hand, the singular contrast presented by the groups of villagers with the knot of Methodists near the maple, and perhaps yet more, curiosity to see the young female preacher, proved too much for his anxiety to get to the end of his journey, and he paused."
+];
+const adamBedePageEighteenSpoken=[
+  "“Yes, sir, that’s Donnithorne Chase, that is. Fine oaks there, aren’t there, sir? I should know what it is, sir, for I’ve been a butler there for nearly fifteen years. It’s Captain Donnithorne who is the heir, sir—Squire Donnithorne’s grandson. He’ll be coming of age this hay harvest, sir, and we shall have fine celebrations. He owns all the land about here, sir, Squire Donnithorne does.”",
+  "“Well, it’s a pretty spot, whoever may own it,” said the traveller, mounting his horse; “and one meets some fine strapping fellows about too. I met as fine a young fellow as ever I saw in my life, about half an hour ago, before I came up the hill—a carpenter, a tall, broad-shouldered fellow with black hair and black eyes, marching along like a soldier. We want such fellows as he to lick the French.”",
+  "“Aye, sir, that’s Adam Bede, that is, I’ll be bound—Thias Bede’s son. Everybody knows him hereabouts. He’s an uncommonly clever, steady fellow, and wonderfully strong. Lord bless you, sir—if you’ll excuse me for saying so—he can walk forty miles a day, and lift about sixty stone. He’s an uncommon favourite with the gentry, sir: Captain Donnithorne and Parson Irwine make a fine fuss over him. But he’s a little conceited and rather quick-tempered.”",
+  "“Well, good evening to you, landlord; I must get on.”",
+  "“Your servant, sir; good evening.”",
+  "The traveller put his horse into a quick walk up the village, but when he approached the Green, the beauty of the view that lay on his right hand, the singular contrast presented by the groups of villagers with the knot of Methodists near the maple, and perhaps yet more, curiosity to see the young female preacher, proved too much for his anxiety to get to the end of his journey, and he paused."
+];
 function getText(){
  const page=pages[state.page];if(!page)return '';
  if(state.page===5&&page.paragraphs.length===adamBedePageSixOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixOriginal[i]))return adamBedePageSixSpoken.join(' ');
@@ -523,6 +540,7 @@ function getText(){
  if(state.page===11&&page.paragraphs.length===adamBedePageTwelveOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageTwelveOriginal[i]))return adamBedePageTwelveSpoken.join(' ');
  if(state.page===15&&page.paragraphs.length===adamBedePageSixteenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixteenOriginal[i]))return adamBedePageSixteenSpoken.join(' ');
  if(state.page===16&&page.paragraphs.length===adamBedePageSeventeenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSeventeenOriginal[i]))return adamBedePageSeventeenSpoken.map(p=>p.replace(/_([^_]+)_/g,'$1')).join(' ');
+ if(state.page===17&&page.paragraphs.length===adamBedePageEighteenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageEighteenOriginal[i]))return adamBedePageEighteenSpoken.join(' ');
  const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
  return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
