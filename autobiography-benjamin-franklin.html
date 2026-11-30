@@ -310,6 +310,8 @@ function franklinCase(word,replacement){
 }
 function normalizeFranklinSpeech(paragraph){
  return paragraph
+  // Speak the historical Note.-- heading with a natural pause, not a literal dot.
+  .replace(/^(\s*["“']?Note)\.\s*(?:--+|[—–])\s*/i,'$1, ')
   // Philip Syng: speak the surname as one syllable, like sing.
   .replace(/\bSyng\b/g,'Sing')
   // Past-tense read in Franklin's account of addressing the group: pronounce like red.
