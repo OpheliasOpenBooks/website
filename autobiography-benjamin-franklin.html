@@ -618,6 +618,11 @@ function setupBook(raw){
  // Modern French spelling, applied after pagination to preserve saved page positions.
  for(const page of paged)page.paragraphs=restoreFranklinSchedule(page.paragraphs.map(p=>p.replace(/\bbien venu\b/g,'bienvenue').replace(/\bfac-totum\b/gi,'factotum')));
  restoreFranklinAlmanac(paged);
+ // Join the page 231 sentence split without repaginating or altering the source.
+ const fortPage=paged[230];
+ if(fortPage?.paragraphs.length===2&&fortPage.paragraphs[0].endsWith('When they were set up, our carpenters built a stage')&&fortPage.paragraphs[1].startsWith('of boards all round within,')){
+  fortPage.paragraphs=[fortPage.paragraphs.join(' ')];
+ }
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));
  $('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
