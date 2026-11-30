@@ -380,6 +380,8 @@ function chapterAnnouncementForSpeech(){
    .replace(/\ba-thatway\b/gi,m=>keepCase(m,'that way'))
    .replace(/\ba-buzz\b/gi,m=>keepCase(m,'buzzing'))
    .replace(/\ba-squeak\b/gi,m=>keepCase(m,'squeaking'))
+   // The dialect pronoun un or 'un means one, never the initials U N.
+   .replace(/(?<![A-Za-z])['’]?un(?![A-Za-z'’\-])/gi,m=>keepCase(m.replace(/^['’]/,''),'one'))
    .replace(adamBedeDialectPattern,m=>{
      const replacement=adamBedeDialect[m.toLowerCase().replace(/’/g,"'")];
      return replacement===undefined?m:keepCase(m,replacement);
