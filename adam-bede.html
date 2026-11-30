@@ -468,11 +468,29 @@ const adamBedePageElevenSpoken=[
   "“What! Are you ready for the basket, eh, Gyp?” said Adam, with the same gentle modulation of voice as when he spoke to Seth.",
   "Gyp jumped and gave a short bark, as much as to say, “Of course.” Poor fellow, he had not a great range of expression."
 ];
+// Page 12: clarify Dolly's speech and guide pronunciation of clothing terms.
+const adamBedePageTwelveOriginal=[
+  "The basket was the one which on workdays held Adam’s and Seth’s dinner; and no official, walking in procession, could look more resolutely unconscious of all acquaintances than Gyp with his basket, trotting at his master’s heels.",
+  "On leaving the workshop Adam locked the door, took the key out, and carried it to the house on the other side of the woodyard. It was a low house, with smooth grey thatch and buff walls, looking pleasant and mellow in the evening light. The leaded windows were bright and speckless, and the door-stone was as clean as a white boulder at ebb tide. On the door-stone stood a clean old woman, in a dark-striped linen gown, a red kerchief, and a linen cap, talking to some speckled fowls which appeared to have been drawn towards her by an illusory expectation of cold potatoes or barley. The old woman’s sight seemed to be dim, for she did not recognize Adam till he said, “Here’s the key, Dolly; lay it down for me in the house, will you?”",
+  "“Aye, sure; but wunna ye come in, Adam? Miss Mary’s i’ th’ house, and Mester Burge ’ull be back anon; he’d be glad t’ ha’ ye to supper wi’m, I’ll be’s warrand.”",
+  "“No, Dolly, thank you; I’m off home. Good evening.”",
+  "Adam hastened with long strides, Gyp close to his heels, out of the workyard, and along the highroad leading away from the village and down to the valley. As he reached the foot of the slope, an elderly horseman, with his portmanteau strapped behind him, stopped his horse when Adam had passed him, and turned round to have another long look at the stalwart workman in paper cap, leather breeches, and dark-blue worsted stockings.",
+  "Adam, unconscious of the admiration he was exciting, presently struck across the fields, and now broke out into the tune which had all day long been running in his head:"
+];
+const adamBedePageTwelveSpoken=[
+  "The basket was the one which on workdays held Adam’s and Seth’s dinner; and no official, walking in procession, could look more resolutely unconscious of all acquaintances than Gyp with his basket, trotting at his master’s heels.",
+  "On leaving the workshop, Adam locked the door, took the key out, and carried it to the house on the other side of the woodyard. It was a low house, with smooth grey thatch and buff walls, looking pleasant and mellow in the evening light. The leaded windows were bright and speckless, and the door-stone was as clean as a white boulder at ebb tide. On the door-stone stood a clean old woman, in a dark-striped linen gown, a red kerchief, and a linen cap, talking to some speckled fowls which appeared to have been drawn towards her by an illusory expectation of cold potatoes or barley. The old woman’s sight seemed to be dim, for she did not recognize Adam till he said, “Here’s the key, Dolly; lay it down for me in the house, will you?”",
+  "“Aye, sure; but won’t you come in, Adam? Miss Mary is in the house, and Mister Burge will be back soon; he’d be glad to have you to supper with him, I’ll warrant.”",
+  "“No, Dolly, thank you; I’m off home. Good evening.”",
+  "Adam hastened with long strides, Gyp close to his heels, out of the workyard, and along the highroad leading away from the village and down to the valley. As he reached the foot of the slope, an elderly horseman, with his portmanteau strapped behind him, stopped his horse when Adam had passed him, and turned round to have another long look at the stalwart workman in paper cap, leather britches, and dark-blue wursted stockings.",
+  "Adam, unconscious of the admiration he was exciting, presently struck across the fields, and now broke out into the tune which had all day long been running in his head:"
+];
 function getText(){
  const page=pages[state.page];if(!page)return '';
  if(state.page===5&&page.paragraphs.length===adamBedePageSixOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixOriginal[i]))return adamBedePageSixSpoken.join(' ');
  if(state.page===8&&page.paragraphs.length===adamBedePageNineOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageNineOriginal[i]))return adamBedePageNineSpoken.join(' ');
  if(state.page===10&&page.paragraphs.length===adamBedePageElevenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageElevenOriginal[i]))return adamBedePageElevenSpoken.join(' ');
+ if(state.page===11&&page.paragraphs.length===adamBedePageTwelveOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageTwelveOriginal[i]))return adamBedePageTwelveSpoken.join(' ');
  const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
  return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
