@@ -449,9 +449,27 @@ function getText(){
  const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
  return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
+// Chapter 1 opening: keep the hymn excerpts distinct from narrative prose.
+const adamBedeOpeningOriginal=[
+  "The Workshop",
+  "With a single drop of ink for a mirror, the Egyptian sorcerer undertakes to reveal to any chance comer far-reaching visions of the past. This is what I undertake to do for you, reader. With this drop of ink at the end of my pen, I will show you the roomy workshop of Mr. Jonathan Burge, carpenter and builder, in the village of Hayslope, as it appeared on the eighteenth of June, in the year of our Lord 1799.",
+  "The afternoon sun was warm on the five workmen there, busy upon doors and window-frames and wainscoting. A scent of pine-wood from a tentlike pile of planks outside the open door mingled itself with the scent of the elder-bushes which were spreading their summer snow close to the open window opposite; the slanting sunbeams shone through the transparent shavings that flew before the steady plane, and lit up the fine grain of the oak panelling which stood propped against the wall. On a heap of those soft shavings a rough, grey shepherd dog had made himself a pleasant bed, and was lying with his nose between his fore-paws, occasionally wrinkling his brows to cast a glance at the tallest of the five workmen, who was carving a shield in the centre of a wooden mantelpiece. It was to this workman that the strong barytone belonged which was heard above the sound of plane and hammer singing—",
+  "Awake, my soul, and with the sun Thy daily stage of duty run; Shake off dull sloth...",
+  "Here some measurement was to be taken which required more concentrated attention, and the sonorous voice subsided into a low whistle; but it presently broke out again with renewed vigour—",
+  "Let all thy converse be sincere, Thy conscience as the noonday clear."
+];
+const adamBedeOpeningSpoken=[
+  "With a single drop of ink for a mirror, the Egyptian sorcerer undertakes to reveal to any chance comer far-reaching visions of the past. This is what I undertake to do for you, reader. With this drop of ink at the end of my pen, I will show you the roomy workshop of Mr. Jonathan Burge, carpenter and builder, in the village of Hayslope, as it appeared on the eighteenth of June, in the year of our Lord seventeen ninety-nine.",
+  "The afternoon sun was warm on the five workmen there, busy upon doors and window-frames and wainscoting. A scent of pine-wood from a tentlike pile of planks outside the open door mingled itself with the scent of the elder-bushes which were spreading their summer snow, close to the open window opposite; the slanting sunbeams shone through the transparent shavings that flew before the steady plane, and lit up the fine grain of the oak panelling which stood propped against the wall. On a heap of those soft shavings a rough, grey shepherd dog had made himself a pleasant bed, and was lying with his nose between his fore-paws, occasionally wrinkling his brows to cast a glance at the tallest of the five workmen, who was carving a shield in the centre of a wooden mantelpiece. It was to this workman that the strong baritone belonged which was heard above the sound of plane and hammer, singing:",
+  "Awake, my soul, and with the sun, thy daily stage of duty run; shake off dull sloth.",
+  "Here, some measurement was to be taken which required more concentrated attention, and the sonorous voice subsided into a low whistle; but it presently broke out again with renewed vigour:",
+  "Let all thy converse be sincere, thy conscience as the noonday clear."
+];
 function adamBedeNarrationParts(){
  const introduction=chapterAnnouncementForSpeech();
- const prose=speechChunks(normalizeAdamBedeSpeech(getText())).map(text=>({text}));
+ const page=pages[state.page];
+ const isWorkshopOpening=state.page===1&&page.paragraphs.length===adamBedeOpeningOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedeOpeningOriginal[i]);
+ const prose=(isWorkshopOpening?adamBedeOpeningSpoken.flatMap(p=>speechChunks(normalizeAdamBedeSpeech(p))):speechChunks(normalizeAdamBedeSpeech(getText()))).map(text=>({text}));
  // Attach the heading after segmentation, in the same audible utterance as
  // the opening sentence, rather than as a separate short utterance.
  if(introduction&&prose.length)prose[0]={text:introduction+' '+prose[0].text,heading:true};
