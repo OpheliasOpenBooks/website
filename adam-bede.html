@@ -108,6 +108,13 @@ function paginate(sections){
   }
   flush();
  });
+ // Pages 48–49: move the incomplete phrase to its continuation without changing page numbers.
+ const before=out[47],after=out[48];
+ if(before&&after&&before.section===after.section&&/\sFor St\.$/.test(before.paragraphs.at(-1)||'')&&/^Paul says as plain as can be\b/.test(after.paragraphs[0]||'')){
+  const last=before.paragraphs.length-1;
+  before.paragraphs[last]=before.paragraphs[last].replace(/\sFor St\.$/,'');
+  after.paragraphs[0]='For St. '+after.paragraphs[0];
+ }
  return out;
 }
 function stop(){window.OpheliaNarration?.clearReading?.();
