@@ -485,12 +485,28 @@ const adamBedePageTwelveSpoken=[
   "Adam hastened with long strides, Gyp close to his heels, out of the workyard, and along the highroad leading away from the village and down to the valley. As he reached the foot of the slope, an elderly horseman, with his portmanteau strapped behind him, stopped his horse when Adam had passed him, and turned round to have another long look at the stalwart workman in paper cap, leather britches, and dark-blue wursted stockings.",
   "Adam, unconscious of the admiration he was exciting, presently struck across the fields, and now broke out into the tune which had all day long been running in his head:"
 ];
+// Page 16: clarify Casson's narration, preserving the deliberate contrast between speech forms.
+const adamBedePageSixteenOriginal=[
+  "“Take off the bridle and give him a drink, ostler,” said the traveller to the lad in a smock-frock, who had come out of the yard at the sound of the horse’s hoofs.",
+  "“Why, what’s up in your pretty village, landlord?” he continued, getting down. “There seems to be quite a stir.”",
+  "“It’s a Methodis’ preaching, sir; it’s been gev hout as a young woman’s a-going to preach on the Green,” answered Mr. Casson, in a treble and wheezy voice, with a slightly mincing accent. “Will you please to step in, sir, an’ tek somethink?”",
+  "“No, I must be getting on to Rosseter. I only want a drink for my horse. And what does your parson say, I wonder, to a young woman preaching just under his nose?”",
+  "“Parson Irwine, sir, doesn’t live here; he lives at Brox’on, over the hill there. The parsonage here’s a tumble-down place, sir, not fit for gentry to live in. He comes here to preach of a Sunday afternoon, sir, an’ puts up his hoss here. It’s a grey cob, sir, an’ he sets great store by’t. He’s allays put up his hoss here, sir, iver since before I hed the Donnithorne Arms. I’m not this countryman, you may tell by my tongue, sir. They’re cur’ous talkers i’ this country, sir; the gentry’s hard work to hunderstand ’em. I was brought hup among the gentry, sir, an’ got the turn o’ their tongue when I was a bye. Why, what do you think the folks here says for ‘hevn’t you?’—the gentry, you know, says, ‘hevn’t you’—well, the people about here says ‘hanna yey.’ It’s what they call the dileck as is spoke hereabout, sir. That’s what I’ve heared Squire Donnithorne say many a time; it’s the dileck, says he.”"
+];
+const adamBedePageSixteenSpoken=[
+  "“Take off the bridle and give him a drink, ostler,” said the traveller to the lad in a smock-frock, who had come out of the yard at the sound of the horse’s hoofs.",
+  "“Why, what’s up in your pretty village, landlord?” he continued, getting down. “There seems to be quite a stir.”",
+  "“It’s a Methodist preaching, sir; it’s been given out that a young woman is going to preach on the Green,” answered Mr. Casson, in a treble and wheezy voice, with a slightly mincing accent. “Will you please step in, sir, and take something?”",
+  "“No, I must be getting on to Rosseter. I only want a drink for my horse. And what does your parson say, I wonder, to a young woman preaching just under his nose?”",
+  "“Parson Irwine, sir, doesn’t live here; he lives at Broxton, over the hill there. The parsonage here is a tumble-down place, sir, not fit for gentry to live in. He comes here to preach on Sunday afternoons, sir, and puts up his horse here. It’s a grey cob, sir, and he sets great store by it. He’s always put up his horse here, sir, ever since before I had the Donnithorne Arms. I’m not from this country, as you may tell by my tongue, sir. They’re curious talkers in this country, sir; the gentry have a hard time understanding them. I was brought up among the gentry, sir, and picked up their way of speaking when I was a boy. Why, what do you think the folks here say for ‘haven’t you?’ The gentry, you know, say ‘haven’t you’—well, the people about here say ‘han-nah yay.’ It’s what they call the dialect that is spoken hereabouts, sir. That’s what I’ve heard Squire Donnithorne say many a time; it’s the dialect, says he.”"
+];
 function getText(){
  const page=pages[state.page];if(!page)return '';
  if(state.page===5&&page.paragraphs.length===adamBedePageSixOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixOriginal[i]))return adamBedePageSixSpoken.join(' ');
  if(state.page===8&&page.paragraphs.length===adamBedePageNineOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageNineOriginal[i]))return adamBedePageNineSpoken.join(' ');
  if(state.page===10&&page.paragraphs.length===adamBedePageElevenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageElevenOriginal[i]))return adamBedePageElevenSpoken.join(' ');
  if(state.page===11&&page.paragraphs.length===adamBedePageTwelveOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageTwelveOriginal[i]))return adamBedePageTwelveSpoken.join(' ');
+ if(state.page===15&&page.paragraphs.length===adamBedePageSixteenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixteenOriginal[i]))return adamBedePageSixteenSpoken.join(' ');
  const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
  return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
