@@ -366,6 +366,17 @@ function franklinNarrationChunks(paragraphs,introduction,grammar){
   const chart=franklinVirtueChart(paragraph);
   const spokenParagraph=chart?'Eat not to dullness. Drink not to elevation. The accompanying weekly chart shows faults marked against each virtue, with a dot for each recorded fault.':normalizeFranklinSpeech(paragraph);
   const pieces=grammar(spokenParagraph);
+  // Keep New England in a single utterance when the length fallback splits the name.
+  for(let i=1;i<pieces.length;i++){
+   if(!/\bNew$/i.test(pieces[i-1])||!/^England\b/i.test(pieces[i]))continue;
+   const previous=pieces[i-1],cut=previous.lastIndexOf(',');
+   if(cut>=0&&previous.length-cut+pieces[i].length<=340){
+    pieces[i-1]=previous.slice(0,cut+1);
+    pieces[i]=previous.slice(cut+1).trim()+' '+pieces[i];
+   }else{
+    pieces[i-1]=previous+' '+pieces[i];pieces.splice(i,1);i--;
+   }
+  }
   const batch=[];
   for(const text of pieces){
    const prev=batch.at(-1);
