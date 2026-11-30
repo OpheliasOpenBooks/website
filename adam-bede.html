@@ -443,10 +443,36 @@ const adamBedePageNineSpoken=[
   "“Seth, lad,” said Adam, taking no notice of the sarcasm against himself, “you must not take me unkindly. I was not driving at you in what I said just now. Some have got one way of looking at things and some have got another.”",
   "“Nay, nay, Addy, you mean me no unkindness,” said Seth, “I know that well enough. You’re like your dog Gyp—you bark at me sometimes, but you always lick my hand afterward.”"
 ];
+// Page 11: clarify workshop dialogue while retaining original descriptive prose.
+const adamBedePageElevenOriginal=[
+  "“Bodderation, Adam!” exclaimed Wiry Ben; “lave a chap aloon, will ’ee? Ye war afinding faut wi’ preachers a while agoo—y’ are fond enough o’ preachin’ yoursen. Ye may like work better nor play, but I like play better nor work; that’ll ’commodate ye—it laves ye th’ more to do.”",
+  "With this exit speech, which he considered effective, Wiry Ben shouldered his basket and left the workshop, quickly followed by Mum Taft and Sandy Jim. Seth lingered, and looked wistfully at Adam, as if he expected him to say something.",
+  "“Shalt go home before thee go’st to the preaching?” Adam asked, looking up.",
+  "“Nay; I’ve got my hat and things at Will Maskery’s. I shan’t be home before going for ten. I’ll happen see Dinah Morris safe home, if she’s willing. There’s nobody comes with her from Poyser’s, thee know’st.”",
+  "“Then I’ll tell mother not to look for thee,” said Adam.",
+  "“Thee artna going to Poyser’s thyself to-night?” said Seth rather timidly, as he turned to leave the workshop.",
+  "“Nay, I’m going to th’ school.”",
+  "Hitherto Gyp had kept his comfortable bed, only lifting up his head and watching Adam more closely as he noticed the other workmen departing. But no sooner did Adam put his ruler in his pocket, and begin to twist his apron round his waist, than Gyp ran forward and looked up in his master’s face with patient expectation. If Gyp had had a tail he would doubtless have wagged it, but being destitute of that vehicle for his emotions, he was like many other worthy personages, destined to appear more phlegmatic than nature had made him.",
+  "“What! Art ready for the basket, eh, Gyp?” said Adam, with the same gentle modulation of voice as when he spoke to Seth.",
+  "Gyp jumped and gave a short bark, as much as to say, “Of course.” Poor fellow, he had not a great range of expression."
+];
+const adamBedePageElevenSpoken=[
+  "“Botheration, Adam!” exclaimed Wiry Ben; “leave a chap alone, will you? You were finding fault with preachers a while ago—you are fond enough of preaching yourself. You may like work better than play, but I like play better than work; that will accommodate you—it leaves you all the more to do.”",
+  "With this exit speech, which he considered effective, Wiry Ben shouldered his basket and left the workshop, quickly followed by Mum Taft and Sandy Jim. Seth lingered, and looked wistfully at Adam, as if he expected him to say something.",
+  "“Will you go home before you go to the preaching?” Adam asked, looking up.",
+  "“Nay; I’ve got my hat and things at Will Maskery’s. I shall not be home before nearly ten. Perhaps I’ll see Dinah Morris safely home, if she’s willing. There’s nobody who comes with her from Poyser’s, you know.”",
+  "“Then I’ll tell mother not to look for you,” said Adam.",
+  "“Aren’t you going to Poyser’s yourself tonight?” said Seth rather timidly, as he turned to leave the workshop.",
+  "“Nay, I’m going to the school.”",
+  "Hitherto Gyp had kept his comfortable bed, only lifting up his head and watching Adam more closely as he noticed the other workmen departing. But no sooner did Adam put his ruler in his pocket, and begin to twist his apron round his waist, than Gyp ran forward and looked up in his master’s face with patient expectation. If Gyp had had a tail he would doubtless have wagged it, but being destitute of that vehicle for his emotions, he was like many other worthy personages, destined to appear more phlegmatic than nature had made him.",
+  "“What! Are you ready for the basket, eh, Gyp?” said Adam, with the same gentle modulation of voice as when he spoke to Seth.",
+  "Gyp jumped and gave a short bark, as much as to say, “Of course.” Poor fellow, he had not a great range of expression."
+];
 function getText(){
  const page=pages[state.page];if(!page)return '';
  if(state.page===5&&page.paragraphs.length===adamBedePageSixOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixOriginal[i]))return adamBedePageSixSpoken.join(' ');
  if(state.page===8&&page.paragraphs.length===adamBedePageNineOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageNineOriginal[i]))return adamBedePageNineSpoken.join(' ');
+ if(state.page===10&&page.paragraphs.length===adamBedePageElevenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageElevenOriginal[i]))return adamBedePageElevenSpoken.join(' ');
  const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
  return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
