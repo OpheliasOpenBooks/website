@@ -368,11 +368,26 @@ function chapterAnnouncementForSpeech(){
    // Page 6: Ben asks whether Adam has changed his mind about women preaching.
    .replace(/\bAre\s+ye\s+a-turnin['’]\s+roun['’](?=,)/gi,m=>keepCase(m,'Are you turning round'))
    .replace(/\bI thought ye war dead again th['’]\s+women preachin['’],\s+a while agoo\?/gi,'I thought you were dead against women preaching, a while ago?')
+   // A-going in a duration means nearly, not motion.
+   .replace(/\ba-going\s+i['’]\s+(?=(?:nine months|fifteen year)\b)/gi,m=>keepCase(m,'nearly '))
+   .replace(/\ba['’]mighty(?=['’]s\b)/gi,m=>keepCase(m,'almighty'))
+   .replace(/\blet\s+a-be\b/gi,m=>keepCase(m,'let it be'))
+   .replace(/\ba-nigh\b/gi,m=>keepCase(m,'near'))
+   .replace(/\ba-bed\b/gi,m=>keepCase(m,'in bed'))
+   .replace(/\ba-light\b/gi,m=>keepCase(m,'alight'))
+   .replace(/\ba-flame\b/gi,m=>keepCase(m,'aflame'))
+   .replace(/\ba-top\b/gi,m=>keepCase(m,'on top'))
+   .replace(/\ba-thatway\b/gi,m=>keepCase(m,'that way'))
+   .replace(/\ba-buzz\b/gi,m=>keepCase(m,'buzzing'))
+   .replace(/\ba-squeak\b/gi,m=>keepCase(m,'squeaking'))
    .replace(adamBedeDialectPattern,m=>{
      const replacement=adamBedeDialect[m.toLowerCase().replace(/’/g,"'")];
      return replacement===undefined?m:keepCase(m,replacement);
    })
    .replace(/\b([A-Za-z]{2,}in)['’](?![A-Za-z])/g,(m,stem)=>stem+'g')
+   // Remove the archaic progressive a-prefix after restoring dropped letters.
+   // Restrict it to participles; retain half-a-crown, a-year, and other nouns.
+   .replace(/\ba-([a-z]+ing)\b/gi,(m,verb)=>keepCase(m,verb))
    .replace(/\b(know|think|mean|say|look|find|bark|lick|go|speak|sweep|get|feel|might|may)['’]st\b/gi,(_,stem)=>stem)
    .replace(/\blik['’]st\b/gi,m=>keepCase(m,'like'))
    .replace(/\btak['’]st\b/gi,m=>keepCase(m,'take'))
