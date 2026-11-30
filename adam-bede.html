@@ -119,13 +119,258 @@ function chapterAnnouncementForSpeech(){
  if(!page||(state.page>0&&pages[state.page-1].section===page.section))return '';
  return page.sectionName.replace(/&/g,'and').replace(/[.!?]+$/,'')+'.';
 }
+
+ // Narration-only expansion of verified Adam Bede dialect and contractions.
+ const adamBedeDialect={
+  "thee'st": "you have",
+  "you'n": "you have",
+  "ye'n": "you have",
+  "thee'dst": "you would",
+  "theed'st": "you would",
+  "thee'lt": "you will",
+  "y'ull": "you will",
+  "i'n": "I have",
+  "we'n": "we have",
+  "they'n": "they have",
+  "wi'out": "without",
+  "on'y": "only",
+  "a'ready": "already",
+  "a'most": "almost",
+  "ne'er": "never",
+  "niver": "never",
+  "e'er": "ever",
+  "iver": "ever",
+  "whate'er": "whatever",
+  "o'er": "over",
+  "o'ercome": "overcome",
+  "o'erwrought": "overwrought",
+  "o'erripe": "overripe",
+  "o'erdoing": "overdoing",
+  "on't": "of it",
+  "to't": "to it",
+  "for't": "for it",
+  "wi't": "with it",
+  "do't": "do it",
+  "by't": "by it",
+  "be't": "be it",
+  "is't": "is it",
+  "will't": "will it",
+  "thro't": "through it",
+  "show't": "show it",
+  "from't": "from it",
+  "offer't": "offer it",
+  "ha't": "have it",
+  "to'ts": "to its",
+  "wi'm": "with him",
+  "for'n": "for him",
+  "about'n": "about him",
+  "in's": "in his",
+  "to's": "to his",
+  "at's": "at his",
+  "o's": "of his",
+  "do's": "do his",
+  "got's": "got his",
+  "about's": "about his",
+  "from's": "from his",
+  "an's": "and has",
+  "and's": "and has",
+  "lend's": "lend us",
+  "gi'en": "given",
+  "forgi'e": "forgive",
+  "forgi'": "forgive",
+  "gi'in": "giving",
+  "gi'es": "gives",
+  "ha'in'": "having",
+  "ha'in": "having",
+  "marr'in'": "marrying",
+  "marr'in": "marrying",
+  "marr'ing": "marrying",
+  "ma'in'": "making",
+  "ma'in": "making",
+  "ma'shift": "makeshift",
+  "i'stead": "instead",
+  "i'stid": "instead",
+  "south'ard": "southward",
+  "north'ard": "northward",
+  "tow'rt": "toward",
+  "tow'rds": "towards",
+  "back'ard": "backward",
+  "back'ards": "backwards",
+  "for'ard": "forward",
+  "up'ards": "upwards",
+  "hup'ards": "upwards",
+  "straightfor'ard": "straightforward",
+  "cur'ous": "curious",
+  "nat'ral": "natural",
+  "unnat'ral": "unnatural",
+  "bus'ness": "business",
+  "math'matics": "mathematics",
+  "mater'als": "materials",
+  "met'orological": "meteorological",
+  "worki'day": "workaday",
+  "p'r'aps": "perhaps",
+  "p'rhaps": "perhaps",
+  "awk'ard": "awkward",
+  "int'rests": "interests",
+  "partic'ler": "particular",
+  "partic'lar": "particular",
+  "reg'mentals": "regimentals",
+  "conven'ent": "convenient",
+  "reg'lar": "regular",
+  "ser'ous": "serious",
+  "fortni't": "fortnight",
+  "b'lieve": "believe",
+  "jew'llery": "jewellery",
+  "ta'en": "taken",
+  "cas'alty": "casualty",
+  "cap'n": "captain",
+  "sixpenn'orth": "sixpennyworth",
+  "hap'orth": "halfpennyworth",
+  "dy'e": "do you",
+  "sha't": "shall",
+  "know'dst": "knew",
+  "look'dst": "looked",
+  "thought'st": "thought",
+  "canna": "cannot",
+  "canstna": "cannot",
+  "donna": "do not",
+  "isna": "is not",
+  "wonna": "will not",
+  "wunna": "will not",
+  "wutna": "will not",
+  "wotna": "will not",
+  "didna": "did not",
+  "didstna": "did not",
+  "wouldna": "would not",
+  "wouldstna": "would not",
+  "mustna": "must not",
+  "munna": "must not",
+  "doesna": "does not",
+  "dosna": "does not",
+  "hanna": "have not",
+  "havena": "have not",
+  "shouldna": "should not",
+  "shouldstna": "should not",
+  "dostna": "do you not",
+  "arena": "are not",
+  "artna": "are not",
+  "warna": "were not",
+  "wastna": "were not",
+  "wasna": "was not",
+  "couldna": "could not",
+  "couldstna": "could not",
+  "hasna": "has not",
+  "shanna": "shall not",
+  "hadna": "had not",
+  "knowna": "know not",
+  "needna": "need not",
+  "needstna": "need not",
+  "knowsna": "knows not",
+  "binna": "am not",
+  "mayna": "may not",
+  "caredna": "cared not",
+  "carena": "care not",
+  "caresna": "cares not",
+  "oughtna": "ought not",
+  "o'": "of",
+  "an'": "and",
+  "i'": "in",
+  "th'": "the",
+  "wi'": "with",
+  "ha'": "have",
+  "t'": "to",
+  "y'": "you",
+  "upo'": "upon",
+  "sin'": "since",
+  "again'": "against",
+  "gi'": "give",
+  "ma'": "make",
+  "stan'": "stand",
+  "understan'": "understand",
+  "stannin'": "standing",
+  "praichin'": "preaching",
+  "coortin'": "courting",
+  "getherin'": "gathering",
+  "atin'": "eating",
+  "nussin'": "nursing",
+  "roun'": "round",
+  "don'": "don't",
+  "gran'": "grand",
+  "methodis'": "Methodist",
+  "methody": "Methodist",
+  "methodies": "Methodists",
+  "methodisses": "Methodists",
+  "ston'": "stone",
+  "slep'": "slept",
+  "eno'": "enough",
+  "enoo'": "enough",
+  "int'": "into",
+  "pictur'": "picture",
+  "scriptur'": "scripture",
+  "lor'": "Lord",
+  "'em": "them",
+  "'ud": "would",
+  "'ull": "will",
+  "'m": "him",
+  "'t": "it",
+  "'cause": "because",
+  "'ear": "year",
+  "'ears": "years",
+  "'rizon": "horizon",
+  "'cute": "acute",
+  "'commodate": "accommodate",
+  "'ike": "like",
+  "hould": "hold",
+  "awanting": "wanting",
+  "allays": "always",
+  "ivery": "every",
+  "afore": "before",
+  "thysen": "thyself",
+  "hersen": "herself",
+  "feyther": "father",
+  "welly": "nearly",
+  "summat": "something"
+};
+ const adamBedeDialectPattern=new RegExp("(?<![A-Za-z'’])(?:"+Object.keys(adamBedeDialect).sort((a,b)=>b.length-a.length).map(key=>key.replace(/'/g,"['’]")).join("|")+")(?![A-Za-z])","gi");
+ function normalizeAdamBedeSpeech(value){
+  const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
+  let text=value;
+  // Thee't is context-sensitive: you are, you will, or you have.
+  text=text.replace(/\bthee['’]t(?=\s+coom\b)/gi,m=>keepCase(m,'you have'))
+   .replace(/\bthee['’]t(?=\s+(?:allays\s+(?:stay|stick)|work\s+thyself|help\s+me|gi['’]\s+away|ne['’]er\s+do|bring\s+on|see\b|not\s+take|do\s+as|never\s+look|find\s+out))/gi,m=>keepCase(m,'you will'))
+   .replace(/\bthee['’]t\b/gi,m=>keepCase(m,'you are'));
+  // On't after write or sit means on it, rather than of it.
+  text=text.replace(/\b(write|writing|written|look|looking|stand|standing|sit|sitting|set|put)\s+on['’]t\b/gi,(_,verb)=>verb+' on it')
+   .replace(/\b(?:what['’]s|what is)\s+awanting\s+to['’]t\b/gi,m=>keepCase(m,"what is missing from it"))
+   .replace(/\bDost\s+think\b/gi,m=>keepCase(m,'do you think'))
+   .replace(/\bthee['’]st\s+forgot\b/gi,m=>keepCase(m,'you have forgotten'))
+   .replace(/\bat\s+fur\s+end\b/gi,m=>keepCase(m,'at the far end'))
+   .replace(adamBedeDialectPattern,m=>{
+     const replacement=adamBedeDialect[m.toLowerCase().replace(/’/g,"'")];
+     return replacement===undefined?m:keepCase(m,replacement);
+   })
+   .replace(/\b([A-Za-z]{2,}in)['’](?![A-Za-z])/g,(m,stem)=>stem+'g')
+   .replace(/\b(know|think|mean|say|look|find|bark|lick|go|speak|sweep|get|feel|might|may)['’]st\b/gi,(_,stem)=>stem)
+   .replace(/\blik['’]st\b/gi,m=>keepCase(m,'like'))
+   .replace(/\btak['’]st\b/gi,m=>keepCase(m,'take'))
+   .replace(/\bthriv['’]st\b/gi,m=>keepCase(m,'thrive'))
+   .replace(/\bdanc['’]st\b/gi,m=>keepCase(m,'dance'))
+   .replace(/\bsnapp['’]st\b/gi,m=>keepCase(m,'snap'))
+   .replace(/\bgett['’]st\b/gi,m=>keepCase(m,'get'))
+   .replace(/\b(?:a[- ]?)that['’]ns?\b/gi,m=>keepCase(m,'like that'))
+   .replace(/\bthat['’]ns?\b/gi,m=>keepCase(m,'that way'))
+   .replace(/\s+['’]ll\b/g,' will')
+   .replace(/\s+['’]ve\b/g,' have');
+  return text;
+ }
+
 function getText(){
  const page=pages[state.page];if(!page)return '';
  return page.paragraphs.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
 function adamBedeNarrationParts(){
  const introduction=chapterAnnouncementForSpeech();
- const prose=speechChunks(getText()).map(text=>({text}));
+ const prose=speechChunks(normalizeAdamBedeSpeech(getText())).map(text=>({text}));
  // Attach the heading after segmentation, in the same audible utterance as
  // the opening sentence, rather than as a separate short utterance.
  if(introduction&&prose.length)prose[0]={text:introduction+'\n\n'+prose[0].text,heading:true};
