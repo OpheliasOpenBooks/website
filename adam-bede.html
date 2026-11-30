@@ -43,7 +43,7 @@
  <p class="status" id="message" role="status">Preparing 55 chapters…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">read the complete book at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source">Complete 1859 public-domain novel <em>Adam Bede</em> by George Eliot, including six books, all 55 chapters and the epilogue. Text from <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">Project Gutenberg eBook 507</a>, stored locally. Narration is created by this site's browser reader, not a prerecorded audiobook.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source">Complete 1859 public-domain novel <em>Adam Bede</em> by George Eliot, including six books, all 55 chapters and the epilogue. Text from <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">Project Gutenberg eBook 507</a>, stored locally. Narration is created by this site's browser reader, not a prerecorded audiobook.</div></div></div><script src="public/js/ophelia-narration.js?v=adam-bede-chapters-20261129b"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -126,7 +126,11 @@ function getText(){
 function adamBedeNarrationParts(){
  const introduction=chapterAnnouncementForSpeech();
  const prose=speechChunks(getText()).map(text=>({text}));
- return introduction?[{text:introduction,heading:true},...prose]:prose;
+ // Attach the heading after segmentation, in the same audible utterance as
+ // the opening sentence, rather than as a separate short utterance.
+ if(introduction&&prose.length)prose[0]={text:introduction+'\n\n'+prose[0].text,heading:true};
+ else if(introduction)prose.push({text:introduction,heading:true});
+ return prose;
 }
 function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
 // This function is copied from the original Alice reader to preserve its exact
@@ -212,12 +216,12 @@ function startSpeech(startAt=speechResumeAt){
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((part,i)=>{
    const u=new SpeechSynthesisUtterance(part.text);let ended=false;
-   if(part.heading)u.__opheliaChapterIntro=true;
+   // Keep the combined title and opening sentence available to the word slider.
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
      started=true;utterance=u;speechCursor=startAt+i;clearTimeout(startTimer);
-     note('Reading page '+(state.page+1)+' of '+pages.length+'…');updatePlay();};
+     note((part.heading?'Announcing '+pages[state.page].sectionName+' · ':'')+'Reading page '+(state.page+1)+' of '+pages.length+'…');updatePlay();};
    u.onend=()=>{if(token!==speechToken||!speaking||ended)return;
      ended=true;completed++;
      if(completed===chunks.length){clearTimeout(startTimer);pageSpeechDone=true;if(!paused)finishPage(token);}
