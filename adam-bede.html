@@ -114,12 +114,19 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
+function chapterAnnouncementForSpeech(){
+ const page=pages[state.page];
+ if(!page||(state.page>0&&pages[state.page-1].section===page.section))return '';
+ return page.sectionName.replace(/&/g,'and').replace(/[.!?]+$/,'')+'.';
+}
 function getText(){
  const page=pages[state.page];if(!page)return '';
- const first=state.page===0||pages[state.page-1].section!==page.section;
- const intro=first?segments[page.section].name+'. ':'';
- const spoken=first&&page.section>0&&page.paragraphs[0]===segments[page.section].heading?page.paragraphs.slice(1):page.paragraphs;
- return intro+spoken.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
+ return page.paragraphs.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
+}
+function adamBedeNarrationParts(){
+ const introduction=chapterAnnouncementForSpeech();
+ const prose=speechChunks(getText()).map(text=>({text}));
+ return introduction?[{text:introduction,heading:true},...prose]:prose;
 }
 function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
 // This function is copied from the original Alice reader to preserve its exact
@@ -196,15 +203,16 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=adamBedeNarrationParts().slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;
  let started=false,completed=0;
  const voice=pickVoice();
  // Queue all grammatical sentences for this page, as Alice does.
- speechQueue=chunks.map((t,i)=>{
-   const u=new SpeechSynthesisUtterance(t);let ended=false;
+ speechQueue=chunks.map((part,i)=>{
+   const u=new SpeechSynthesisUtterance(part.text);let ended=false;
+   if(part.heading)u.__opheliaChapterIntro=true;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
@@ -218,7 +226,7 @@ function startSpeech(startAt=speechResumeAt){
    return u;
  });
  note('Starting narration…');
- try{if(window.OpheliaNarration&&window.OpheliaNarration.speakWithPauses){window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused);}else{for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}}}
+ try{if(window.OpheliaNarration&&window.OpheliaNarration.speakWithPauses){window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused,{sectionAnnouncement:false});}else{for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}}}
  catch{stop();note('Narration could not start in this browser.');return;}
  if(token===speechToken&&!started)startTimer=setTimeout(()=>{if(token===speechToken&&!started&&!paused){stop();note('No narration started. Choose another English voice in Settings.');}},10000);
  updatePlay();
