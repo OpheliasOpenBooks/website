@@ -644,6 +644,11 @@ function setupBook(raw){
    ...original.slice(6).map(p=>p.replace(/\s*\n\s*/g,' ').replace(/\bthose are taken in their Turn\b/,'those that are taken in their Turn'))
   ];
  }
+ // Restore continuous prose on page 279 without merging distinct paragraphs or changing pagination.
+ const gazetteContinuation=paged[278];
+ if(gazetteContinuation?.section===22&&gazetteContinuation.paragraphs.length===5&&gazetteContinuation.paragraphs[0].startsWith('As to the Religious Courtship,')&&gazetteContinuation.paragraphs[4]==='Gentlemen of the House of Representatives,'){
+  gazetteContinuation.paragraphs=gazetteContinuation.paragraphs.map(p=>p.replace(/\s*\n\s*/g,' '));
+ }
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));
  $('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
