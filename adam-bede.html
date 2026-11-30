@@ -353,6 +353,8 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 43: clarify the blacksmith's dialect for narration only.
+  text=text.replace(/\bFolks mun ha['’]\s+hoss[- ]shoes,\s*praichin['’]\s+or no praichin['’]\s*:\s*the divil canna lay hould o['’]\s*me for that\b/g,"Folks must have horseshoes, preaching or no preaching. The devil cannot lay hold of me for that");
   // Dinah's sermon: clarify dialect and pacing without modernizing the Bible quotation.
   // After 'heard', read is an infinitive (pronounced reed).
   text=text.replace(/\bclergyman read these words\b/g,'clergyman reed these words').replace(/Jesus Christ spoke those words\s*[—–-]\s*he said he came\s*[_*]?to preach the Gospel to the poor\s*[:;][_*\s]*(?=I don['’]t know)/gi,"Jesus Christ spoke those words. He said he came to preach the Gospel to the poor. ")
