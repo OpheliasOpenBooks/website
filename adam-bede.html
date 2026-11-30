@@ -363,6 +363,8 @@ function chapterAnnouncementForSpeech(){
    .replace(/\bthee['’]st\s+forgot\b/gi,m=>keepCase(m,'you have forgotten'))
    .replace(/\bat\s+fur\s+end\b/gi,m=>keepCase(m,'at the far end'))
    .replace(/\bchop\s+in\s+atween\b/gi,m=>keepCase(m,'cut in between'))
+   // Voice-only phonetics for Ben's "favright" and the modernized page-six line.
+   .replace(/\b(?:gran['’]\s+favright|grand\s+favou?rite)(?=\s+Adam\s+Bede\b)/gi,m=>keepCase(m,'grand fay-vuh-rit'))
    // Page 6: Ben asks whether Adam has changed his mind about women preaching.
    .replace(/\bAre\s+ye\s+a-turnin['’]\s+roun['’](?=,)/gi,m=>keepCase(m,'Are you turning round'))
    .replace(/\bI thought ye war dead again th['’]\s+women preachin['’],\s+a while agoo\?/gi,'I thought you were dead against women preaching, a while ago?')
