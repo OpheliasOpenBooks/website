@@ -353,6 +353,17 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Dinah's sermon: clarify dialect and pacing without modernizing the Bible quotation.
+  text=text.replace(/Jesus Christ spoke those words\s*[—–-]\s*he said he came\s*[_*]?to preach the Gospel to the poor\s*[:;][_*\s]*(?=I don['’]t know)/gi,"Jesus Christ spoke those words. He said he came to preach the Gospel to the poor. ")
+   .replace(/\bI don['’]t know whether you ever thought about those words much, but I will tell you when I remember first hearing them\b/g,"I don’t know whether you have ever thought much about those words, but I will tell you when I remember first hearing them")
+   .replace(/\bmy aunt as brought me up\b/g,"my aunt who brought me up")
+   .replace(/\bI remember his face well:\s*he was a very old man, and had very long white hair;\s*his voice\b/g,"I remember his face well. He was a very old man and had very long white hair. His voice")
+   .replace(/\bI was a little girl and scarcely knew anything, and this old man seemed to me such a different sort of a man from anybody I had ever seen before that I thought he had perhaps come down from the sky to preach to us, and I said,/g,"I was a little girl and scarcely knew anything. This old man seemed so different from anybody I had ever seen before that I thought he had perhaps come down from the sky to preach to us, and I said,")
+   .replace(/\bgo back to the sky to-night\b/g,"go back to the sky tonight")
+   .replace(/\bThat man of God was Mr\.\s+Wesley\b/g,"That man of God was Mister Wesley")
+   .replace(/\bwhat our blessed Lord did\s*[—–-]\s*preaching the Gospel to the poor\s*[—–-]\s*and he entered into his rest eight years ago\b/g,"what our blessed Lord did: preaching the Gospel to the poor. And he entered into his rest eight years ago")
+   .replace(/\ba foolish thoughtless child then\b/g,"a foolish, thoughtless child then")
+   .replace(/\bHe told us as (?=[‘’'“"]?Gospel\b)/g,"He told us that ");
   // Thee't is context-sensitive: you are, you will, or you have.
   text=text.replace(/\bthee['’]t(?=\s+coom\b)/gi,m=>keepCase(m,'you have'))
    .replace(/\bthee['’]t(?=\s+(?:allays\s+(?:stay|stick)|work\s+thyself|help\s+me|gi['’]\s+away|ne['’]er\s+do|bring\s+on|see\b|not\s+take|do\s+as|never\s+look|find\s+out))/gi,m=>keepCase(m,'you will'))
