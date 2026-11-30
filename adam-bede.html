@@ -532,6 +532,9 @@ const adamBedePageEighteenSpoken=[
   "“Your servant, sir; good evening.”",
   "The traveller put his horse into a quick walk up the village, but when he approached the Green, the beauty of the view that lay on his right hand, the singular contrast presented by the groups of villagers with the knot of Methodists near the maple, and perhaps yet more, curiosity to see the young female preacher, proved too much for his anxiety to get to the end of his journey, and he paused."
 ];
+// Page 23: guide musical pronunciation and retain the Prayer Book names and refrain.
+const adamBedePageTwentyThreeOriginal="“Old Joshway,” as he is irreverently called by his neighbours, is in a state of simmering indignation; but he has not yet opened his lips except to say, in a resounding bass undertone, like the tuning of a violoncello, “Sehon, King of the Amorites; for His mercy endureth for ever; and Og the King of Basan: for His mercy endureth for ever”—a quotation which may seem to have slight bearing on the present occasion, but, as with every other anomaly, adequate knowledge will show it to be a natural sequence. Mr. Rann was inwardly maintaining the dignity of the Church in the face of this scandalous irruption of Methodism, and as that dignity was bound up with his own sonorous utterance of the responses, his argument naturally suggested a quotation from the psalm he had read the last Sunday afternoon.";
+const adamBedePageTwentyThreeSpoken="“Old Joshway,” as he is irreverently called by his neighbours, is in a state of simmering indignation; but he has not yet opened his lips except to say, in a resounding base undertone, like the tuning of a cello, “Sehon, King of the Amorites; for His mercy endureth for ever; and Og, the King of Basan: for His mercy endureth for ever.” A quotation which may seem to have slight bearing on the present occasion, but as with every other anomaly, adequate knowledge will show it to be a natural sequence. Mr. Rann was inwardly maintaining the dignity of the Church in the face of this scandalous irruption of Methodism, and as that dignity was bound up with his own sonorous utterance of the responses, his argument naturally suggested a quotation from the psalm he had read the last Sunday afternoon.";
 function getText(){
  const page=pages[state.page];if(!page)return '';
  if(state.page===5&&page.paragraphs.length===adamBedePageSixOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixOriginal[i]))return adamBedePageSixSpoken.join(' ');
@@ -541,6 +544,7 @@ function getText(){
  if(state.page===15&&page.paragraphs.length===adamBedePageSixteenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSixteenOriginal[i]))return adamBedePageSixteenSpoken.join(' ');
  if(state.page===16&&page.paragraphs.length===adamBedePageSeventeenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageSeventeenOriginal[i]))return adamBedePageSeventeenSpoken.map(p=>p.replace(/_([^_]+)_/g,'$1')).join(' ');
  if(state.page===17&&page.paragraphs.length===adamBedePageEighteenOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedePageEighteenOriginal[i]))return adamBedePageEighteenSpoken.join(' ');
+ if(state.page===22&&page.paragraphs.length===1&&page.paragraphs[0]===adamBedePageTwentyThreeOriginal)return adamBedePageTwentyThreeSpoken;
  const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
  return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
