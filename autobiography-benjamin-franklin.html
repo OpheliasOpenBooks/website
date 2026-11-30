@@ -33,6 +33,7 @@
 #prose .franklin-daily-schedule th[scope=row]{width:28%;color:var(--gold);font-weight:bold}
 #prose .franklin-daily-schedule td strong,#prose .franklin-daily-schedule td em{display:block;margin-bottom:.35em}
 #prose .franklin-daily-schedule td em{color:var(--muted)}
+#prose p.franklin-provisions-list{white-space:pre-line;line-height:1.85;margin:0 0 1.5em;padding:.65em 1em;border-left:2px solid var(--gold);overflow-wrap:break-word}
 #prose .almanac-verse{white-space:pre-line;line-height:1.65;padding:0 .5em;font-style:italic}
 #prose .almanac-heading{font:normal 1.15em Georgia,serif;color:var(--gold);text-align:center;margin:1em 0}
 #prose .almanac-note-intro{font-size:.83em;color:var(--muted);border-left:2px solid var(--gold);padding-left:.8em}
@@ -308,9 +309,11 @@ const franklinHistoricalWords=Object.freeze({
 function franklinCase(word,replacement){
  return /^[A-Z]/.test(word)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
 }
+const franklinProvisionsSource="6 lbs. loaf sugar. 6 lbs. good Muscovado do. 1 lb. good green tea. 1 lb. good bohea do. 6 lbs. good ground coffee. 6 lbs. chocolate. 1-2 cwt. best white biscuit. 1-2 lb. pepper. 1 quart best white wine vinegar. 1 Gloucester cheese. 1 kegg containing 20 lbs. good butter. 2 doz. old Madeira wine. 2 gallons Jamaica spirits. 1 bottle flour of mustard. 2 well-cur'd hams. 1-2 dozen dry'd tongues. 6 lbs. rice. 6 lbs. raisins.";
+const franklinProvisionsText="Six pounds of loaf sugar. Six pounds of good Muscovado sugar. One pound of good green tea. One pound of good Bohea tea. Six pounds of good ground coffee. Six pounds of chocolate. Half a hundredweight of the best white biscuit. Half a pound of pepper. One quart of the best white wine vinegar. One Gloucester cheese. One keg containing twenty pounds of good butter. Two dozen bottles of old Madeira wine. Two gallons of Jamaica spirits. One bottle of flour of mustard. Two well-cured hams. Half a dozen dried tongues. Six pounds of rice. Six pounds of raisins.";
 function normalizeFranklinSpeech(paragraph){
- // Page 218: expand fractions, quantities and ditto marks in the officers' provisions list for speech only.
- if(paragraph=== "6 lbs. loaf sugar. 6 lbs. good Muscovado do. 1 lb. good green tea. 1 lb. good bohea do. 6 lbs. good ground coffee. 6 lbs. chocolate. 1-2 cwt. best white biscuit. 1-2 lb. pepper. 1 quart best white wine vinegar. 1 Gloucester cheese. 1 kegg containing 20 lbs. good butter. 2 doz. old Madeira wine. 2 gallons Jamaica spirits. 1 bottle flour of mustard. 2 well-cur'd hams. 1-2 dozen dry'd tongues. 6 lbs. rice. 6 lbs. raisins.")return "Six pounds of loaf sugar. Six pounds of good Muscovado sugar. One pound of good green tea. One pound of good Bohea tea. Six pounds of good ground coffee. Six pounds of chocolate. Half a hundredweight of the best white biscuit. Half a pound of pepper. One quart of the best white wine vinegar. One Gloucester cheese. One keg containing twenty pounds of good butter. Two dozen bottles of old Madeira wine. Two gallons of Jamaica spirits. One bottle of flour of mustard. Two well-cured hams. Half a dozen dried tongues. Six pounds of rice. Six pounds of raisins.";
+ // Page 218: use the same expanded wording for the reader and narration.
+ if(paragraph===franklinProvisionsSource)return franklinProvisionsText;
  return paragraph
   // Speak the historical Note.-- heading with a natural pause, not a literal dot.
   .replace(/^(\s*["“']?Note)\.\s*(?:--+|[—–])\s*/i,'$1, ')
@@ -569,7 +572,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{if(p===almanacNoteMarker)return renderAlmanacEditorialNote();if(p===almanacJunePoem||p===almanacJulyPoem){const el=document.createElement('p');el.className='almanac-verse';el.textContent=p;return el;}if(p===almanacJuneHeading||p===almanacJulyHeading){const el=document.createElement('h3');el.className='almanac-heading';el.textContent=p;return el;}if(p===almanacNoteIntro){const el=document.createElement('p');el.className='almanac-note-intro';el.textContent=p;return el;}if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
+ $('prose').replaceChildren(...page.paragraphs.map(p=>{if(p===franklinProvisionsSource){const el=document.createElement('p');el.className='franklin-provisions-list';el.textContent=franklinProvisionsText.replace(/\. /g,'.\n');return el;}if(p===almanacNoteMarker)return renderAlmanacEditorialNote();if(p===almanacJunePoem||p===almanacJulyPoem){const el=document.createElement('p');el.className='almanac-verse';el.textContent=p;return el;}if(p===almanacJuneHeading||p===almanacJulyHeading){const el=document.createElement('h3');el.className='almanac-heading';el.textContent=p;return el;}if(p===almanacNoteIntro){const el=document.createElement('p');el.className='almanac-note-intro';el.textContent=p;return el;}if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
