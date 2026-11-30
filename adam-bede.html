@@ -354,7 +354,8 @@ function chapterAnnouncementForSpeech(){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
   // Dinah's sermon: clarify dialect and pacing without modernizing the Bible quotation.
-  text=text.replace(/Jesus Christ spoke those words\s*[—–-]\s*he said he came\s*[_*]?to preach the Gospel to the poor\s*[:;][_*\s]*(?=I don['’]t know)/gi,"Jesus Christ spoke those words. He said he came to preach the Gospel to the poor. ")
+  // After 'heard', read is an infinitive (pronounced reed).
+  text=text.replace(/\bclergyman read these words\b/g,'clergyman reed these words').replace(/Jesus Christ spoke those words\s*[—–-]\s*he said he came\s*[_*]?to preach the Gospel to the poor\s*[:;][_*\s]*(?=I don['’]t know)/gi,"Jesus Christ spoke those words. He said he came to preach the Gospel to the poor. ")
    .replace(/\bI don['’]t know whether you ever thought about those words much, but I will tell you when I remember first hearing them\b/g,"I don’t know whether you have ever thought much about those words, but I will tell you when I remember first hearing them")
    .replace(/\bmy aunt as brought me up\b/g,"my aunt who brought me up")
    .replace(/\bI remember his face well:\s*he was a very old man, and had very long white hair;\s*his voice\b/g,"I remember his face well. He was a very old man and had very long white hair. His voice")
