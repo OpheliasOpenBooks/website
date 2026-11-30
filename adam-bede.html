@@ -329,7 +329,11 @@ function chapterAnnouncementForSpeech(){
   "hersen": "herself",
   "feyther": "father",
   "welly": "nearly",
-  "summat": "something"
+  "summat": "something",
+  "aff": "off",
+  "ye": "you",
+  "atween": "between",
+  "earnin\'s": "earnings"
 };
  const adamBedeDialectPattern=new RegExp("(?<![A-Za-z'’])(?:"+Object.keys(adamBedeDialect).sort((a,b)=>b.length-a.length).map(key=>key.replace(/'/g,"['’]")).join("|")+")(?![A-Za-z])","gi");
  function normalizeAdamBedeSpeech(value){
@@ -345,6 +349,7 @@ function chapterAnnouncementForSpeech(){
    .replace(/\bDost\s+think\b/gi,m=>keepCase(m,'do you think'))
    .replace(/\bthee['’]st\s+forgot\b/gi,m=>keepCase(m,'you have forgotten'))
    .replace(/\bat\s+fur\s+end\b/gi,m=>keepCase(m,'at the far end'))
+   .replace(/\bchop\s+in\s+atween\b/gi,m=>keepCase(m,'cut in between'))
    .replace(adamBedeDialectPattern,m=>{
      const replacement=adamBedeDialect[m.toLowerCase().replace(/’/g,"'")];
      return replacement===undefined?m:keepCase(m,replacement);
