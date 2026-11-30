@@ -43,7 +43,7 @@
  <p class="status" id="message" role="status">Preparing 55 chapters…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">read the complete book at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source">Complete 1859 public-domain novel <em>Adam Bede</em> by George Eliot, including six books, all 55 chapters and the epilogue. Text from <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">Project Gutenberg eBook 507</a>, stored locally. Narration is created by this site's browser reader, not a prerecorded audiobook.</div></div></div><script src="public/js/ophelia-narration.js?v=adam-bede-chapters-20261129b"></script>
+<div class="source">Complete 1859 public-domain novel <em>Adam Bede</em> by George Eliot, including six books, all 55 chapters and the epilogue. Text from <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">Project Gutenberg eBook 507</a>, stored locally. Narration is created by this site's browser reader, not a prerecorded audiobook.</div></div></div><script src="public/js/ophelia-narration.js?v=adam-bede-full-titles-20261129d"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -114,12 +114,25 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
+function isAdamBedeOpeningPage(){
+ const page=pages[state.page];
+ return !!page&&(state.page===0||pages[state.page-1].section!==page.section);
+}
+function adamBedeNumber(n){
+ const small=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+ const tens=['','','twenty','thirty','forty','fifty'];
+ return n<20?small[n]:tens[Math.floor(n/10)]+(n%10?'-'+small[n%10]:'');
+}
 function chapterAnnouncementForSpeech(){
  const page=pages[state.page];
- if(!page||(state.page>0&&pages[state.page-1].section===page.section))return '';
- return page.sectionName.replace(/&/g,'and').replace(/[.!?]+$/,'')+'.';
+ if(!isAdamBedeOpeningPage())return '';
+ if(page.section>=1&&page.section<=55){
+  const title=page.paragraphs[0].replace(/_([^_]+)_/g,'$1').replace(/[.!?]+$/,'');
+  return 'Chapter '+adamBedeNumber(page.section)+'. '+title+'.';
+ }
+ if(page.section===56)return 'Epilogue.';
+ return 'Title and Prefatory Material.';
 }
-
  // Narration-only expansion of verified Adam Bede dialect and contractions.
  const adamBedeDialect={
   "thee'st": "you have",
@@ -371,14 +384,15 @@ function chapterAnnouncementForSpeech(){
 
 function getText(){
  const page=pages[state.page];if(!page)return '';
- return page.paragraphs.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
+ const prose=isAdamBedeOpeningPage()&&page.section>=1&&page.section<=55?page.paragraphs.slice(1):page.paragraphs;
+ return prose.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
 }
 function adamBedeNarrationParts(){
  const introduction=chapterAnnouncementForSpeech();
  const prose=speechChunks(normalizeAdamBedeSpeech(getText())).map(text=>({text}));
  // Attach the heading after segmentation, in the same audible utterance as
  // the opening sentence, rather than as a separate short utterance.
- if(introduction&&prose.length)prose[0]={text:introduction+'\n\n'+prose[0].text,heading:true};
+ if(introduction&&prose.length)prose[0]={text:introduction+' '+prose[0].text,heading:true};
  else if(introduction)prose.push({text:introduction,heading:true});
  return prose;
 }
