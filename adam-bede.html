@@ -581,14 +581,36 @@ const adamBedeOpeningSpoken=[
   "Here, some measurement was to be taken which required more concentrated attention, and the sonorous voice subsided into a low whistle; but it presently broke out again with renewed vigour:",
   "Let all thy converse be sincere, thy conscience as the noonday clear."
 ];
+// Match Franklin's smoother pacing: combine short grammatical units without
+// altering their words or punctuation, and avoid stacking delays on native speech.
+function adamBedeBatchPieces(pieces){
+ const batch=[];
+ const etcEnd=/\bet cetera\.[”’"')\]]*\s*$/i;
+ const questionEnd=/\?[”’"')\]]*\s*$/;
+ for(const text of pieces){
+  const prev=batch.at(-1);
+  if(prev&&!etcEnd.test(prev.text)&&!questionEnd.test(prev.text)&&
+     !/[\uE000-\uF8FF]/.test(prev.text+text)&&prev.text.length+1+text.length<=300){
+   prev.text+=' '+text;
+  }else batch.push({text});
+ }
+ return batch;
+}
+function adamBedePauseAfter(part){
+ if(/\bet cetera\.[”’"')\]]*\s*$/i.test(part.text))return 350;
+ const end=part.text.trim().replace(/[”’"' )\]]+$/,'');
+ if(/[.!?]$/.test(end))return 25;
+ if(/[;:—–,]$/.test(end))return 15;
+ return 0;
+}
 function adamBedeNarrationParts(){
  const introduction=chapterAnnouncementForSpeech();
  const page=pages[state.page];
  const isWorkshopOpening=state.page===1&&page.paragraphs.length===adamBedeOpeningOriginal.length&&page.paragraphs.every((p,i)=>p===adamBedeOpeningOriginal[i]);
- const prose=(isWorkshopOpening?adamBedeOpeningSpoken.flatMap(p=>speechChunks(normalizeAdamBedeSpeech(p))):speechChunks(normalizeAdamBedeSpeech(getText()))).map(text=>({text}));
+ const prose=isWorkshopOpening?adamBedeOpeningSpoken.flatMap(p=>adamBedeBatchPieces(speechChunks(normalizeAdamBedeSpeech(p)))):adamBedeBatchPieces(speechChunks(normalizeAdamBedeSpeech(getText())));
  // Read the editorial notice once, after the chapter title and before the story.
  if(isWorkshopOpening){
-  prose.unshift(...speechChunks('Editorial Note. '+adamBedeEditorialNote).map(text=>({text})));
+  prose.unshift(...adamBedeBatchPieces(speechChunks('Editorial Note. '+adamBedeEditorialNote)));
  }
  // Attach the heading after segmentation, in the same audible utterance as
  // the opening sentence, rather than as a separate short utterance.
@@ -680,6 +702,7 @@ function startSpeech(startAt=speechResumeAt){
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((part,i)=>{
    const u=new SpeechSynthesisUtterance(part.text);let ended=false;
+   u.__opheliaPauseMs=adamBedePauseAfter(part);
    // Keep the combined title and opening sentence available to the word slider.
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
