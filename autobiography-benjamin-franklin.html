@@ -309,6 +309,8 @@ function franklinCase(word,replacement){
  return /^[A-Z]/.test(word)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
 }
 function normalizeFranklinSpeech(paragraph){
+ // Page 218: expand fractions, quantities and ditto marks in the officers' provisions list for speech only.
+ if(paragraph=== "6 lbs. loaf sugar. 6 lbs. good Muscovado do. 1 lb. good green tea. 1 lb. good bohea do. 6 lbs. good ground coffee. 6 lbs. chocolate. 1-2 cwt. best white biscuit. 1-2 lb. pepper. 1 quart best white wine vinegar. 1 Gloucester cheese. 1 kegg containing 20 lbs. good butter. 2 doz. old Madeira wine. 2 gallons Jamaica spirits. 1 bottle flour of mustard. 2 well-cur'd hams. 1-2 dozen dry'd tongues. 6 lbs. rice. 6 lbs. raisins.")return "Six pounds of loaf sugar. Six pounds of good Muscovado sugar. One pound of good green tea. One pound of good Bohea tea. Six pounds of good ground coffee. Six pounds of chocolate. Half a hundredweight of the best white biscuit. Half a pound of pepper. One quart of the best white wine vinegar. One Gloucester cheese. One keg containing twenty pounds of good butter. Two dozen bottles of old Madeira wine. Two gallons of Jamaica spirits. One bottle of flour of mustard. Two well-cured hams. Half a dozen dried tongues. Six pounds of rice. Six pounds of raisins.";
  return paragraph
   // Speak the historical Note.-- heading with a natural pause, not a literal dot.
   .replace(/^(\s*["“']?Note)\.\s*(?:--+|[—–])\s*/i,'$1, ')
