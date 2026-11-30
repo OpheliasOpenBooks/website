@@ -33,6 +33,7 @@
 #prose .franklin-daily-schedule th[scope=row]{width:28%;color:var(--gold);font-weight:bold}
 #prose .franklin-daily-schedule td strong,#prose .franklin-daily-schedule td em{display:block;margin-bottom:.35em}
 #prose .franklin-daily-schedule td em{color:var(--muted)}
+#prose .gazette-masthead{font:normal 1.55em/1.25 Georgia,serif;color:var(--gold);text-align:center;margin:.45em 0 .3em;border-bottom:1px solid var(--gold);padding-bottom:.3em}#prose p.gazette-metadata{text-align:center;font-size:.83em;line-height:1.55;margin:0 0 .65em;color:var(--muted)}
 #prose p.franklin-provisions-list{white-space:pre-line;line-height:1.85;margin:0 0 1.5em;padding:.65em 1em;border-left:2px solid var(--gold);overflow-wrap:break-word}
 #prose .almanac-verse{white-space:pre-line;line-height:1.65;padding:0 .5em;font-style:italic}
 #prose .almanac-heading{font:normal 1.15em Georgia,serif;color:var(--gold);text-align:center;margin:1em 0}
@@ -315,6 +316,8 @@ function normalizeFranklinSpeech(paragraph){
  // Page 218: use the same expanded wording for the reader and narration.
  if(paragraph===franklinProvisionsSource)return franklinProvisionsText;
  return paragraph
+  // Newspaper masthead and issue date: no spoken editorial punctuation or Roman-letter spelling.
+  .replace(/^From Thursday, September 25, to Thursday, October 2, 1729\.$/,'From Thursday, September twenty-fifth, to Thursday, October second, seventeen twenty-nine.')
   // Read plural English courtesy titles phonetically and French titles in full.
   .replace(/\bMessrs\.(?=\s+[A-Z])/g,'Messerz')
   .replace(/\bM\.(?=\s+(?:Dalibard|Nollet|le Roy|de Lor)\b)/gi,'Monsieur')
@@ -577,7 +580,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{if(p===franklinProvisionsSource){const el=document.createElement('p');el.className='franklin-provisions-list';el.textContent=franklinProvisionsText.replace(/\. /g,'.\n');return el;}if(p===almanacNoteMarker)return renderAlmanacEditorialNote();if(p===almanacJunePoem||p===almanacJulyPoem){const el=document.createElement('p');el.className='almanac-verse';el.textContent=p;return el;}if(p===almanacJuneHeading||p===almanacJulyHeading){const el=document.createElement('h3');el.className='almanac-heading';el.textContent=p;return el;}if(p===almanacNoteIntro){const el=document.createElement('p');el.className='almanac-note-intro';el.textContent=p;return el;}if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
+ $('prose').replaceChildren(...page.paragraphs.map(p=>{if(page.section===22&&p==='The Pennsylvania Gazette.'){const el=document.createElement('h2');el.className='gazette-masthead';el.textContent=p;return el;}if(page.section===22&&['Transcriptions of newspaper pages','Page 1 of The Pennsylvania Gazette','Number 40.','Containing the freshest Advices Foreign and Domestick.','From Thursday, September 25, to Thursday, October 2, 1729.'].includes(p)){const el=document.createElement('p');el.className='gazette-metadata';el.textContent=p;return el;}if(p===franklinProvisionsSource){const el=document.createElement('p');el.className='franklin-provisions-list';el.textContent=franklinProvisionsText.replace(/\. /g,'.\n');return el;}if(p===almanacNoteMarker)return renderAlmanacEditorialNote();if(p===almanacJunePoem||p===almanacJulyPoem){const el=document.createElement('p');el.className='almanac-verse';el.textContent=p;return el;}if(p===almanacJuneHeading||p===almanacJulyHeading){const el=document.createElement('h3');el.className='almanac-heading';el.textContent=p;return el;}if(p===almanacNoteIntro){const el=document.createElement('p');el.className='almanac-note-intro';el.textContent=p;return el;}if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
@@ -625,6 +628,21 @@ function setupBook(raw){
  const fortPage=paged[230];
  if(fortPage?.paragraphs.length===2&&fortPage.paragraphs[0].endsWith('When they were set up, our carpenters built a stage')&&fortPage.paragraphs[1].startsWith('of boards all round within,')){
   fortPage.paragraphs=[fortPage.paragraphs.join(' ')];
+ }
+ // Clean Gutenberg's orphaned emphasis marks after pagination, preserving source and page numbers.
+ for(const page of paged)if(page.section===22)page.paragraphs=page.paragraphs.map(p=>p.replace(/_/g,''));
+ const gazettePage=paged[277];
+ if(gazettePage?.section===22&&gazettePage.paragraphs[0]==='[Transcriptions of newspaper pages]'&&gazettePage.paragraphs[2]==='Numb. XL.'&&gazettePage.paragraphs[3]==='THE'){
+  const original=gazettePage.paragraphs;
+  gazettePage.paragraphs=[
+   'Transcriptions of newspaper pages',
+   'Page 1 of The Pennsylvania Gazette',
+   'Number 40.',
+   'The Pennsylvania Gazette.',
+   'Containing the freshest Advices Foreign and Domestick.',
+   'From Thursday, September 25, to Thursday, October 2, 1729.',
+   ...original.slice(6).map(p=>p.replace(/\s*\n\s*/g,' ').replace(/\bthose are taken in their Turn\b/,'those that are taken in their Turn'))
+  ];
  }
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));
