@@ -116,7 +116,7 @@ function narrationScore(){
  };
  page.paragraphs.forEach((par,i)=>{
    if(isPoemTitle(par,i,page.paragraphs)){
-     add(par.trim(),900);return;
+     add(par.trim(),170);return;
    }
    // Wrapped source lines are not editorial full stops; use existing punctuation
    // to choose between a breath and a sentence ending.
@@ -129,8 +129,8 @@ function narrationScore(){
      for(let k=0;k<slices.length;k++){
        const part=slices[k].trim();if(!part)continue;
        const finalLine=j===lines.length-1&&k===slices.length-1;
-       let pause=/[.!?][”"')\]]*$/.test(part)?450:/[;:][”"')\]]*$/.test(part)?330:/[,—–-][”"')\]]*$/.test(part)?215:135;
-       if(finalLine)pause=Math.max(pause,650);
+       let pause=window.OpheliaNarration.pauseAfter(part);
+       if(finalLine)pause=Math.max(pause,110);
        add(part,pause);
      }
    }

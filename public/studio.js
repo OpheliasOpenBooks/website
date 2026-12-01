@@ -22,63 +22,10 @@ $('page-dots').replaceChildren();for(let i=page.ci*4;i<page.ci*4+4;i++){const b=
 function cueValid(){return Boolean(audioURL&&Number.isFinite(audio.duration)&&catalog.every((_,i)=>Number.isFinite(state.cues[i])&&state.cues[i]>=0&&state.cues[i]<audio.duration&&(i===0||state.cues[i]>state.cues[i-1])));}
 function turnHelp(){$('auto-turn').checked=state.autoTurn;$('auto-turn-help').textContent=mode==='silent'?'Choose narration in Voice & direction to listen.':mode==='device'?(state.autoTurn?'Continue to the next page and chapter when narration finishes.':'Stop after each page. Use the arrows to continue.'):(cueValid()?'Page turning follows your recording’s timings.':'Set a start time for all 48 pages to synchronize a full-book recording.');}
 function transport(){const available=mode==='device'?'speechSynthesis' in window:mode==='file'&&audioURL&&Number.isFinite(audio.duration);$('play').disabled=!available||!pageText(state.page).trim();$('play-label').textContent=playing&&!paused?'Ⅱ Pause':paused?'▶ Resume':mode==='file'?'▶ Play':'▶ Read aloud';$('play').setAttribute('aria-label',playing&&!paused?'Pause narration':paused?'Resume narration':'Play narration');$('sound').textContent=muted?'Sound off':'Sound on';$('sound').setAttribute('aria-pressed',String(muted));$('sound').disabled=mode==='silent';$('passage').classList.toggle('narrating',playing&&!paused&&state.highlight&&!muted);$('preview-mode').textContent=mode==='silent'?'Silent reading':mode==='device'?'Browser narration':'Imported audio';$('narrator-picker').hidden=mode!=='device';$('seek-wrap').hidden=mode!=='file'||!audioURL;turnHelp();}
-function stop(reset=false){generation++;clearTimeout(startTimer);if('speechSynthesis' in window)window.speechSynthesis.cancel();audio.pause();if(reset&&audioURL)audio.currentTime=0;playing=false;paused=false;utterance=null;speechQueue=[];speechResumeAt=0;pageSpeechDone=false;transport();}
+function stop(reset=false){generation++;clearTimeout(startTimer);window.OpheliaNarration.clearReading();if('speechSynthesis' in window)window.speechSynthesis.cancel();audio.pause();if(reset&&audioURL)audio.currentTime=0;playing=false;paused=false;utterance=null;speechQueue=[];speechResumeAt=0;pageSpeechDone=false;transport();}
 // Boundaries follow English sentences, not a fixed number of characters.
 // Keep the author's punctuation for the voice's own prosody.
-function speechChunks(text){
- const clean=text.replace(/\*\s*/g,'').replace(/\s+/g,' ').trim();
- if(!clean)return [];
- // Mask non-terminal periods for segmentation only; slice the untouched source.
- const protectedText=clean
-  .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Rev|St|Capt|Lt|Col|Gen|Sr|Jr)\./gi,m=>m.replace(/\./g,'\uE000'))
-  .replace(/\b(?:[A-Za-z]\.){2,}/g,m=>m.replace(/\./g,'\uE000'))
-  .replace(/\b[A-Z]\.(?=\s+(?:[A-Z]\.|[A-Z][a-z]))/g,m=>m.replace('.','\uE000'))
-  .replace(/(\d)\.(?=\d)/g,'$1\uE000');
- let segments;
- if(typeof Intl!=='undefined'&&typeof Intl.Segmenter==='function'){
-  segments=Array.from(new Intl.Segmenter('en',{granularity:'sentence'}).segment(protectedText),x=>clean.slice(x.index,x.index+x.segment.length).trim());
- }else{
-  // Fallback for older browsers: terminal punctuation plus its closing quotes.
-  segments=[];let start=0;const ends=/[.!?]+[”’"')\]]*(?:\s+|$)/g;let m;
-  while((m=ends.exec(protectedText))){segments.push(clean.slice(start,ends.lastIndex).trim());start=ends.lastIndex;}
-  if(start<clean.length)segments.push(clean.slice(start).trim());
- }
- // A quotation followed by “said Alice” is still one spoken sentence.
- // Likewise keep parenthetical continuations and ellipses with their continuation.
- const sentences=[];
- for(const part of segments.filter(Boolean)){
-  const previous=sentences.at(-1)||'';
-  if(previous&&(/^[a-z,;:—–)\]]/.test(part)||/(?:\.\.\.|…)\s*[”’"']?$/.test(previous)))sentences[sentences.length-1]+=' '+part;
-  else sentences.push(part);
- }
- const chunks=[];
- for(const sentence of sentences){
-  if(sentence.length<=360){chunks.push(sentence);continue;}
-  // Long Victorian sentences may need breaths. Use a clause boundary only;
-  // never cut a word, name, unpunctuated phrase, or parenthetical aside in half.
-  const cuts=[];let depth=0;
-  for(let i=0;i<sentence.length;i++){
-   const c=sentence[i];if(c==='('||c==='[')depth++;
-   if(c===')'||c===']')depth=Math.max(0,depth-1);
-   if(depth)continue;
-   const tail=sentence.slice(i+1);
-   if(/[;:—–]/.test(c)||c===','&&/^\s+(?:and|but|or|so|yet|for|while|although|which|who|when|where|because|as|if)\b/i.test(tail)){
-    let end=i+1;while(/[”’"']/.test(sentence[end]||'')&&end<sentence.length)end++;
-    // Require existing whitespace: joining chunks must reproduce the source.
-    if(/\s/.test(sentence[end]||''))cuts.push(end);
-   }
-  }
-  let start=0;
-  while(sentence.length-start>360){
-   const nearby=cuts.filter(c=>c-start>=100&&c-start<=320);
-   const cut=nearby.at(-1)||cuts.find(c=>c-start>320);
-   if(!cut||sentence.length-cut<40)break;
-   chunks.push(sentence.slice(start,cut).trim());start=cut;
-  }
-  if(sentence.slice(start).trim())chunks.push(sentence.slice(start).trim());
- }
- return chunks;
-}
+function speechChunks(text){return window.OpheliaNarration.speechChunks(text);}
 function setNarrationSpeed(value){
  const next=Math.min(2,Math.max(.5,Number(value)||1)),wasPlaying=playing&&!paused,hadSpeech=mode==='device'&&playing,cursor=speechCursor;
  state.speed=next;audio.playbackRate=next;
@@ -108,12 +55,12 @@ function speak(startAt=0){
   return u;
  });
  status('Starting narration…');
- try{for(const u of speechQueue){if(token!==generation)break;synth.speak(u);}}
+ try{window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===generation,()=>paused,{sectionAnnouncement:false});}
  catch{stop();status('Narration could not start. Try another voice in Settings.');return;}
  if(token===generation&&!started)startTimer=setTimeout(()=>{if(token===generation&&!started&&!paused){stop();status('No narration started. Choose another voice in Settings; your device may need an English speech voice installed.');}},10000);
  transport();
 }
-async function play(){if(mode==='device'&&muted)muted=false;if(playing&&!paused){if(mode==='device')window.speechSynthesis.pause();else audio.pause();paused=true;status('Narration paused.');transport();return}if(paused){paused=false;if(mode==='device'&&pageSpeechDone){finishPage();return;}if(mode==='device')window.speechSynthesis.resume();else{try{await audio.play()}catch{playing=false;status('Playback could not resume. Press Play again.')}}transport();return}if(mode==='device'){speak(speechResumeAt);return}if(mode==='file'&&audioURL){if(cueValid()&&(audio.currentTime<state.cues[state.page]||(state.page+1<catalog.length&&audio.currentTime>=state.cues[state.page+1])||audio.ended))audio.currentTime=state.cues[state.page];audio.muted=muted;audio.playbackRate=state.speed;try{await audio.play();playing=true;paused=false;transport();status('Playing your imported recording.')}catch{status('Audio could not play. Try another supported file.')}}}
+async function play(){if(mode==='device'&&muted)muted=false;if(playing&&!paused){if(mode==='device'){if(!window.OpheliaNarration.pauseReading())window.speechSynthesis.pause();}else audio.pause();paused=true;status('Narration paused.');transport();return}if(paused){paused=false;if(mode==='device'&&pageSpeechDone){finishPage();return;}if(mode==='device'){if(!window.OpheliaNarration.resumeReading())window.speechSynthesis.resume();}else{try{await audio.play()}catch{playing=false;status('Playback could not resume. Press Play again.')}}transport();return}if(mode==='device'){speak(speechResumeAt);return}if(mode==='file'&&audioURL){if(cueValid()&&(audio.currentTime<state.cues[state.page]||(state.page+1<catalog.length&&audio.currentTime>=state.cues[state.page+1])||audio.ended))audio.currentTime=state.cues[state.page];audio.muted=muted;audio.playbackRate=state.speed;try{await audio.play();playing=true;paused=false;transport();status('Playing your imported recording.')}catch{status('Audio could not play. Try another supported file.')}}}
 function go(index){const resume=playing&&!paused;stop();state.page=Math.max(0,Math.min(catalog.length-1,index));state.finished=false;render();timingFields();save();scrollPage();if(mode==='file'&&cueValid()){audio.currentTime=state.cues[state.page];if(resume)play()}else if(mode==='device'&&resume&&!muted)speak();else status('Page '+(state.page+1)+' of '+catalog.length+'.');}
 function loadVoices(){const supported='speechSynthesis' in window;voices=supported?window.speechSynthesis.getVoices():[];const list=$('voice-list');list.replaceChildren();list.add(new Option(supported?'Automatic · browser default':'Read-aloud unavailable',''));for(const v of voices)list.add(new Option(v.name+' · '+v.lang,v.voiceURI));if(state.voice&&!voices.some(v=>v.voiceURI===state.voice))state.voice='';if(!voiceChosen&&!state.voice)state.voice=(voices.find(v=>/^en-GB/.test(v.lang))||voices.find(v=>/^en/.test(v.lang)))?.voiceURI||'';list.value=state.voice;list.disabled=!supported;transport();}
 function selectPanel(name){const headings={manuscript:['01','The manuscript','All twelve chapters, in one place.'],voice:['02','Voice & direction','Give the story its character.'],art:['03','The illustrations','Wonder on every other page.'],settings:['04','Reader settings','A comfortable place to read.']};document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='panel-'+name);document.querySelectorAll('.nav-item').forEach(b=>{b.classList.toggle('active',b.dataset.panel===name);if(b.dataset.panel===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const h=headings[name];$('step').textContent=h[0];$('panel-title').textContent=h[1];$('panel-subtitle').textContent=h[2];}

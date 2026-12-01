@@ -541,27 +541,26 @@
         if(i<parts.length-1)withHiss.push(HISS_MARKER);
       }
     }
-    return withHiss;
+    // Let the device voice carry punctuation within short passages, as in Jane Eyre.
+    const batches=[];
+    for(const phrase of withHiss){
+      const previous=batches.at(-1);
+      if(previous && previous.length+1+phrase.length<=300 &&
+         !etcSentenceEnd.test(previous) && !/[\uE000-\uF8FF]/.test(previous+phrase) &&
+         !/\?[”’"')\]]*$/.test(previous) && !/^chapter\b/i.test(previous)){
+        batches[batches.length-1]+=' '+phrase;
+      }else batches.push(phrase);
+    }
+    return batches;
   }
 
   function pauseAfter(text){
     const value=String(text||'').trim();
-    if(!value)return 15;
     if(etcSentenceEnd.test(value))return 350;
-    // Speech engines already include punctuation intonation and a natural
-    // end-of-utterance breath. Avoid stacking a second long scripted pause.
     const clean=value.replace(/[”’"' )\]]+$/,'').trim();
-    const words=value.replace(/[.!?]+[”’"']?$/,'').trim().split(/\s+/);
-    const heading=words.length>=2&&words.length<=13&&/^[A-Z][^.!?]*\.$/.test(value)&&
-      words.filter(w=>/^[A-Z][a-z]+/.test(w)).length>=Math.max(2,words.length-3)&&
-      !/[“”"?!]/.test(value);
-    if(heading)return 170; // chapter and section headings still get a brief beat
-    if(/[?!]$/.test(clean))return 115;
-    if(/[.!]$/.test(clean))return 85;
-    if(/[;:]$/.test(clean))return 65;
-    if(/[—–]$/.test(clean))return 65;
-    if(/,$/.test(clean))return 35;
-    return 15;
+    if(/[.!?]$/.test(clean))return 25;
+    if(/[;:—–,]$/.test(clean))return 15;
+    return 0;
   }
   // Resume marker: exact word when the browser emits word boundaries.
   // The marked-up text is not saved to the manuscript or reading progress.
@@ -999,7 +998,8 @@
             if(el.checked!==Boolean(value)){el.checked=Boolean(value);el.dispatchEvent(new Event('change',{bubbles:true}));}
           }else if(Number.isFinite(Number(value))){
             const v=Math.max(Number(el.min)||0,Math.min(Number(el.max)||100,Number(value)));
-            if(Number(el.value)!==v){el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}
+            const option=el.tagName==='SELECT'?[...el.options].find(o=>Number(o.value)===v):null;
+            if((el.tagName!=='SELECT'||option)&&Number(el.value)!==v){el.value=option?option.value:String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}
           }
         }
         const event=(key==='speed'||key==='size')?'input':'change';
@@ -1013,5 +1013,5 @@
     // DOMContentLoaded precedes async book-text loading, but follows inline control setup.
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
   })();
-  root.OpheliaNarration=Object.freeze({version:'1.4.27',normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.28',normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,pauseReading,resumeReading,clearReading});
 })(window);

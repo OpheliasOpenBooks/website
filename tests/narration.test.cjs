@@ -246,9 +246,9 @@ assert.equal(n.normalizeForSpeech("Ste. 210, New York"),"Ste. 210, New York");
 assert.equal(n.normalizeForSpeech("Mr. Smith and Mrs. Smith spoke."),
   "Mister Smith and Missus Smith spoke.");
 const saints=n.speechChunks('Hospital of St. Joseph and Ste. Mary, Buda-Pesth. I write by desire of Mr. Harker.');
-assert.equal(saints.length,2,'no extra pause at St. or Ste.');
-assert.equal(saints[0],'Hospital of Saint Joseph and Saint Mary, Buda-Pesth.');
-assert.equal(saints[1],'I write by desire of Mister Harker.');
+assert.deepEqual(Array.from(saints),['Hospital of Saint Joseph and Saint Mary, Buda-Pesth. I write by desire of Mister Harker.']);
+assert.deepEqual(Array.from(n.speechChunks('Books, etc. Then she left.')),['Books, et cetera.','Then she left.']);
+assert.equal(n.pauseAfter('Books, et cetera.'),350);
 
 // Existing lower-case honorific readings remain valid after the Hon. rule.
 assert.equal(n.normalizeForSpeech('mr. Jones met dr. Watson.'),
@@ -264,19 +264,19 @@ assert.equal(n.normalizeForSpeech('HON. Arthur Holmwood.'),
 assert.equal(n.normalizeForSpeech('Her dear hon. friend sent a note.'),
   'Her dear hon. friend sent a note.');
 assert.deepEqual(Array.from(n.speechChunks('The Hon. Arthur Holmwood visited. Then he left.')),
-  ['The Honorable Arthur Holmwood visited.','Then he left.']);
+  ['The Honorable Arthur Holmwood visited. Then he left.']);
 
 // Sentence boundaries, honorifics and chapter/title pause handling.
-assert.equal(n.speechChunks('Mr. Darcy spoke. Then Elizabeth replied.').length,2);
+assert.equal(n.speechChunks('Mr. Darcy spoke. Then Elizabeth replied.').length,1);
 assert.equal(n.speechChunks('Chapter One. The evening fell.').length,2);
 // Short punctuation-led rests avoid double-pausing on top of device TTS.
 // The historic long pauses here predated the library-wide pacing revision.
-assert.equal(n.pauseAfter('The Merry Adventures of Robin Hood.'),170);
-assert.equal(n.pauseAfter('And then he left.'),85);
-assert.equal(n.pauseAfter('Was he there?'),115);
-assert.equal(n.pauseAfter('He said;'),65);
-assert.equal(n.pauseAfter('The letter arrived,'),35);
-assert.equal(n.pauseAfter('He returned—'),65);
+assert.equal(n.pauseAfter('The Merry Adventures of Robin Hood.'),25);
+assert.equal(n.pauseAfter('And then he left.'),25);
+assert.equal(n.pauseAfter('Was he there?'),25);
+assert.equal(n.pauseAfter('He said;'),15);
+assert.equal(n.pauseAfter('The letter arrived,'),15);
+assert.equal(n.pauseAfter('He returned—'),15);
 
 // Speech must be started sequentially, with an observable delay.
 const heard=[],ended=[];
@@ -288,7 +288,7 @@ const utterances=[
 n.speakWithPauses(synth,utterances,()=>true,()=>false);
 assert.deepEqual(heard,['A Chapter Title.']);
 assert.equal(ended[0],'title');
-assert.ok(timers.length&&timers[0].ms===170);
+assert.ok(timers.length&&timers[0].ms===25);
 timers.shift().fn();
 assert.deepEqual(heard,['A Chapter Title.','He made a low bow.']);
 assert.deepEqual(ended,['title','body']);
