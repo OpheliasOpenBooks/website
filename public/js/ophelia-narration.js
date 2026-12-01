@@ -780,6 +780,7 @@
   function hideWordPosition(){
     if(wordPositionControl){wordPositionControl.wrap.hidden=true;wordPositionControl.input.disabled=true;}
   }
+  const libraryRate=1;
   function speakWithPauses(synth,utterances,isCurrent,isPaused,options={}){
     clearReading();
     if(!utterances||!utterances.length)return null;
@@ -788,7 +789,7 @@
       const first=utterances[0];
       // A separate source keeps existing onend/page-turn counts unchanged.
       utterances.unshift({
-        text:intro,voice:first.voice,lang:first.lang,rate:first.rate,
+        text:intro,voice:first.voice,lang:first.lang,rate:libraryRate,
         pitch:first.pitch,volume:first.volume,__opheliaChapterIntro:true,
         // Clear the reader's startup timeout while the title is being spoken.
         onstart:e=>first.onstart?.(e)
@@ -882,7 +883,7 @@
       if(raw===HISS_MARKER&&hissContext?.state==='running'){
         try{
           const ctx=hissContext;
-          const duration=Math.max(.8,Math.min(1.5,1.2/(source.rate||1)));
+          const duration=1.2;
           const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate);
           const samples=buffer.getChannelData(0);
           for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
@@ -916,8 +917,9 @@
       const id=++serial,base=start;
       const VoiceUtterance=root.SpeechSynthesisUtterance;
       const u=VoiceUtterance?new VoiceUtterance(spoken):{text:spoken};
-      for(const key of ['voice','lang','rate','pitch','volume'])
+      for(const key of ['voice','lang','pitch','volume'])
         if(source[key]!==undefined)u[key]=source[key];
+      u.rate=libraryRate;
       // Preserve interrogative intonation on every chosen narrator voice.
       if(/\?[”’"')\]]*\s*$/.test(spoken))
         u.pitch=Math.min(1.15,Math.max(1.11,u.pitch||1));
@@ -978,14 +980,23 @@
   // Only bind controls actually present on a reading page. Never change the manuscript.
   (function synchronizeReaderPreferences(){
     const preferenceKey='ophelia-library-settings-v1';
-    const ids={speed:['speed','reader-speed'],size:['size','reader-size'],voice:['voice','reader-voice'],night:['dark','night'],auto:['autoturn','auto','auto-turn']};
+    const ids={size:['size','reader-size'],voice:['voice','reader-voice'],night:['dark','night'],auto:['autoturn','auto','auto-turn']};
     const element=(key)=>typeof document.getElementById==='function'?ids[key].map(id=>document.getElementById(id)).find(Boolean):null;
     const getStored=()=>{try{return JSON.parse(localStorage.getItem(preferenceKey)||'{}')||{};}catch{return {};}};
     const commit=(key,value)=>{try{const state=getStored();state[key]=value;localStorage.setItem(preferenceKey,JSON.stringify(state));}catch{}};
     const bind=()=>{
+      for(const id of ['speed','reader-speed','french-tempo']){
+        const control=document.getElementById?.(id);
+        if(!control)continue;
+        const changed=Number(control.value)!==libraryRate;
+        control.value=String(libraryRate);
+        control.disabled=true;
+        control.title='All books use the library narration speed of 1×.';
+        if(changed)control.dispatchEvent(new Event('input',{bubbles:true}));
+      }
       const settings=getStored();
       for(const key of Object.keys(ids)){
-        const el=element(key);if(!el||el.dataset.opheliaLibraryBound)return;
+        const el=element(key);if(!el||el.dataset.opheliaLibraryBound)continue;
         el.dataset.opheliaLibraryBound='true';
         // Restore shared choices only after a book has initialized its own reader.
         if(Object.prototype.hasOwnProperty.call(settings,key)){
@@ -1002,10 +1013,10 @@
             if((el.tagName!=='SELECT'||option)&&Number(el.value)!==v){el.value=option?option.value:String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}
           }
         }
-        const event=(key==='speed'||key==='size')?'input':'change';
+        const event=(key==='size')?'input':'change';
         el.addEventListener(event,()=>{
           if(key==='night'||key==='auto')commit(key,el.checked);
-          else if(key==='speed'||key==='size')commit(key,Number(el.value));
+          else if(key==='size')commit(key,Number(el.value));
           else commit(key,el.value);
         });
       }
@@ -1013,5 +1024,5 @@
     // DOMContentLoaded precedes async book-text loading, but follows inline control setup.
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
   })();
-  root.OpheliaNarration=Object.freeze({version:'1.4.28',normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.29',libraryRate,normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
