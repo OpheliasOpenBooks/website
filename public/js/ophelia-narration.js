@@ -161,6 +161,9 @@
     // Keep original orthography in the book and do not affect other titles.
     if(/(?:^|\/)jane-eyre\.html$/i.test(root.location?.pathname||'')){
       text=text.replace(/\bSphynx\b/gi,word=>word[0]===word[0].toUpperCase()?'Sfinx':'sfinx');
+      // Eld means old age and is pronounced /ɛld/, rhyming with held.
+      // Use a speech-only phonetic cue so the device does not spell it out.
+      text=text.replace(/\beld\b/gi,word=>word[0]==='E'?'Elled':'elled');
       // Speech-only long A and ee in lady, including the possessive.
       text=text.replace(/\blady\b/gi,word=>word[0]==='L'?'Laydee':'laydee');
     }

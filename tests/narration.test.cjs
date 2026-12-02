@@ -19,6 +19,14 @@ vm.runInNewContext(source,sandbox,{filename:'ophelia-narration.js'});
 const n=sandbox.window.OpheliaNarration;
 assert.ok(n&&n.speechChunks&&n.speakWithPauses,'shared narrator is available');
 
+// Jane Eyre: pronounce archaic eld as one syllable, rhyming with held.
+const eldLine='It was no more the withered limb of eld than my own';
+sandbox.window.location={pathname:'/website/jane-eyre.html'};
+assert.equal(n.normalizeForSpeech(eldLine),'It was no more the withered limb of elled than my own');
+assert.ok(n.speechChunks(eldLine).join(' ').includes('limb of elled than'));
+delete sandbox.window.location;
+assert.equal(n.normalizeForSpeech(eldLine),eldLine);
+
 // Global note-marker rules protect narration in prose, plays, and poetry.
 // Only the spoken string changes; source text and stage directions are intact.
 assert.equal(n.normalizeForSpeech('Thy love [12] remains.[1082]'),'Thy love remains.');
