@@ -199,6 +199,8 @@ function flowingJaneChunks(parts){
 function janePauseAfter(part,next){
  if(part.pauseMs!=null)return part.pauseMs;
  if(!next)return 0;
+ // Page 282: finish the English sentence before addressing the dowagers in French.
+ if(/\bas you are\.[”’"')\]]*\s*$/i.test(part.text)&&/^[“‘"']?\s*Mesdames\b/i.test(next.text))return 280;
  if(part.lang!==next.lang)return 15;
  const clean=part.text.trim().replace(/[”’"' )\]]+$/,'');
  if(/[.!?]$/.test(clean))return 25;
