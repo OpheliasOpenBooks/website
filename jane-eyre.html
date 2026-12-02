@@ -59,7 +59,7 @@
 </div>
 <div class="source">The complete 1847 novel by Charlotte Brontë, including her preface and all 38 chapters. The locally hosted text is based on <a href="https://standardebooks.org/ebooks/charlotte-bronte/jane-eyre" target="_blank" rel="noopener">Standard Ebooks’ public-domain edition</a>. Historical pen-and-ink illustration by F. H. Townsend (1897), from <a href="https://www.gutenberg.org/ebooks/1260" target="_blank" rel="noopener">Project Gutenberg’s illustrated edition</a>. Narration uses the reader’s browser voices.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.29"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.30"></script>
 <script src="public/js/ophelia-jane-french.js?v=1.4-dommage"></script>
 <script>
 'use strict';
@@ -68,7 +68,6 @@ const $=id=>document.getElementById(id);
 const STORAGE='ophelia-jane-eyre-1847-alice-voice-v1';
 let state={page:0, voice:'', speed:1, size:20, night:false, autoTurn:true, bookmark:-1, frenchVoice:'', frenchTempo:1, frenchPitch:1};
 try{Object.assign(state,JSON.parse(localStorage.getItem(STORAGE)||'{}'));}catch{}
-state.frenchTempo=1;
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}};
 let soundOn=true;
 let initialRender=true;
@@ -311,7 +310,7 @@ function updateVoices(){
  $('french-voice').value=french.some(v=>v.voiceURI===state.frenchVoice)?state.frenchVoice:'';
  const matched=window.OpheliaJaneFrench?.chooseFrenchVoice(voiceList,pickVoice(),state.frenchVoice);
  $('french-voice-note').textContent=french.length
-  ?'French voice: '+(matched?.name||'installed voice')+'. Both voices share the same volume and base speed, but their natural timbres differ. Adjust French tone above to blend them.'
+  ?'French voice: '+(matched?.name||'installed voice')+'. Both voices share the same volume and base speed, but their natural timbres differ. Adjust French tempo and tone above to blend them.'
   :'No French narrator is installed. Add a French speech voice in your device settings for reliable pronunciation. English narration is unaffected.';
 }
 function applySettings(){$('speed').value=state.speed;$('speedview').value=state.speed+'×';$('size').value=state.size;$('sizeview').value=state.size+' px';$('dark').checked=state.night;$('autoturn').checked=state.autoTurn;document.body.classList.toggle('night',state.night);document.documentElement.style.setProperty('--text-size',state.size+'px');$('french-tempo').value=state.frenchTempo;$('french-tempo-view').value=Number(state.frenchTempo).toFixed(2)+'×';$('french-pitch').value=state.frenchPitch;$('french-pitch-view').value=Number(state.frenchPitch).toFixed(2)+'×';}

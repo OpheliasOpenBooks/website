@@ -1,5 +1,5 @@
 /* Ophelia's Open Book — shared spoken-text preparation.
- * Version 1.4.27. Load before each reader's inline narration code.
+ * Version 1.4.30. Load before each reader's inline narration code.
  *
  * Normalize only the words sent to speech synthesis: the printed book,
  * headings, pagination, bookmarks and original manuscripts are unchanged.
@@ -789,7 +789,7 @@
       const first=utterances[0];
       // A separate source keeps existing onend/page-turn counts unchanged.
       utterances.unshift({
-        text:intro,voice:first.voice,lang:first.lang,rate:libraryRate,
+        text:intro,voice:first.voice,lang:first.lang,rate:first.rate??libraryRate,
         pitch:first.pitch,volume:first.volume,__opheliaChapterIntro:true,
         // Clear the reader's startup timeout while the title is being spoken.
         onstart:e=>first.onstart?.(e)
@@ -883,7 +883,7 @@
       if(raw===HISS_MARKER&&hissContext?.state==='running'){
         try{
           const ctx=hissContext;
-          const duration=1.2;
+          const duration=Math.max(.8,Math.min(1.5,1.2/(source.rate||libraryRate)));
           const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate);
           const samples=buffer.getChannelData(0);
           for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
@@ -919,7 +919,7 @@
       const u=VoiceUtterance?new VoiceUtterance(spoken):{text:spoken};
       for(const key of ['voice','lang','pitch','volume'])
         if(source[key]!==undefined)u[key]=source[key];
-      u.rate=libraryRate;
+      u.rate=Number.isFinite(Number(source.rate))&&Number(source.rate)>0?Number(source.rate):libraryRate;
       // Preserve interrogative intonation on every chosen narrator voice.
       if(/\?[”’"')\]]*\s*$/.test(spoken))
         u.pitch=Math.min(1.15,Math.max(1.11,u.pitch||1));
@@ -985,14 +985,35 @@
     const getStored=()=>{try{return JSON.parse(localStorage.getItem(preferenceKey)||'{}')||{};}catch{return {};}};
     const commit=(key,value)=>{try{const state=getStored();state[key]=value;localStorage.setItem(preferenceKey,JSON.stringify(state));}catch{}};
     const bind=()=>{
-      for(const id of ['speed','reader-speed','french-tempo']){
-        const control=document.getElementById?.(id);
-        if(!control)continue;
-        const changed=Number(control.value)!==libraryRate;
-        control.value=String(libraryRate);
-        control.disabled=true;
-        control.title='All books use the library narration speed of 1×.';
-        if(changed)control.dispatchEvent(new Event('input',{bubbles:true}));
+      // A common default, not a mandatory rate. French tempo remains local to Jane Eyre.
+      const speedControls=['speed','reader-speed'].map(id=>document.getElementById?.(id)).filter(Boolean);
+      const savedSpeed=Number(getStored().speed);
+      const preferred=Number.isFinite(savedSpeed)&&savedSpeed>=.5&&savedSpeed<=2?savedSpeed:libraryRate;
+      const primary=speedControls[0];
+      if(primary&&!primary.dataset.opheliaLibrarySpeedBound){
+        // Older compact readers have a small set of speed choices; retain them and add the full range.
+        for(const el of speedControls){
+          if(el.tagName==='SELECT'&&typeof root.Option==='function'){
+            for(const rate of [.5,.75,1,1.25,1.5,1.75,2,preferred]){
+              if(![...el.options].some(o=>Number(o.value)===rate))el.add(new root.Option(rate+'×',String(rate)));
+            }
+          }else if(el.type==='range'){
+            el.min='0.5';el.max='2';
+          }
+          el.disabled=false;
+          el.title='Adjust narration speed; 1× is the library default.';
+        }
+        const option=primary.tagName==='SELECT'?[...primary.options].find(o=>Number(o.value)===preferred):null;
+        if(Number(primary.value)!==preferred&&(primary.tagName!=='SELECT'||option)){
+          primary.value=option?option.value:String(preferred);
+          primary.dispatchEvent(new Event(primary.tagName==='SELECT'?'change':'input',{bubbles:true}));
+        }
+        for(const el of speedControls){
+          el.dataset.opheliaLibrarySpeedBound='true';
+          const remember=()=>{const rate=Number(el.value);if(Number.isFinite(rate)&&rate>=.5&&rate<=2)commit('speed',rate);};
+          el.addEventListener('input',remember);
+          el.addEventListener('change',remember);
+        }
       }
       const settings=getStored();
       for(const key of Object.keys(ids)){
@@ -1024,5 +1045,5 @@
     // DOMContentLoaded precedes async book-text loading, but follows inline control setup.
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
   })();
-  root.OpheliaNarration=Object.freeze({version:'1.4.29',libraryRate,normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.30',libraryRate,normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,pauseReading,resumeReading,clearReading});
 })(window);

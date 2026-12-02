@@ -333,7 +333,7 @@ const toRead=[{text:'He spoke to Meena quietly.',lang:'en-GB',rate:1.1,
   onend(){finished++;}}];
 n.speakWithPauses(resumableSynth,toRead,()=>true,()=>false);
 assert.equal(spoken.length,1);
-assert.equal(spoken[0].rate,1,'old book speeds yield to the fixed library rate');
+assert.equal(spoken[0].rate,1.1,'the selected narration speed is honored');
 spoken[0].onboundary({name:'word',charIndex:12});
 assert.equal(n.pauseReading(),true);
 const yellowMark=contentEl.children.find(x=>x.kind==='mark');
@@ -347,7 +347,7 @@ assert.equal(n.resumeReading(),true);
 assert.equal(contentEl.children.find(x=>x.kind==='mark'),undefined);
 assert.equal(contentEl.children.map(x=>x.textContent).join(''),'He spoke to Mina quietly.');
 assert.equal(spoken[1].text,'Meena quietly.','resume from tracked word, not sentence start');
-assert.equal(spoken[1].rate,1,'resume uses the same fixed reading speed');
+assert.equal(spoken[1].rate,1.1,'resume retains the chosen reading speed');
 assert.equal(spoken[1].lang,'en-GB','the chosen narrator locale is retained');
 spoken[1].onend({});
 assert.equal(finished,1,'a finished utterance is counted exactly once');

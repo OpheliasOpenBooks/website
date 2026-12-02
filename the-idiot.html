@@ -35,7 +35,7 @@ header{background:#254438;color:#fff5e4;border-bottom:4px solid var(--gold);padd
 <div class="page-count" id="page-count">Part I · Chapter I · Page 1</div>
 <div class="transport"><button id="prev" disabled aria-label="Previous page">←</button><button class="play" id="play" disabled>▶ Read aloud</button><button id="next" disabled aria-label="Next page">→</button></div>
 <p id="status" class="status" role="status">Checking complete locally hosted source…</p>
-<div class="settings"><label for="speed">Narration speed <span id="speed-label">1×</span></label><input id="speed" type="range" min=".7" max="1.6" step=".05" value="1">
+<div class="settings"><label for="speed">Narration speed <span id="speed-label">1×</span></label><input id="speed" type="range" min="0.5" max="2" step=".05" value="1">
 <label for="size">Text size <span id="size-label">21 px</span></label><input id="size" type="range" min="16" max="29" step="1" value="21">
 <label class="check"><input id="auto" type="checkbox" checked>Turn pages automatically</label>
 <button id="night" class="button-wide">Evening reading theme</button>
@@ -45,7 +45,7 @@ header{background:#254438;color:#fff5e4;border-bottom:4px solid var(--gold);padd
 <p class="status">Original English translation, published before 1931. Source: <a href="https://www.gutenberg.org/ebooks/2638" target="_blank" rel="noopener noreferrer">Project Gutenberg #2638</a>. Historical cover artwork is a modern reconstruction, not an original binding photograph.</p>
 </aside></div>
 <footer class="notes">The Idiot is in the public domain in the United States. This reader hosts the full Eva Martin translation in four text files, with 50 chapters. Historical wording and spellings have been preserved, apart from presentation cleanup of transcription marks for reading aloud. <a href="catalog.html">Back to Library</a>.</footer>
-<script src="public/js/ophelia-narration.js?v=1.4.29"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.30"></script>
 <script>
 (() => {
 'use strict';
@@ -86,11 +86,11 @@ else if(end<text.length){
  if(cut)end=startAt+cut.index+cut[0].length;
  else{const space=windowText.lastIndexOf(' ');if(space>0)end=startAt+space+1;}
 }
-const segment=text.slice(startAt,end);const u=new SpeechSynthesisUtterance(segment.replace(/\bNo\.\s/g,'Number ').replace(/\bMessrs\./g,'messieurs').replace(/\bHon\.\s/g,'Honorable '));u.rate=window.OpheliaNarration.libraryRate;u.lang='en-US';
+const segment=text.slice(startAt,end);const u=new SpeechSynthesisUtterance(segment.replace(/\bNo\.\s/g,'Number ').replace(/\bMessrs\./g,'messieurs').replace(/\bHon\.\s/g,'Honorable '));u.rate=Number(state.speed)||1;u.lang='en-US';
 u.onboundary=ev=>{if(myToken!==token)return;if(Number.isFinite(ev.charIndex)&&ev.charIndex>=0){state.pos=Math.min(text.length,startAt+ev.charIndex);save();}};
 u.onend=()=>{if(myToken!==token||!reading)return;state.pos=end;save();setTimeout(()=>{if(myToken===token&&reading)speak()},window.OpheliaNarration.pauseAfter(u.text.replace(/\betc\./gi,'et cetera.')))};u.onerror=()=>{if(myToken!==token)return;reading=false;show();$('status').textContent='Narration stopped. Press Read aloud to continue.';};
 window.speechSynthesis.speak(u);}
-function start(){if(!hasLoaded)return;if(!('speechSynthesis'in window))return;if(reading){cancel();$('status').textContent='Paused · Your place is saved.';return;}if(state.pos>=currentText().length)state.pos=0;token++;window.speechSynthesis.cancel();reading=true;$('play').textContent='⏸ Pause';$('status').textContent='Reading aloud · Pause to save the current word.';if(state.pos===0&&state.page===0){const loc=locate(state.chapter);const heading='Part '+labels[loc.part]+'. Chapter '+(loc.index+1)+'.';const intro=new SpeechSynthesisUtterance(heading);intro.lang='en-US';intro.rate=window.OpheliaNarration.libraryRate;const t=token;intro.onend=()=>{if(t===token&&reading)speak()};intro.onerror=()=>{if(t===token&&reading)speak()};window.speechSynthesis.speak(intro);}else speak();}
+function start(){if(!hasLoaded)return;if(!('speechSynthesis'in window))return;if(reading){cancel();$('status').textContent='Paused · Your place is saved.';return;}if(state.pos>=currentText().length)state.pos=0;token++;window.speechSynthesis.cancel();reading=true;$('play').textContent='⏸ Pause';$('status').textContent='Reading aloud · Pause to save the current word.';if(state.pos===0&&state.page===0){const loc=locate(state.chapter);const heading='Part '+labels[loc.part]+'. Chapter '+(loc.index+1)+'.';const intro=new SpeechSynthesisUtterance(heading);intro.lang='en-US';intro.rate=Number(state.speed)||1;const t=token;intro.onend=()=>{if(t===token&&reading)speak()};intro.onerror=()=>{if(t===token&&reading)speak()};window.speechSynthesis.speak(intro);}else speak();}
 loadSaved();document.body.classList.toggle('night',!!state.night);document.documentElement.style.setProperty('--reader-size',state.size+'px');$('size').value=String(state.size);$('size-label').textContent=state.size+' px';$('speed').value=String(state.speed);$('speed-label').textContent=state.speed+'×';
 $('chapter').replaceChildren();for(let i=0;i<total;i++){const loc=locate(i);const option=document.createElement('option');option.value=String(i);option.textContent='Part '+labels[loc.part]+' — Chapter '+(loc.index+1);$('chapter').append(option)}
 $('chapter').addEventListener('change',()=>go(Number($('chapter').value)));
