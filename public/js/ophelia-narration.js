@@ -168,6 +168,10 @@
       // Do not change the five occurrences meaning the past tense of wind.
       text=text.replace(/\bwound(?=\s+(?:me|you)\b)/gi,w=>w[0]==='W'?'Woond':'woond');
       text=text.replace(/\b(Mason['’]s\s+)wounds\b/gi,'$1woonds');
+      // Page 342: syllabic emphasis in print must not split spoken words.
+      // Retain the rhetorical em dash and colon between the words.
+      text=text.replace(/\bex[-‐‑]act[-‐‑]ly\b/gi,w=>w[0]==='E'?'Exactly':'exactly');
+      text=text.replace(/\bpre[-‐‑]cise[-‐‑]ly\b/gi,w=>w[0]==='P'?'Precisely':'precisely');
       // Speech-only long A and ee in lady, including the possessive.
       text=text.replace(/\blady\b/gi,word=>word[0]==='L'?'Laydee':'laydee');
     }

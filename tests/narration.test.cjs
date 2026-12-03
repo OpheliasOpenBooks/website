@@ -26,6 +26,13 @@ assert.equal(n.normalizeForSpeech(eldLine),'It was no more the withered limb of 
 assert.ok(n.speechChunks(eldLine).join(' ').includes('limb of elled than'));
 delete sandbox.window.location;
 assert.equal(n.normalizeForSpeech(eldLine),eldLine);
+const syllabicJane='“Ex-act-ly—pre-cise-ly: with your usual acuteness.”';
+sandbox.window.location={pathname:'/website/jane-eyre.html'};
+assert.equal(n.normalizeForSpeech(syllabicJane),'“Exactly—precisely: with your usual acuteness.”');
+assert.ok(n.speechChunks(syllabicJane).join(' ').includes('Exactly'));
+assert.ok(n.speechChunks(syllabicJane).join(' ').includes('precisely:'));
+delete sandbox.window.location;
+
 
 // Global note-marker rules protect narration in prose, plays, and poetry.
 // Only the spoken string changes; source text and stage directions are intact.
