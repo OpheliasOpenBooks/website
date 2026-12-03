@@ -173,6 +173,9 @@
       // Page 358: the adjacent period and em dash make some voices say "dot".
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
+      // Render this dialect passage in intelligible English for speech only.
+      text=text.replace(/\bI knawn['’]t how they can understand t['’]\s*one t['’]\s*other:\s*and if either o['’]\s*ye went there,\s*ye could tell what they said, I guess\?/gi,
+        'I don’t know how they can understand one another: and if either of you went there, you could tell what they said, I guess?');
       // Page 408: keep the sentence stop without voicing the adjacent dash.
       text=text.replace(/\b(you would reply)\.[\s\u2060]*—[\s\u2060]*(?=I guess rightly\b)/gi,'$1. ');
       // Page 342: syllabic emphasis in print must not split spoken words.

@@ -41,6 +41,9 @@ assert.ok(n.speechChunks('now or hereafter.—Go.”').join(' ').includes('herea
 assert.equal(n.normalizeForSpeech('you would reply.—I guess rightly?”'),'you would reply. I guess rightly?”');
 assert.equal(n.normalizeForSpeech('you would reply.\u2060—I guess rightly?”'),'you would reply. I guess rightly?”');
 assert.ok(n.speechChunks('you would reply.—I guess rightly?”').join(' ').includes('reply. I guess rightly'));
+const janeDialect="Well, for sure case, I knawn’t how they can understand t’ one t’other: and if either o’ ye went there, ye could tell what they said, I guess?”";
+assert.equal(n.normalizeForSpeech(janeDialect),"Well, for sure case, I don’t know how they can understand one another: and if either of you went there, you could tell what they said, I guess?”");
+assert.ok(n.speechChunks(janeDialect).join(' ').includes('understand one another:'));
 
 delete sandbox.window.location;
 
