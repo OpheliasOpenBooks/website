@@ -38,6 +38,9 @@ assert.equal(n.normalizeForSpeech('They lived their lives.'),'They lived their l
 assert.equal(n.normalizeForSpeech('now or hereafter.—Go.”'),'now or hereafter. Go.”');
 assert.equal(n.normalizeForSpeech('now or hereafter.\u2060—Go.”'),'now or hereafter. Go.”');
 assert.ok(n.speechChunks('now or hereafter.—Go.”').join(' ').includes('hereafter. Go'));
+assert.equal(n.normalizeForSpeech('you would reply.—I guess rightly?”'),'you would reply. I guess rightly?”');
+assert.equal(n.normalizeForSpeech('you would reply.\u2060—I guess rightly?”'),'you would reply. I guess rightly?”');
+assert.ok(n.speechChunks('you would reply.—I guess rightly?”').join(' ').includes('reply. I guess rightly'));
 
 delete sandbox.window.location;
 

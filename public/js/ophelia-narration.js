@@ -173,6 +173,8 @@
       // Page 358: the adjacent period and em dash make some voices say "dot".
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
+      // Page 408: keep the sentence stop without voicing the adjacent dash.
+      text=text.replace(/\b(you would reply)\.[\s\u2060]*—[\s\u2060]*(?=I guess rightly\b)/gi,'$1. ');
       // Page 342: syllabic emphasis in print must not split spoken words.
       // Retain the rhetorical em dash and colon between the words.
       text=text.replace(/\bex[-‐‑]act[-‐‑]ly\b/gi,w=>w[0]==='E'?'Exactly':'exactly');
