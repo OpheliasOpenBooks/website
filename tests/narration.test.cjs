@@ -50,6 +50,10 @@ assert.ok(n.speechChunks(janeDialect2).join(' ').includes('give over studying;')
 const janeDialect3='“Ah, childer!” said she, “it fair troubles me to go into yond’ room now: it looks so lonesome wi’ the chair empty and set back in a corner.”';
 assert.equal(n.normalizeForSpeech(janeDialect3),'“Ah, children!” said she, “it really troubles me to go into that room now: it looks so lonesome with the chair empty and set back in a corner.”');
 assert.ok(n.speechChunks(janeDialect3).join(' ').includes('lonesome with the chair'));
+const hannahPassage='He hadn’t time, bairn: he was gone in a minute, was your father. He had been a bit ailing like the day before, but naught to signify; and when Mr. St. John asked if he would like either o’ ye to be sent for, he fair laughed at him. He began again with a bit of a heaviness in his head the next day—that is, a fortnight sin’—and he went to sleep and niver wakened: he wor a’most stark when your brother went into t’ chamber and fand him. Ah, childer! that’s t’ last o’ t’ old stock—for ye and Mr. St. John is like of different soart to them ‘at’s gone; for all your mother wor mich i’ your way, and a’most as book-learned. She wor the pictur’ o’ ye, Mary: Diana is more like your father.';
+const hannahSpoken=n.normalizeForSpeech(hannahPassage);
+for(const phrase of ['time, child:', 'a bit unwell the day before, but nothing to speak of;', 'either of you to be sent for', 'a fortnight ago', 'never woke: he was almost stiff', 'the chamber and found him', 'Ah, children!', 'the last of the old stock', 'of a different sort from those who are gone;', 'although your mother was much like you', 'She was the picture of you, Mary:'])assert.ok(hannahSpoken.includes(phrase),phrase);
+assert.ok(n.speechChunks(hannahPassage).join(' ').includes('never woke:'));
 
 delete sandbox.window.location;
 

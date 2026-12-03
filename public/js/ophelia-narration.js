@@ -174,6 +174,16 @@
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
       // Render this dialect passage in intelligible English for speech only.
+      // Hannah's account of the Rivers father's death: preserve meaning and punctuation.
+      text=text.replace(/\bHe hadn['’]t time, bairn:/gi,'He hadn’t time, child:');
+      text=text.replace(/\ba bit ailing like the day before, but naught to signify;/gi,'a bit unwell the day before, but nothing to speak of;');
+      text=text.replace(/\beither o['’]\s*ye to be sent for, he fair laughed at him\./gi,'either of you to be sent for, he really laughed at him.');
+      text=text.replace(/\ba fortnight sin['’](?=[\s\u2060]*—)/gi,'a fortnight ago');
+      text=text.replace(/\bniver wakened:\s*he wor a['’]most stark when your brother went into t['’]\s*chamber and fand him\./gi,'never woke: he was almost stiff when your brother went into the chamber and found him.');
+      text=text.replace(/\bthat['’]s t['’]\s*last o['’]\s*t['’]\s*old stock/gi,'that’s the last of the old stock');
+      text=text.replace(/\bfor ye and Mr\.\s*St\.\s*John is like of different soart to them ['‘’]at['’]s gone;/gi,'for you and Mr. St. John seem to be of a different sort from those who are gone;');
+      text=text.replace(/\bfor all your mother wor mich i['’]\s*your way, and a['’]most as book-learned\./gi,'although your mother was much like you, and almost as book-learned.');
+      text=text.replace(/\bShe wor the pictur['’]\s*o['’]\s*ye, Mary:/gi,'She was the picture of you, Mary:');
       text=text.replace(/\bAh, childer!/gi,'Ah, children!');
       text=text.replace(/\bit fair troubles me to go into yond['’]\s*room now:\s*it looks so lonesome wi['’]\s*the chair empty and set back in a corner\./gi,'it really troubles me to go into that room now: it looks so lonesome with the chair empty and set back in a corner.');
       text=text.replace(/\bVarry like:\s*but give ower studying;\s*ye['’]ve done enough for tonight\./gi,'Very likely: but give over studying; you’ve done enough for tonight.');
