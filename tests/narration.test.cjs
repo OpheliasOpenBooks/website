@@ -44,6 +44,9 @@ assert.ok(n.speechChunks('you would reply.—I guess rightly?”').join(' ').inc
 const janeDialect="Well, for sure case, I knawn’t how they can understand t’ one t’other: and if either o’ ye went there, ye could tell what they said, I guess?”";
 assert.equal(n.normalizeForSpeech(janeDialect),"Well, for sure case, I don’t know how they can understand one another: and if either of you went there, you could tell what they said, I guess?”");
 assert.ok(n.speechChunks(janeDialect).join(' ').includes('understand one another:'));
+const janeDialect2='“Varry like: but give ower studying; ye’ve done enough for tonight.”';
+assert.equal(n.normalizeForSpeech(janeDialect2),'“Very likely: but give over studying; you’ve done enough for tonight.”');
+assert.ok(n.speechChunks(janeDialect2).join(' ').includes('give over studying;'));
 
 delete sandbox.window.location;
 
