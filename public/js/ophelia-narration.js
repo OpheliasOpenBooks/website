@@ -174,6 +174,8 @@
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
       // Render this dialect passage in intelligible English for speech only.
+      text=text.replace(/\bAh, childer!/gi,'Ah, children!');
+      text=text.replace(/\bit fair troubles me to go into yond['’]\s*room now:\s*it looks so lonesome wi['’]\s*the chair empty and set back in a corner\./gi,'it really troubles me to go into that room now: it looks so lonesome with the chair empty and set back in a corner.');
       text=text.replace(/\bVarry like:\s*but give ower studying;\s*ye['’]ve done enough for tonight\./gi,'Very likely: but give over studying; you’ve done enough for tonight.');
       text=text.replace(/\bI knawn['’]t how they can understand t['’]\s*one t['’]\s*other:\s*and if either o['’]\s*ye went there,\s*ye could tell what they said, I guess\?/gi,
         'I don’t know how they can understand one another: and if either of you went there, you could tell what they said, I guess?');

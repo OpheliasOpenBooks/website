@@ -47,6 +47,9 @@ assert.ok(n.speechChunks(janeDialect).join(' ').includes('understand one another
 const janeDialect2='“Varry like: but give ower studying; ye’ve done enough for tonight.”';
 assert.equal(n.normalizeForSpeech(janeDialect2),'“Very likely: but give over studying; you’ve done enough for tonight.”');
 assert.ok(n.speechChunks(janeDialect2).join(' ').includes('give over studying;'));
+const janeDialect3='“Ah, childer!” said she, “it fair troubles me to go into yond’ room now: it looks so lonesome wi’ the chair empty and set back in a corner.”';
+assert.equal(n.normalizeForSpeech(janeDialect3),'“Ah, children!” said she, “it really troubles me to go into that room now: it looks so lonesome with the chair empty and set back in a corner.”');
+assert.ok(n.speechChunks(janeDialect3).join(' ').includes('lonesome with the chair'));
 
 delete sandbox.window.location;
 
