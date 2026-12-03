@@ -422,7 +422,7 @@
     // whereas "wound" as the past tense of "wind" is /waʊnd/.
     // Change clear injury nouns ONLY in the spoken copy; do not rewrite
     // the historical text or past-tense motion verbs ("we wound along").
-    const woundText=leadText.replace(/\b((?:(?:my|his|her|its|our|your|their|the|a|an|this|that|these|those|other|tiny|small|little|punctured|open|deep|old|palpitating|terrible)\s+){1,3})(wounds?)\b(?!\s+(?:watch|clock|spring|mechanism|up)\b)/gi,
+    const woundText=leadText.replace(/\b((?:(?:my|his|her|its|our|your|their|the|a|an|this|that|these|those|other|tiny|small|little|punctured|open|deep|old|palpitating|terrible|gaping)\s+){1,3})(wounds?)\b(?!\s+(?:watch|clock|spring|mechanism|up)\b)/gi,
       (whole,prefix,noun)=>prefix+(noun[0]==='W'?'W':'w')+'oond'+(noun.toLowerCase()==='wounds'?'s':''));
     return woundText.replace(/\bread\b/gi,(word,offset,all)=>{
       const prior=all.slice(Math.max(0,offset-45),offset);

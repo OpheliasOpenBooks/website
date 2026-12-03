@@ -125,6 +125,9 @@ assert.ok(n.speechChunks('Lucy was pale and wan-looking.').join(' ').includes('w
 
 // Dracula, injury noun: "wound" must rhyme with "swooned", not "round".
 // Keep the different past tense of "wind" unchanged.
+const gapingWound='The gaping wound of my wrongs, too, was now quite healed;';
+assert.equal(n.normalizeForSpeech(gapingWound),'The gaping woond of my wrongs, too, was now quite healed;');
+assert.ok(n.speechChunks(gapingWound).join(' ').includes('gaping woond of my wrongs'));
 const bandagedWound='By-and-by he bound up my wound, and sent me downstairs.';
 assert.equal(n.normalizeForSpeech(bandagedWound),
   'By-and-by he bound up my woond, and sent me downstairs.');
