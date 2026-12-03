@@ -57,6 +57,9 @@ assert.ok(n.speechChunks(hannahPassage).join(' ').includes('never woke:'));
 const hannahWarning='I’m fear’d you have some ill plans agate, that bring you about folk’s houses at this time o’ night.';
 assert.equal(n.normalizeForSpeech(hannahWarning),'I’m afraid you have some ill plans underway, that bring you about people’s houses at this time of night.');
 assert.ok(n.speechChunks(hannahWarning).join(' ').includes('ill plans underway'));
+const hannahDressmaker='“Ye’ve not been used to sarvant’s wark, I see by your hands,” she remarked. “Happen ye’ve been a dressmaker?”';
+assert.equal(n.normalizeForSpeech(hannahDressmaker),'“You’ve not been used to servant’s work, I see by your hands,” she remarked. “Perhaps you’ve been a dressmaker?”');
+assert.ok(n.speechChunks(hannahDressmaker).join(' ').includes('servant’s work'));
 
 delete sandbox.window.location;
 

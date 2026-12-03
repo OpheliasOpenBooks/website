@@ -174,6 +174,8 @@
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
       // Render this dialect passage in intelligible English for speech only.
+      text=text.replace(/\bYe['’]ve not been used to sarvant['’]s wark, I see by your hands,/gi,'You’ve not been used to servant’s work, I see by your hands,');
+      text=text.replace(/\bHappen ye['’]ve been a dressmaker\?/gi,'Perhaps you’ve been a dressmaker?');
       // Hannah's warning at the door: agate means underway in this context.
       text=text.replace(/\bI['’]m fear['’]d you have some ill plans agate, that bring you about folk['’]s houses at this time o['’]\s*night\./gi,'I’m afraid you have some ill plans underway, that bring you about people’s houses at this time of night.');
       // Hannah's account of the Rivers father's death: preserve meaning and punctuation.
