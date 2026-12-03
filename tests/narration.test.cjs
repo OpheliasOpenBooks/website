@@ -128,6 +128,16 @@ assert.ok(n.speechChunks('Lucy was pale and wan-looking.').join(' ').includes('w
 const gapingWound='The gaping wound of my wrongs, too, was now quite healed;';
 assert.equal(n.normalizeForSpeech(gapingWound),'The gaping woond of my wrongs, too, was now quite healed;');
 assert.ok(n.speechChunks(gapingWound).join(' ').includes('gaping woond of my wrongs'));
+// Audit all distinct wound contexts in the complete Jane Eyre text.
+sandbox.window.location={pathname:'/website/jane-eyre.html'};
+for(const phrase of ['with a great wound in his throat,','dressing the wound,','This wound was not done with a knife','this other wound in the arm','The gaping wound of my wrongs','its gaping wounds','to wound me cruelly','meant to wound you thus','would it wound you','dressed Mason’s wounds']){
+  assert.ok(/\bwoonds?\b/i.test(n.normalizeForSpeech(phrase)),phrase);
+}
+for(const phrase of ['I wound my way downstairs','which wound between fern-banks','wound round my faculties','wound to their very core','it wound far and farther']){
+  assert.equal(n.normalizeForSpeech(phrase),phrase);
+}
+delete sandbox.window.location;
+assert.equal(n.normalizeForSpeech('with a great wound in his throat,'),'with a great woond in his throat,');
 const bandagedWound='By-and-by he bound up my wound, and sent me downstairs.';
 assert.equal(n.normalizeForSpeech(bandagedWound),
   'By-and-by he bound up my woond, and sent me downstairs.');
