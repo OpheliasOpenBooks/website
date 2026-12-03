@@ -54,6 +54,9 @@ const hannahPassage='He hadn’t time, bairn: he was gone in a minute, was your 
 const hannahSpoken=n.normalizeForSpeech(hannahPassage);
 for(const phrase of ['time, child:', 'a bit unwell the day before, but nothing to speak of;', 'either of you to be sent for', 'a fortnight ago', 'never woke: he was almost stiff', 'the chamber and found him', 'Ah, children!', 'the last of the old stock', 'of a different sort from those who are gone;', 'although your mother was much like you', 'She was the picture of you, Mary:'])assert.ok(hannahSpoken.includes(phrase),phrase);
 assert.ok(n.speechChunks(hannahPassage).join(' ').includes('never woke:'));
+const hannahWarning='I’m fear’d you have some ill plans agate, that bring you about folk’s houses at this time o’ night.';
+assert.equal(n.normalizeForSpeech(hannahWarning),'I’m afraid you have some ill plans underway, that bring you about people’s houses at this time of night.');
+assert.ok(n.speechChunks(hannahWarning).join(' ').includes('ill plans underway'));
 
 delete sandbox.window.location;
 
