@@ -31,6 +31,10 @@ sandbox.window.location={pathname:'/website/jane-eyre.html'};
 assert.equal(n.normalizeForSpeech(syllabicJane),'“Exactly—precisely: with your usual acuteness.”');
 assert.ok(n.speechChunks(syllabicJane).join(' ').includes('Exactly'));
 assert.ok(n.speechChunks(syllabicJane).join(' ').includes('precisely:'));
+assert.equal(n.normalizeForSpeech('now or hereafter.—Go.”'),'now or hereafter. Go.”');
+assert.equal(n.normalizeForSpeech('now or hereafter.\u2060—Go.”'),'now or hereafter. Go.”');
+assert.ok(n.speechChunks('now or hereafter.—Go.”').join(' ').includes('hereafter. Go'));
+
 delete sandbox.window.location;
 
 
