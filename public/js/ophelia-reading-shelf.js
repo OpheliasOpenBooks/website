@@ -33,6 +33,31 @@ function reconcileStatuses(){
  if(active.length!==list.length){synchronizing=true;save(READING,active);synchronizing=false;}
 }
 document.addEventListener('ophelia-shelf-changed',reconcileStatuses);
+// Only use our own artwork or known Wikimedia image sources.
+function artworkCandidates(raw,base){
+ try{
+  if(!raw)return [];
+  const url=new URL(raw,base), artRoot=new URL('public/art/',location.href);
+  if(url.origin===artRoot.origin&&url.pathname.startsWith(artRoot.pathname)){
+   if(!/\.(?:png|jpe?g|webp|svg|gif|avif)$/i.test(url.pathname)||/ophelia-app-icon|historical-cover-fallback/i.test(url.pathname))return [];
+   return [url.href];
+  }
+  if(url.protocol!=='https:'||url.username||url.password)return [];
+  const urls=[];
+  if(['upload.wikimedia.org','thumb.wikimedia.org'].includes(url.hostname)&&url.pathname.startsWith('/wikipedia/commons/')){
+   urls.push(url.href);
+   if(url.hostname==='thumb.wikimedia.org'){
+    const alternate=new URL(url.href);alternate.hostname='upload.wikimedia.org';urls.push(alternate.href);
+   }
+   const match=decodeURIComponent(url.pathname).match(/\/([^/]+\.(?:jpe?g|png|webp|tiff?|svg|gif))\//i);
+   if(match)urls.push('https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(match[1]));
+  }else if(url.hostname==='commons.wikimedia.org'&&url.pathname.startsWith('/wiki/Special:FilePath/')){
+   urls.push(url.href);
+   if(url.search)urls.push(url.origin+url.pathname);
+  }
+  return [...new Set(urls)];
+ }catch{return [];}
+}
 function identify(){
  const h=document.querySelector('.book-heading h1,main.book h1,.reader .intro h1');
  if(!h||!allowed.test(current))return null;
@@ -40,9 +65,8 @@ function identify(){
  let cover=fallback;
  try{
   const raw=image?.getAttribute('src')||document.querySelector('meta[property="og:image"]')?.content||'';
-  const url=new URL(raw,location.href);
-  if(url.origin===location.origin&&url.pathname.includes('/public/art/'))
-   cover='public/art/'+url.pathname.split('/public/art/')[1]+url.search;
+  const candidates=artworkCandidates(raw,location.href);
+  if(candidates.length)cover=candidates[0];
  }catch{}
  return {path:current,title:h.textContent.trim().slice(0,200),
    byline:(document.querySelector('.book-heading .byline,.reader .intro strong')?.textContent||'').trim().slice(0,220),cover};
@@ -97,7 +121,7 @@ function addButton(group,label,description,action){
  const b=document.createElement('button');b.type='button';b.textContent=label;
  b.setAttribute('aria-label',description);b.title=description;b.addEventListener('click',action);group.append(b);return b;
 }
-// Resolve current local cover artwork without changing private shelf records.
+// Resolve current local or Wikimedia cover artwork without changing private shelf records.
 const coverRequests=new Map();
 function latestCover(path){
  if(!allowed.test(path))return Promise.resolve(null);
@@ -110,11 +134,7 @@ function latestCover(path){
     const doc=new DOMParser().parseFromString(await response.text(),'text/html');
     const image=doc.querySelector('.book #opening-art,.book-heading + figure img,.book figure img,.reader .intro img');
     const raw=image?.getAttribute('src')||doc.querySelector('meta[property="og:image"]')?.content;
-    if(!raw)return null;
-    const url=new URL(raw,pageUrl);
-    const artRoot=new URL('public/art/',location.href);
-    if(url.origin!==artRoot.origin||!url.pathname.startsWith(artRoot.pathname)||!/\.(?:png|jpe?g|webp|svg|gif|avif)$/i.test(url.pathname)||/ophelia-app-icon|historical-cover-fallback/i.test(url.pathname))return null;
-    return url.href;
+    return artworkCandidates(raw,pageUrl);
    }catch{return null;}
   })();
   coverRequests.set(path,pending);
@@ -122,11 +142,18 @@ function latestCover(path){
  return coverRequests.get(path);
 }
 function refreshVolumeCover(book,img){
- latestCover(book.path).then(src=>{
-  if(!src||!img.isConnected||img.src===src)return;
-  const probe=new Image();
-  probe.onload=()=>{if(img.isConnected){img.onerror=()=>{img.onerror=null;img.src=book.cover||fallback;};img.src=src;}};
-  probe.src=src;
+ latestCover(book.path).then(sources=>{
+  if(!sources?.length||!img.isConnected)return;
+  const trySource=index=>{
+   if(index>=sources.length||!img.isConnected)return;
+   const src=sources[index];
+   const probe=new Image();
+   probe.referrerPolicy='no-referrer';
+   probe.onload=()=>{if(img.isConnected){img.onerror=()=>{img.onerror=null;img.src=fallback;};img.src=src;}};
+   probe.onerror=()=>trySource(index+1);
+   probe.src=src;
+  };
+  trySource(0);
  });
 }
 function volume(book,type,index,list,mode){
@@ -134,7 +161,7 @@ function volume(book,type,index,list,mode){
  const ribbon=document.createElement('span');ribbon.className='ribbon'+(type==='finished'?' is-finished':'');
  ribbon.textContent=type==='reading'?'READING':'FINISHED';
  const anchor=document.createElement('a');anchor.href=book.path;anchor.className='volume';anchor.title='Continue '+book.title;
- const img=document.createElement('img');img.src=book.cover||fallback;img.alt='';img.loading='lazy';
+ const img=document.createElement('img');img.referrerPolicy='no-referrer';img.src=book.cover||fallback;img.alt='';img.loading='lazy';
  img.onerror=()=>{img.onerror=null;img.src=fallback;};
  refreshVolumeCover(book,img);
  const title=document.createElement('span');title.className='name';title.textContent=book.title||'Untitled';
