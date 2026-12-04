@@ -74,6 +74,11 @@ const hannahAncestry='“aboon two hundred year old\u2060—for all it looked bu
 const hannahAncestrySpoken=n.normalizeForSpeech(hannahAncestry);
 for(const phrase of ['over two hundred years old','although it looked only a small, humble place','grand hall down in Morton Vale.','father as a journeyman needlemaker;','the Rivers were gentry in the old days of the Henrys','the registers in Morton Church vestry.'])assert.ok(hannahAncestrySpoken.includes(phrase),phrase);
 assert.ok(n.speechChunks(hannahAncestry).join(' ').includes('the Rivers were gentry'));
+const hannahMaster='Still, she allowed, “the owd maister was like other folk\u2060—naught mich out o’ t’ common way: stark mad o’ shooting, and farming, and sich like.”';
+const hannahMasterSpoken=n.normalizeForSpeech(hannahMaster);
+assert.ok(hannahMasterSpoken.includes('the old master was like other folk'));
+assert.ok(hannahMasterSpoken.includes('nothing much out of the ordinary: quite mad about shooting, and farming, and suchlike.'));
+assert.ok(n.speechChunks(hannahMaster).join(' ').includes('the old master was like other folk'));
 
 delete sandbox.window.location;
 
