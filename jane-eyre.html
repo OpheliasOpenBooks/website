@@ -302,7 +302,7 @@ applySettings();
 (async()=>{
  // The complete Jane Eyre text is served in four local text parts; narration uses browser speech.
  try{
- const paths=[1,2,3,4].map(i=>'public/books/jane-eyre-standard-0'+i+'.txt');
+ const paths=[1,2,3,4].map(i=>'public/books/jane-eyre-standard-0'+i+'.txt?v=20261204-di');
  const contents=await Promise.all(paths.map(async path=>{
    const response=await fetch(path);
    if(!response.ok)throw Error('Local text file missing: '+path);
