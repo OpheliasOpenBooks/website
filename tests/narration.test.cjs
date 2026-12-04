@@ -84,6 +84,21 @@ assert.ok(n.speechChunks('“of a mak’ of their own.”').join(' ').includes('
 assert.equal(n.normalizeForSpeech('never fell out nor “threaped.”'),'never fell out nor “bickered.”');
 assert.ok(n.speechChunks('never fell out nor “threaped.”').join(' ').includes('bickered'));
 assert.equal(n.normalizeForSpeech('it is what no man besides will ever be.\u2060—But where am I wandering, and what am I saying'),'it is what no man besides will ever be. But where am I wandering, and what am I saying');
+// All four source sections: redundant dash after meaningful punctuation.
+for(const [original,expected] of [
+ ['your place.\u2060—Now, come in','your place. Now, come in'],
+ ['“Lowood Institution.\u2060—This portion','“Lowood Institution. This portion'],
+ ['“What shall I do?\u2060—what shall I do?”','“What shall I do? what shall I do?”'],
+ ['“Unjust!\u2060—unjust!”','“Unjust! unjust!”'],
+ ['you must be hungry:\u2060—I have ordered','you must be hungry: I have ordered'],
+ ['near our house;\u2060—then','near our house; then'],
+ ['heaven.”\u2060—St. Matt. 5:16.','heaven.” St. Matt. 5:16.'],
+ ['a new governess, etc.\u2060—Eh?','a new governess, et cetera. Eh?'],
+ ['He was fond and proud of me—no one else','He was fond and proud of me—no one else'],
+ ['a well-known fact, 3.14','a well-known fact, 3.14']
+])assert.equal(n.normalizeForSpeech(original),expected,original);
+assert.ok(!/[.!?:;][”’"')\]]*\s*[—–]/u.test(n.speechChunks('“Unjust!\u2060—unjust!”').join(' ')));
+
 
 delete sandbox.window.location;
 

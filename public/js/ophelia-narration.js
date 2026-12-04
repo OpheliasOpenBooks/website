@@ -170,9 +170,13 @@
       text=text.replace(/\b(Mason['’]s\s+)wounds\b/gi,'$1woonds');
       // Page 397: lives is the present-tense verb, not the plural of life.
       text=text.replace(/\b(woman to whom I was married\s+)lives\b/gi,'$1livz');
-      // Page 358: the adjacent period and em dash make some voices say "dot".
-      // Keep the full stop for natural sentence timing, not the redundant dash.
-      text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
+      // Full-book punctuation audit: combined stop/dash typography may be
+      // announced as "dot" by device voices. Preserve the preceding punctuation
+      // and closing quotation marks, removing only the redundant dash in speech.
+      // Expand sentence-final etc. before the general abbreviation cleanup.
+      text=text.replace(/\betc\.(?=[”’"')\]]*[\s\u2060]*[—–])/gi,'et cetera.');
+      text=text.replace(/([.!?:;][”’"')\]]*)[\s\u2060]*[—–][\s\u2060]*/gu,'$1 ');
+
       // Render this dialect passage in intelligible English for speech only.
       // Threaped: argued or bickered, in Hannah's account of the siblings.
       text=text.replace(/\bthreaped\b/gi,w=>w[0]==='T'?'Bickered':'bickered');
@@ -212,10 +216,6 @@
       text=text.replace(/\bVarry like:\s*but give ower studying;\s*ye['’]ve done enough for tonight\./gi,'Very likely: but give over studying; you’ve done enough for tonight.');
       text=text.replace(/\bI knawn['’]t how they can understand t['’]\s*one t['’]\s*other:\s*and if either o['’]\s*ye went there,\s*ye could tell what they said, I guess\?/gi,
         'I don’t know how they can understand one another: and if either of you went there, you could tell what they said, I guess?');
-      // Preserve the sentence stop after Jane's reflection without speaking "dot".
-      text=text.replace(/\b(it is what no man besides will ever be)\.[\s\u2060]*—[\s\u2060]*(?=But where am I wandering\b)/gi,'$1. ');
-      // Page 408: keep the sentence stop without voicing the adjacent dash.
-      text=text.replace(/\b(you would reply)\.[\s\u2060]*—[\s\u2060]*(?=I guess rightly\b)/gi,'$1. ');
       // Page 342: syllabic emphasis in print must not split spoken words.
       // Retain the rhetorical em dash and colon between the words.
       text=text.replace(/\bex[-‐‑]act[-‐‑]ly\b/gi,w=>w[0]==='E'?'Exactly':'exactly');
