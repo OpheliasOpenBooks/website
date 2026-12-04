@@ -174,6 +174,7 @@
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
       // Render this dialect passage in intelligible English for speech only.
+      text=text.replace(/\bof a mak['’]\s*of their own\./gi,'of a kind all their own.');
       // Hannah's description of the old master; keep the author's sentence rhythm.
       text=text.replace(/\bthe owd maister was like other folk(?=[\s\u2060]*—)/gi,'the old master was like other folk');
       text=text.replace(/\bnaught mich out o['’]\s*t['’]\s*common way:\s*stark mad o['’]\s*shooting, and farming, and sich like\./gi,'nothing much out of the ordinary: quite mad about shooting, and farming, and suchlike.');

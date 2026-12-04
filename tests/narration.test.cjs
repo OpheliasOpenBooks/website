@@ -79,6 +79,8 @@ const hannahMasterSpoken=n.normalizeForSpeech(hannahMaster);
 assert.ok(hannahMasterSpoken.includes('the old master was like other folk'));
 assert.ok(hannahMasterSpoken.includes('nothing much out of the ordinary: quite mad about shooting, and farming, and suchlike.'));
 assert.ok(n.speechChunks(hannahMaster).join(' ').includes('the old master was like other folk'));
+assert.equal(n.normalizeForSpeech('“of a mak’ of their own.”'),'“of a kind all their own.”');
+assert.ok(n.speechChunks('“of a mak’ of their own.”').join(' ').includes('of a kind all their own.'));
 
 delete sandbox.window.location;
 
