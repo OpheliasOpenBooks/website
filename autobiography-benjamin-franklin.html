@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Autobiography of Benjamin Franklin · Ophelia’s Open Book">
 <meta property="og:description" content="Explore Benjamin Franklin’s fascinating life in a historic 1916 edition, free to read and listen.">
-<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Benjamin_Franklin_by_Joseph_Duplessis_1778.jpg/500px-Benjamin_Franklin_by_Joseph_Duplessis_1778.jpg">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/benjamin-franklin-historical-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--paper:#f8f5ed;--ink:#263e35;--green:#294b3e;--muted:#6c736b;--gold:#967039;--line:#dcded3;--white:#fffdf7}
@@ -51,7 +51,8 @@
 <div class="reading-layout">
 <main class="book" aria-label="Benjamin Franklin autobiography reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Autobiography of Benjamin Franklin</h1><p class="byline">By Benjamin Franklin · Historical 1916 edition edited by Frank Woodworth Pine</p><p class="edition-note">Franklin’s own memoir remains unfinished; this edition preserves the surviving text and includes contemporary editorial materials.</p></div>
- <figure id="story-figure" hidden><img id="opening-art" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Benjamin_Franklin_by_Joseph_Duplessis_1778.jpg/500px-Benjamin_Franklin_by_Joseph_Duplessis_1778.jpg" alt="Historical oil portrait of Benjamin Franklin by Joseph-Siffred Duplessis, circa 1785" loading="lazy"><figcaption><em>Benjamin Franklin</em> · Joseph-Siffred Duplessis, circa 1785 · National Portrait Gallery, Smithsonian Institution · Public domain</figcaption></figure>
+ <figure id="story-figure" hidden><img id="opening-art" src="public/art/benjamin-franklin-historical-cover.jpg" alt="Period-inspired burgundy and gold cover of The Autobiography of Benjamin Franklin" loading="lazy"><figcaption>New period-inspired cover for Ophelia’s Open Book; not an original historical binding.</figcaption></figure>
+ <figure id="franklin-portrait" style="margin:24px auto;text-align:center;max-width:300px" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Benjamin_Franklin_by_Joseph_Duplessis_1778.jpg/500px-Benjamin_Franklin_by_Joseph_Duplessis_1778.jpg" alt="Historical oil portrait of Benjamin Franklin by Joseph-Siffred Duplessis, circa 1785" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #b5a58c"><figcaption><em>Benjamin Franklin</em> · Joseph-Siffred Duplessis, circa 1785 · National Portrait Gallery, Smithsonian Institution · Public domain</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the historical memoir…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Franklin · 1916 historical edition</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -579,6 +580,7 @@ function renderFranklinVirtueChart(rows){
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
+ $('franklin-portrait').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{if(page.section===22&&p==='The Pennsylvania Gazette.'){const el=document.createElement('h2');el.className='gazette-masthead';el.textContent=p;return el;}if(page.section===22&&['Transcriptions of newspaper pages','Page 1 of The Pennsylvania Gazette','Number 40.','Containing the freshest Advices Foreign and Domestick.','From Thursday, September 25, to Thursday, October 2, 1729.'].includes(p)){const el=document.createElement('p');el.className='gazette-metadata';el.textContent=p;return el;}if(p===franklinProvisionsSource){const el=document.createElement('p');el.className='franklin-provisions-list';el.textContent=franklinProvisionsText.replace(/\. /g,'.\n');return el;}if(p===almanacNoteMarker)return renderAlmanacEditorialNote();if(p===almanacJunePoem||p===almanacJulyPoem){const el=document.createElement('p');el.className='almanac-verse';el.textContent=p;return el;}if(p===almanacJuneHeading||p===almanacJulyHeading){const el=document.createElement('h3');el.className='almanac-heading';el.textContent=p;return el;}if(p===almanacNoteIntro){const el=document.createElement('p');el.className='almanac-note-intro';el.textContent=p;return el;}if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
