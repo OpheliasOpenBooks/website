@@ -1,5 +1,5 @@
 /* Ophelia's Open Book app shell; full books remain online-only by design. */
-const CACHE_NAME = 'ophelia-open-book-shell-2026-11-v7';
+const CACHE_NAME = 'ophelia-open-book-shell-2026-12-v8';
 const SHELL = [
   './index.html',
   './catalog.html',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', event => {
   // The catalog extracts its cards from index.html. Always get a fresh index
   // when online, even for an ordinary script fetch (not a navigation). Otherwise
   // the older service worker's cached index hides newly published books forever.
-  if (url.pathname.endsWith('/index.html') || url.pathname.endsWith('/catalog.html')) {
+  if (url.pathname.endsWith('/index.html') || url.pathname.endsWith('/catalog.html') || url.pathname.endsWith('/public/js/ophelia-reading-shelf.js')) {
     event.respondWith(
       fetch(req).then(response => {
         if (response.ok) {
