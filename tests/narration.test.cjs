@@ -63,6 +63,9 @@ assert.ok(n.speechChunks(hannahDressmaker).join(' ').includes('servant’s work'
 const hannahApology='“I was quite mista’en in my thoughts of you: but there is so mony cheats goes about, you mun forgie me.”';
 assert.equal(n.normalizeForSpeech(hannahApology),'“I was quite mistaken in my thoughts of you: but there are so many cheats going about, you must forgive me.”');
 assert.ok(n.speechChunks(hannahApology).join(' ').includes('you must forgive me.'));
+const hannahCare='I thought more o’ th’ childer nor of mysel: poor things! They’ve like nobody to tak’ care on ’em but me. I’m like to look sharpish.”';
+assert.equal(n.normalizeForSpeech(hannahCare),'I thought more of the children than of myself: poor things! They’ve hardly anybody to take care of them but me. I have to be watchful.”');
+assert.ok(n.speechChunks(hannahCare).join(' ').includes('take care of them but me.'));
 
 delete sandbox.window.location;
 

@@ -174,6 +174,9 @@
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
       // Render this dialect passage in intelligible English for speech only.
+      text=text.replace(/\bI thought more o['’]\s*th['’]\s*childer nor of mysel:\s*poor things!/gi,'I thought more of the children than of myself: poor things!');
+      text=text.replace(/\bThey['’]ve like nobody to tak['’]\s*care on ['’]em but me\./gi,'They’ve hardly anybody to take care of them but me.');
+      text=text.replace(/\bI['’]m like to look sharpish\./gi,'I have to be watchful.');
       text=text.replace(/\bI was quite mista['’]en in my thoughts of you:\s*but there is so mony cheats goes about, you mun forgie me\./gi,'I was quite mistaken in my thoughts of you: but there are so many cheats going about, you must forgive me.');
       text=text.replace(/\bYe['’]ve not been used to sarvant['’]s wark, I see by your hands,/gi,'You’ve not been used to servant’s work, I see by your hands,');
       text=text.replace(/\bHappen ye['’]ve been a dressmaker\?/gi,'Perhaps you’ve been a dressmaker?');
