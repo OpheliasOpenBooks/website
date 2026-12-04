@@ -83,6 +83,7 @@ assert.equal(n.normalizeForSpeech('“of a mak’ of their own.”'),'“of a ki
 assert.ok(n.speechChunks('“of a mak’ of their own.”').join(' ').includes('of a kind all their own.'));
 assert.equal(n.normalizeForSpeech('never fell out nor “threaped.”'),'never fell out nor “bickered.”');
 assert.ok(n.speechChunks('never fell out nor “threaped.”').join(' ').includes('bickered'));
+assert.equal(n.normalizeForSpeech('it is what no man besides will ever be.\u2060—But where am I wandering, and what am I saying'),'it is what no man besides will ever be. But where am I wandering, and what am I saying');
 
 delete sandbox.window.location;
 

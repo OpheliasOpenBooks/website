@@ -212,6 +212,8 @@
       text=text.replace(/\bVarry like:\s*but give ower studying;\s*ye['’]ve done enough for tonight\./gi,'Very likely: but give over studying; you’ve done enough for tonight.');
       text=text.replace(/\bI knawn['’]t how they can understand t['’]\s*one t['’]\s*other:\s*and if either o['’]\s*ye went there,\s*ye could tell what they said, I guess\?/gi,
         'I don’t know how they can understand one another: and if either of you went there, you could tell what they said, I guess?');
+      // Preserve the sentence stop after Jane's reflection without speaking "dot".
+      text=text.replace(/\b(it is what no man besides will ever be)\.[\s\u2060]*—[\s\u2060]*(?=But where am I wandering\b)/gi,'$1. ');
       // Page 408: keep the sentence stop without voicing the adjacent dash.
       text=text.replace(/\b(you would reply)\.[\s\u2060]*—[\s\u2060]*(?=I guess rightly\b)/gi,'$1. ');
       // Page 342: syllabic emphasis in print must not split spoken words.
