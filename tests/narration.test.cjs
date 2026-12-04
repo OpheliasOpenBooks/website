@@ -36,8 +36,10 @@ assert.ok(n.speechChunks('the woman to whom I was married lives!').join(' ').inc
 assert.equal(n.normalizeForSpeech('They lived their lives.'),'They lived their lives.');
 assert.equal(n.normalizeForSpeech('These could already read, write, and sew;'),'These could already reed, write, and sew;');
 assert.ok(n.speechChunks('These could already read, write, and sew;').join(' ').includes('already reed'));
-assert.equal(n.normalizeForSpeech('“No, Die, not one whit.”'),'“No, Di, not one whit.”');
-assert.ok(n.speechChunks('“No, Die, not one whit.”').join(' ').includes('No, Di, not one whit.'));
+for(const line of ['What then, Di?','No, Di, not one whit.','And I am so plain, you see, Di.','Would it not be strange, Di, to be chained for life']) {
+  assert.equal(n.normalizeForSpeech(line),line.replace(/\bDi\b/g,'die'));
+  assert.ok(n.speechChunks(line).join(' ').includes(line.replace(/\bDi\b/g,'die')));
+}
 assert.equal(n.normalizeForSpeech('I shall die.'),'I shall die.');
 assert.equal(n.normalizeForSpeech('She had read the book.'),'She had red the book.');
 

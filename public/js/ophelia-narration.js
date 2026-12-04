@@ -168,8 +168,9 @@
       // Do not change the five occurrences meaning the past tense of wind.
       text=text.replace(/\bwound(?=\s+(?:me|you)\b)/gi,w=>w[0]==='W'?'Woond':'woond');
       text=text.replace(/\b(Mason['’]s\s+)wounds\b/gi,'$1woonds');
-      // Diana's familiar name in this reply: use Di, not Die, for narration.
-      text=text.replace(/\b(No,\s*)Die(?=,\s*not one whit\b)/g,'$1Di');
+      // Diana's nickname is printed Di, but spoken like "die", not D I.
+      // Scope this phonetic substitution to Jane Eyre; printed text stays Di.
+      text=text.replace(/\bDi\b/g,'die');
       // Could already read: modal verb takes the long-e base form.
       text=text.replace(/\b(These could already\s+)read\b/gi,'$1reed');
       // Page 397: lives is the present-tense verb, not the plural of life.
