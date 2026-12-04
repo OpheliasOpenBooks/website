@@ -190,6 +190,9 @@
       text=text.replace(/([.!?:;][”’"')\]]*)[\s\u2060]*[—–][\s\u2060]*/gu,'$1 ');
 
       // Render this dialect passage in intelligible English for speech only.
+      // Page 617: the neighbours' Yorkshire dialect about Jane and Rochester.
+      text=text.replace(/\bShe['’]ll happen do better for him nor ony o['’]\s*t['’]\s*grand ladies\./gi,'Perhaps she’ll do better for him than any of the grand ladies.');
+      text=text.replace(/\bIf she ben['’]t one o['’]\s*th['’]\s*handsomest, she['’]s noan faâl and varry good-natured;\s*and i['’]\s*his een she['’]s fair beautiful, onybody may see that\./gi,'If she isn’t one of the handsomest, she’s not ugly and very good-natured; and in his eyes she’s truly beautiful, anybody may see that.');
       // Threaped: argued or bickered, in Hannah's account of the siblings.
       text=text.replace(/\bthreaped\b/gi,w=>w[0]==='T'?'Bickered':'bickered');
       text=text.replace(/\bof a mak['’]\s*of their own\./gi,'of a kind all their own.');

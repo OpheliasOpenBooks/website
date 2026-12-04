@@ -49,6 +49,9 @@ assert.ok(n.speechChunks('and wind round you').join(' ').includes('wined round y
 assert.equal(n.normalizeForSpeech('Famine for food, expectation for content.'),'Famine for food, expectation for kuhntent.');
 assert.equal(n.normalizeForSpeech('I am content.'),'I am kuhntent.');
 assert.ok(n.speechChunks('expectation for content.').join(' ').includes('expectation for kuhntent.'));
+const jane617="“She’ll happen do better for him nor ony o’t’ grand ladies.” And again, “If she ben’t one o’ th’ handsomest, she’s noan faâl and varry good-natured; and i’ his een she’s fair beautiful, onybody may see that.”";
+assert.equal(n.normalizeForSpeech(jane617),"“Perhaps she’ll do better for him than any of the grand ladies.” And again, “If she isn’t one of the handsomest, she’s not ugly and very good-natured; and in his eyes she’s truly beautiful, anybody may see that.”");
+assert.ok(n.speechChunks(jane617).join(' ').includes('in his eyes she’s truly beautiful'));
 assert.equal(n.normalizeForSpeech('the contents of the book'),'the contents of the book');
 assert.equal(n.normalizeForSpeech('The wind sighed low in the firs:'),'The wind sighed low in the firs:');
 assert.equal(n.normalizeForSpeech('She had read the book.'),'She had red the book.');
