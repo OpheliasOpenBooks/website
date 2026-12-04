@@ -60,6 +60,9 @@ assert.ok(n.speechChunks(hannahWarning).join(' ').includes('ill plans underway')
 const hannahDressmaker='“Ye’ve not been used to sarvant’s wark, I see by your hands,” she remarked. “Happen ye’ve been a dressmaker?”';
 assert.equal(n.normalizeForSpeech(hannahDressmaker),'“You’ve not been used to servant’s work, I see by your hands,” she remarked. “Perhaps you’ve been a dressmaker?”');
 assert.ok(n.speechChunks(hannahDressmaker).join(' ').includes('servant’s work'));
+const hannahApology='“I was quite mista’en in my thoughts of you: but there is so mony cheats goes about, you mun forgie me.”';
+assert.equal(n.normalizeForSpeech(hannahApology),'“I was quite mistaken in my thoughts of you: but there are so many cheats going about, you must forgive me.”');
+assert.ok(n.speechChunks(hannahApology).join(' ').includes('you must forgive me.'));
 
 delete sandbox.window.location;
 
