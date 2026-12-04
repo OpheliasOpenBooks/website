@@ -174,6 +174,11 @@
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
       // Render this dialect passage in intelligible English for speech only.
+      // Hannah's description of Marsh End and the Rivers family's ancestry.
+      text=text.replace(/\baboon two hundred year old/gi,'over two hundred years old');
+      text=text.replace(/\bfor all it looked but a small, humble place, naught to compare wi['’]\s*Mr\.\s*Oliver['’]s grand hall down i['’]\s*Morton Vale\./gi,'although it looked only a small, humble place, nothing to compare with Mr. Oliver’s grand hall down in Morton Vale.');
+      text=text.replace(/\bBill Oliver['’]s father a journeyman needlemaker;/gi,'Bill Oliver’s father as a journeyman needlemaker;');
+      text=text.replace(/\bth['’]\s*Rivers wor gentry i['’]\s*th['’]\s*owd days o['’]\s*th['’]\s*Henrys, as onybody might see by looking into th['’]\s*registers i['’]\s*Morton Church vestry\./gi,'the Rivers were gentry in the old days of the Henrys, as anybody might see by looking into the registers in Morton Church vestry.');
       text=text.replace(/\bNo more I ought,(?=[”"']\s*said she:)/gi,'Nor should I,');
       text=text.replace(/\bI see I wor wrang(?=[\s\u2060]*—)/gi,'I see I was wrong');
       text=text.replace(/\bI['’]ve clear a different notion on you now to what I had\./gi,'I’ve quite a different opinion of you now from what I had.');

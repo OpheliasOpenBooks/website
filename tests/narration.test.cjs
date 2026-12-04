@@ -70,6 +70,10 @@ const hannahReconsider='“No more I ought,” said she: “Mr. St. John tells m
 const hannahReconsiderSpoken=n.normalizeForSpeech(hannahReconsider);
 for(const phrase of ['Nor should I,','I see I was wrong','I’ve quite a different opinion of you now from what I had.','You look a downright decent little creature.'])assert.ok(hannahReconsiderSpoken.includes(phrase),phrase);
 assert.ok(n.speechChunks(hannahReconsider).join(' ').includes('downright decent little creature.'));
+const hannahAncestry='“aboon two hundred year old\u2060—for all it looked but a small, humble place, naught to compare wi’ Mr.\u00a0Oliver’s grand hall down i’ Morton Vale. But she could remember Bill Oliver’s father a journeyman needlemaker; and th’ Rivers wor gentry i’ th’ owd days o’ th’ Henrys, as onybody might see by looking into th’ registers i’ Morton Church vestry.”';
+const hannahAncestrySpoken=n.normalizeForSpeech(hannahAncestry);
+for(const phrase of ['over two hundred years old','although it looked only a small, humble place','grand hall down in Morton Vale.','father as a journeyman needlemaker;','the Rivers were gentry in the old days of the Henrys','the registers in Morton Church vestry.'])assert.ok(hannahAncestrySpoken.includes(phrase),phrase);
+assert.ok(n.speechChunks(hannahAncestry).join(' ').includes('the Rivers were gentry'));
 
 delete sandbox.window.location;
 
