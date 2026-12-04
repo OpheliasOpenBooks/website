@@ -44,6 +44,9 @@ assert.equal(n.normalizeForSpeech('I shall die.'),'I shall die.');
 assert.equal(n.normalizeForSpeech('this shaggy black mane.'),'this shaggy black main.');
 assert.equal(n.normalizeForSpeech('wild as a mane, hid its head'),'wild as a main, hid its head');
 assert.ok(n.speechChunks('this shaggy black mane.').join(' ').includes('black main.'));
+assert.equal(n.normalizeForSpeech('and wind round you, because your strength offers them so safe a prop.'),'and wined round you, because your strength offers them so safe a prop.');
+assert.ok(n.speechChunks('and wind round you').join(' ').includes('wined round you'));
+assert.equal(n.normalizeForSpeech('The wind sighed low in the firs:'),'The wind sighed low in the firs:');
 assert.equal(n.normalizeForSpeech('She had read the book.'),'She had red the book.');
 
 assert.equal(n.normalizeForSpeech('now or hereafter.—Go.”'),'now or hereafter. Go.”');
