@@ -34,6 +34,9 @@ assert.ok(n.speechChunks(syllabicJane).join(' ').includes('precisely:'));
 assert.equal(n.normalizeForSpeech('the woman to whom I was married lives!'),'the woman to whom I was married livz!');
 assert.ok(n.speechChunks('the woman to whom I was married lives!').join(' ').includes('married livz!'));
 assert.equal(n.normalizeForSpeech('They lived their lives.'),'They lived their lives.');
+assert.equal(n.normalizeForSpeech('These could already read, write, and sew;'),'These could already reed, write, and sew;');
+assert.ok(n.speechChunks('These could already read, write, and sew;').join(' ').includes('already reed'));
+assert.equal(n.normalizeForSpeech('She had read the book.'),'She had red the book.');
 
 assert.equal(n.normalizeForSpeech('now or hereafter.—Go.”'),'now or hereafter. Go.”');
 assert.equal(n.normalizeForSpeech('now or hereafter.\u2060—Go.”'),'now or hereafter. Go.”');

@@ -168,6 +168,8 @@
       // Do not change the five occurrences meaning the past tense of wind.
       text=text.replace(/\bwound(?=\s+(?:me|you)\b)/gi,w=>w[0]==='W'?'Woond':'woond');
       text=text.replace(/\b(Mason['’]s\s+)wounds\b/gi,'$1woonds');
+      // Could already read: modal verb takes the long-e base form.
+      text=text.replace(/\b(These could already\s+)read\b/gi,'$1reed');
       // Page 397: lives is the present-tense verb, not the plural of life.
       text=text.replace(/\b(woman to whom I was married\s+)lives\b/gi,'$1livz');
       // Full-book punctuation audit: combined stop/dash typography may be
@@ -642,7 +644,7 @@
   }
   function comparableWord(value){
     const clean=String(value).toLowerCase().replace(/['’]/g,'').replace(/-/g,'');
-    const aliases={livz:'lives',meena:'mina',meenas:'minas',bough:'bow',party:'parti',tare:'tear',led:'lead',messers:'messrs',honorable:'hon',woond:'wound',woonds:'wounds',wahnlooking:'wanlooking',wahneyed:'waneyed',wined:'wind',
+    const aliases={reed:'read',livz:'lives',meena:'mina',meenas:'minas',bough:'bow',party:'parti',tare:'tear',led:'lead',messers:'messrs',honorable:'hon',woond:'wound',woonds:'wounds',wahnlooking:'wanlooking',wahneyed:'waneyed',wined:'wind',
       wineds:'winds',mister:'mr',doctor:'dr',missus:'mrs',miz:'ms',
       one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',
       seven:'7',eight:'8',nine:'9',ten:'10'};
