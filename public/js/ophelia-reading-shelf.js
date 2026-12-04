@@ -42,7 +42,7 @@ function identify(){
   const raw=image?.getAttribute('src')||document.querySelector('meta[property="og:image"]')?.content||'';
   const url=new URL(raw,location.href);
   if(url.origin===location.origin&&url.pathname.includes('/public/art/'))
-   cover='public/art/'+url.pathname.split('/public/art/')[1];
+   cover='public/art/'+url.pathname.split('/public/art/')[1]+url.search;
  }catch{}
  return {path:current,title:h.textContent.trim().slice(0,200),
    byline:(document.querySelector('.book-heading .byline,.reader .intro strong')?.textContent||'').trim().slice(0,220),cover};
@@ -97,6 +97,38 @@ function addButton(group,label,description,action){
  const b=document.createElement('button');b.type='button';b.textContent=label;
  b.setAttribute('aria-label',description);b.title=description;b.addEventListener('click',action);group.append(b);return b;
 }
+// Resolve current local cover artwork without changing private shelf records.
+const coverRequests=new Map();
+function latestCover(path){
+ if(!allowed.test(path))return Promise.resolve(null);
+ if(!coverRequests.has(path)){
+  const pending=(async()=>{
+   try{
+    const pageUrl=new URL(path,location.href);
+    const response=await fetch(pageUrl,{cache:'no-store'});
+    if(!response.ok)return null;
+    const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+    const image=doc.querySelector('.book #opening-art,.book-heading + figure img,.book figure img,.reader .intro img');
+    const raw=image?.getAttribute('src')||doc.querySelector('meta[property="og:image"]')?.content;
+    if(!raw)return null;
+    const url=new URL(raw,pageUrl);
+    const artRoot=new URL('public/art/',location.href);
+    if(url.origin!==artRoot.origin||!url.pathname.startsWith(artRoot.pathname)||!/\.(?:png|jpe?g|webp|svg|gif|avif)$/i.test(url.pathname)||/ophelia-app-icon|historical-cover-fallback/i.test(url.pathname))return null;
+    return url.href;
+   }catch{return null;}
+  })();
+  coverRequests.set(path,pending);
+ }
+ return coverRequests.get(path);
+}
+function refreshVolumeCover(book,img){
+ latestCover(book.path).then(src=>{
+  if(!src||!img.isConnected||img.src===src)return;
+  const probe=new Image();
+  probe.onload=()=>{if(img.isConnected){img.onerror=()=>{img.onerror=null;img.src=book.cover||fallback;};img.src=src;}};
+  probe.src=src;
+ });
+}
 function volume(book,type,index,list,mode){
  const holder=document.createElement('div');holder.className='shelf-entry';
  const ribbon=document.createElement('span');ribbon.className='ribbon'+(type==='finished'?' is-finished':'');
@@ -104,6 +136,7 @@ function volume(book,type,index,list,mode){
  const anchor=document.createElement('a');anchor.href=book.path;anchor.className='volume';anchor.title='Continue '+book.title;
  const img=document.createElement('img');img.src=book.cover||fallback;img.alt='';img.loading='lazy';
  img.onerror=()=>{img.onerror=null;img.src=fallback;};
+ refreshVolumeCover(book,img);
  const title=document.createElement('span');title.className='name';title.textContent=book.title||'Untitled';
  anchor.append(img,title);holder.append(ribbon,anchor);
  const progress=document.createElement('span');progress.className='page-mark';
