@@ -41,6 +41,9 @@ for(const line of ['What then, Di?','No, Di, not one whit.','And I am so plain, 
   assert.ok(n.speechChunks(line).join(' ').includes(line.replace(/\bDi\b/g,'die')));
 }
 assert.equal(n.normalizeForSpeech('I shall die.'),'I shall die.');
+assert.equal(n.normalizeForSpeech('this shaggy black mane.'),'this shaggy black main.');
+assert.equal(n.normalizeForSpeech('wild as a mane, hid its head'),'wild as a main, hid its head');
+assert.ok(n.speechChunks('this shaggy black mane.').join(' ').includes('black main.'));
 assert.equal(n.normalizeForSpeech('She had read the book.'),'She had red the book.');
 
 assert.equal(n.normalizeForSpeech('now or hereafter.—Go.”'),'now or hereafter. Go.”');
