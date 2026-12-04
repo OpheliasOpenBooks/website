@@ -20,19 +20,27 @@
 #score-contrast{accent-color:#294b3e}
 #score-zoom-help{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:8px 0}
 .night #score-zoom-tools button{background:#39473d;color:#f2ead4}
-#engraving-proof-link{display:inline-block;background:#294b3e;color:white;padding:12px 18px;border-radius:24px;text-decoration:none;font:13px Arial,sans-serif;margin:10px 0}#engraving-proof-link[hidden]{display:none!important}</style></head><body>
+#engraving-proof-link{display:inline-block;background:#294b3e;color:white;padding:12px 18px;border-radius:24px;text-decoration:none;font:13px Arial,sans-serif;margin:10px 0}#engraving-proof-link[hidden]{display:none!important}#plate-engraved-image[hidden],#plate-engraved[hidden],#plate-expand[hidden],#engraved-directions[hidden],#engraved-other-original[hidden]{display:none!important}
+#score-viewport #plate-engraved-image{display:block;width:var(--score-zoom,100%);max-width:none;height:auto;margin:0;background:#fff}
+#plate{position:relative}#plate-expand{display:block;margin:0 0 6px auto;border:1px solid var(--line);border-radius:20px;padding:9px 14px;background:#f1f3ed;color:#294b3e;font:700 13px Arial,sans-serif}
+#plate.is-expanded{position:fixed;inset:0;margin:0;z-index:10000;border:0;border-radius:0;overflow:auto;padding:12px 24px 28px;background:var(--paper)}
+body.score-expanded{overflow:hidden}#plate.is-expanded #score-viewport{max-height:76vh;overflow:auto}#plate.is-expanded #plate-tools{margin-top:4px}
+#engraved-directions{text-align:left;margin:16px 0;font:16px/1.65 Georgia,serif;padding:12px 16px;border:1px solid var(--line);border-radius:6px}
+#engraved-directions summary{cursor:pointer;font-weight:bold}#engraved-other-original{display:inline-block;margin:8px}
+@media print{#plate-expand,#plate-tools,#score-zoom-tools,#score-contrast-wrap,#score-zoom-help{display:none!important}#plate.is-expanded{position:static;overflow:visible}#plate.is-expanded #score-viewport,#score-viewport{overflow:visible;max-height:none}#score-viewport #plate-engraved-image{width:100%;max-width:100%}}
+</style></head><body>
 <nav class="magazine-nav" aria-label="Library navigation"><a class="home" href="index.html">← Home</a><a class="index-link" href="etude-editorial.html">The Etude editorial index</a></nav>
 <div class="shell"><div class="reading-layout">
 <main class="book" aria-label="The Etude magazine reader">
 <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Etude</h1><p class="byline">October 1883 · Volume 1, Number 1</p><span class="ribbon">Needs editing · Partial draft</span></div>
 <details class="editorial-details"><summary>Editorial draft information</summary><p class="note">Editorial draft: 19 reading sections and nine original-artwork positions. Narration stops on visual plates until you turn the page. Artwork must be uploaded and verified; some small-print advertisements, wording and attributions still require review before approval.</p></details>
-<article class="content" id="content"><h2 id="heading"></h2><p id="source" class="meta"></p><div id="prose"></div><figure id="plate" hidden><a id="engraving-proof-link" href="etude-1883-10-exercise-1-proof.html" target="_blank" rel="noopener" hidden>♫ View engraved Exercise No. 1 · Editorial proof</a><div id="plate-tools" class="plate-tools" hidden><button type="button" id="plate-enhanced" aria-pressed="false" disabled>Enhanced preview</button><button type="button" id="plate-original" aria-pressed="true">Original scan</button></div><div id="score-zoom-tools" role="group" aria-label="Sheet music magnification" hidden><button type="button" id="score-zoom-out" aria-label="Zoom out">−</button><input id="score-zoom-range" type="range" min="100" max="400" step="25" value="100" aria-label="Sheet music zoom relative to fit width"><output id="score-zoom-value" for="score-zoom-range">100%</output><button type="button" id="score-zoom-in" aria-label="Zoom in">+</button><button type="button" id="score-zoom-fit">Fit page</button></div><label id="score-contrast-wrap" hidden><input type="checkbox" id="score-contrast"> Stronger contrast (preview only)</label><p id="score-zoom-help" hidden>100% fits the reading width. Zoom in, then scroll sideways or vertically to explore the music.</p><div id="score-viewport" role="region" aria-label="Scrollable original or enhanced score" tabindex="0"><img id="plate-image" alt=""><canvas id="plate-canvas" hidden role="img" aria-label="Enhanced sheet music scan"></canvas></div><p id="plate-enhancement-status" role="status" hidden></p><figcaption id="plate-caption"></figcaption><a id="plate-zoom" target="_blank" rel="noopener">❧ Open original scan</a><p id="plate-error" role="status" hidden>This original artwork file is not available yet.</p></figure><p id="editor-note" class="note" hidden></p><div class="endmark" aria-hidden="true">— ❧ —</div></article>
+<article class="content" id="content"><h2 id="heading"></h2><p id="source" class="meta"></p><div id="prose"></div><figure id="plate" hidden><button id="plate-expand" type="button" aria-expanded="false" hidden>⛶ Expand</button><a id="engraving-proof-link" href="etude-1883-10-exercise-1-proof.html" target="_blank" rel="noopener" hidden>♫ Print / open engraved proof</a><div id="plate-tools" class="plate-tools" hidden><button type="button" id="plate-engraved" aria-pressed="false" hidden disabled>Engraved edition</button><button type="button" id="plate-enhanced" aria-pressed="false" disabled>Enhanced preview</button><button type="button" id="plate-original" aria-pressed="true">Original scan</button></div><div id="score-zoom-tools" role="group" aria-label="Sheet music magnification" hidden><button type="button" id="score-zoom-out" aria-label="Zoom out">−</button><input id="score-zoom-range" type="range" min="100" max="400" step="25" value="100" aria-label="Sheet music zoom relative to fit width"><output id="score-zoom-value" for="score-zoom-range">100%</output><button type="button" id="score-zoom-in" aria-label="Zoom in">+</button><button type="button" id="score-zoom-fit">Fit page</button></div><label id="score-contrast-wrap" hidden><input type="checkbox" id="score-contrast"> Stronger contrast (preview only)</label><p id="score-zoom-help" hidden>100% fits the reading width. Zoom in, then scroll sideways or vertically to explore the music.</p><div id="score-viewport" role="region" aria-label="Scrollable original or enhanced score" tabindex="0"><img id="plate-engraved-image" alt="" hidden><img id="plate-image" alt=""><canvas id="plate-canvas" hidden role="img" aria-label="Enhanced sheet music scan"></canvas></div><p id="plate-enhancement-status" role="status" hidden></p><figcaption id="plate-caption"></figcaption><a id="plate-zoom" target="_blank" rel="noopener">❧ Open original scan</a><a id="engraved-other-original" href="public/art/etude-1883-10-score-01-02.jpg" target="_blank" rel="noopener" hidden>❧ Open preceding original scan</a><details id="engraved-directions" hidden><summary>Original practice directions</summary><div id="engraved-directions-text"></div></details><p id="plate-error" role="status" hidden>This original artwork file is not available yet.</p></figure><p id="editor-note" class="note" hidden></p><div class="endmark" aria-hidden="true">— ❧ —</div></article>
 <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">October 1883</span><button type="button" id="next2" disabled>Next page →</button></div></main>
 <aside class="reader-controls" aria-label="Reading and listening controls"><label for="page">Articles and sections</label><select id="page" disabled></select><div class="progress" role="progressbar" aria-label="Draft reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressbar"></div></div><p id="progresslabel">Preparing draft…</p><p id="count" class="pagecount"></p><div class="transport"><button type="button" class="nav-arrow" id="prev" aria-label="Previous page" disabled>←</button><button type="button" class="play" id="play" disabled>▶ Read aloud</button><button type="button" class="nav-arrow" id="next" aria-label="Next page" disabled>→</button></div><label class="check"><input id="auto" type="checkbox" checked> Auto-turn</label><details><summary>Settings</summary><label for="voice">Narrator</label><select id="voice"><option value="">Automatic English voice</option></select><label for="speed">Narration speed <output id="speed-label">1×</output></label><input id="speed" type="range" min=".5" max="2" step=".05" value="1"><label for="size">Text size <output id="size-label">20 px</output></label><input id="size" type="range" min="16" max="28" value="20"><label class="check"><input id="night" type="checkbox"> Evening theme</label></details><div class="bookmarker"><button type="button" class="quiet" id="bookmark" disabled>♡ Bookmark this page</button><p class="hint">Your place and bookmark are saved on this device.</p><p><a id="resume" href="#" hidden>Go to bookmark</a></p></div><p id="status" role="status" aria-live="polite" class="status">Preparing editorial draft…</p></aside></div><div class="source">Source: <a href="https://digitalcommons.gardner-webb.edu/etude/266">Gardner-Webb University original issue record</a> · <a href="https://github.com/OpheliasOpenBooks/website/blob/main/editorial/etude-october-1883-transcription.json">Editable transcription source</a></div></div><script src="public/js/ophelia-score-restoration.js?v=1"></script><script src="public/js/ophelia-narration.js?v=1.4.27-magazine"></script><script>
 'use strict';const $=id=>document.getElementById(id),key='ophelia-etude-1883-10-editorial-v1';let state={page:0,speed:1,size:20,voice:'',auto:true,night:false,bookmark:-1};try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{};if(!state.bookReaderThemeV1){state.night=false;state.bookReaderThemeV1=true;}const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};let pages=[],token=0,playing=false,paused=false;
 const platePlan={
  5:[['hands','Original illustration — hand and finger position','Printed page 1']],
- 6:[['score-01-02','Original sheet music — Exercises 1 and 2','Printed page 1'],['score-02-cont','Original sheet music — Exercise 2 (continued)','Printed page 2']],
+ 6:[['score-01-02','Piano Exercise No. 1 — engraved proof','Printed page 1'],['score-02-cont','Piano Exercise No. 2 — complete engraved proof','Printed pages 1–2']],
  7:[['score-03-04','Original sheet music — Exercises 3 and 4','Printed page 2']],
  8:[['score-05-06','Original sheet music — Exercises 5 and 6','Printed page 3']],
  9:[['score-07','Original sheet music — Exercise 7','Printed page 4']],
@@ -42,7 +50,18 @@ const platePlan={
 };
 const quiet='This page contains original artwork. Narration is muted. Turn the page when you are ready.';
 function withPlates(textPages){return textPages.flatMap((page,i)=>[{...page,id:'text-'+i},...(platePlan[i]||[]).map(([name,title,source])=>({id:'plate-'+name,title,source,paragraphs:[],image:'public/art/etude-1883-10-'+name+'.jpg'}))]);}
-let scoreMode='enhanced',scoreReady=false,scoreZoom=100;
+const engravingMap={
+ 'plate-score-01-02':{n:1,src:'public/scores/etude-1883-10-exercise-1-proof.svg',page:'etude-1883-10-exercise-1-proof.html'},
+ 'plate-score-02-cont':{n:2,src:'public/scores/etude-1883-10-exercise-2-proof.svg',page:'etude-1883-10-exercise-2-proof.html'}
+};
+let scoreMode='enhanced',scoreReady=false,scoreZoom=100,scanReady=false,engravedReady=false,plateLoadVersion=0,activeScoreMode=null,expandedScore=false;
+function setExpanded(value){
+ expandedScore=!!value;$('plate').classList.toggle('is-expanded',expandedScore);document.body.classList.toggle('score-expanded',expandedScore);
+ $('plate-expand').setAttribute('aria-expanded',String(expandedScore));$('plate-expand').textContent=expandedScore?'⛶ Close expanded view':'⛶ Expand';
+ if(expandedScore)$('plate').scrollTop=0;
+}
+$('plate-expand').onclick=()=>setExpanded(!expandedScore);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expandedScore){e.preventDefault();setExpanded(false);$('plate-expand').focus();}});
 function setScoreZoom(value,reset=false){
  const n=Math.max(100,Math.min(400,Math.round(Number(value)/25)*25||100)),v=$('score-viewport');
  const previous=scoreZoom;
@@ -59,36 +78,57 @@ $('score-zoom-in').onclick=()=>setScoreZoom(scoreZoom+25);
 $('score-zoom-fit').onclick=()=>setScoreZoom(100,true);
 $('score-contrast').onchange=e=>$('score-viewport').classList.toggle('strong-contrast',e.target.checked);
 function setScoreMode(mode){
- const p=pages[state.page],img=$('plate-image'),canvas=$('plate-canvas');
- if(!p?.id.startsWith('plate-score-')||!scoreReady)return;
- scoreMode=mode;const enhanced=mode==='enhanced';
- img.hidden=enhanced;canvas.hidden=!enhanced;$('score-contrast-wrap').hidden=!enhanced;
- $('plate-enhanced').setAttribute('aria-pressed',String(enhanced));
- $('plate-original').setAttribute('aria-pressed',String(!enhanced));
- $('plate-enhancement-status').textContent=enhanced?'Automatic enhancement · original pixel dimensions retained · notation review pending.':'Unaltered original scan · compare with enhanced preview.';
+ const p=pages[state.page],img=$('plate-image'),canvas=$('plate-canvas'),engraved=$('plate-engraved-image');
+ if(!p?.id.startsWith('plate-score-'))return;
+ if(mode==='engraved'&&!engravedReady||mode==='enhanced'&&!scoreReady||mode==='original'&&!scanReady)return;
+ activeScoreMode=mode;
+ if(mode!=='engraved')scoreMode=mode;
+ img.hidden=mode!=='original';canvas.hidden=mode!=='enhanced';engraved.hidden=mode!=='engraved';
+ $('score-contrast-wrap').hidden=mode!=='enhanced';
+ for(const [id,name] of [['plate-engraved','engraved'],['plate-enhanced','enhanced'],['plate-original','original']])$(id).setAttribute('aria-pressed',String(mode===name));
+ $('plate-enhancement-status').hidden=false;
+ $('plate-enhancement-status').textContent=mode==='engraved'?'Digitally engraved editorial proof · original fingering omitted pending verification; notes, rhythm and markings still require review.':mode==='enhanced'?'Automatic enhancement · original pixel dimensions retained · notation review pending.':'Unaltered historical scan · compare with engraved proof where available.';
+ $('engraved-directions').hidden=mode!=='engraved';
+ const proof=engravingMap[p.id];
+ $('plate-caption').textContent=mode==='engraved'?'Exercise No. '+proof.n+' · Ophelia’s Open Book · October 1883':(p.id==='plate-score-02-cont'?'Printed page 2':p.source)+' · Original October 1883 scan, Gardner-Webb University';
 }
+$('plate-engraved').onclick=()=>setScoreMode('engraved');
 $('plate-enhanced').onclick=()=>setScoreMode('enhanced');
 $('plate-original').onclick=()=>setScoreMode('original');
 function showPlate(p){
- const fig=$('plate'),img=$('plate-image'),zoom=$('plate-zoom'),err=$('plate-error'),canvas=$('plate-canvas'),tools=$('plate-tools'),info=$('plate-enhancement-status');
- fig.hidden=!p.image;$('engraving-proof-link').hidden=p.id!=='plate-score-01-02';$('play').disabled=!!p.image;$('play').textContent=p.image?'♪ Narration muted':'▶ Read aloud';
- img.onload=null;img.onerror=null;img.removeAttribute('src');zoom.hidden=true;err.hidden=true;canvas.hidden=true;canvas.width=0;canvas.height=0;tools.hidden=true;info.hidden=true;scoreReady=false;$('score-zoom-tools').hidden=true;$('score-zoom-help').hidden=true;$('score-contrast-wrap').hidden=true;setScoreZoom(100,true);
+ const fig=$('plate'),img=$('plate-image'),zoom=$('plate-zoom'),err=$('plate-error'),canvas=$('plate-canvas'),engraved=$('plate-engraved-image'),tools=$('plate-tools'),info=$('plate-enhancement-status');
+ const version=++plateLoadVersion,proof=engravingMap[p.id],isScore=p.id.startsWith('plate-score-'),current=()=>version===plateLoadVersion&&pages[state.page]===p;
+ if(expandedScore)setExpanded(false);
+ fig.hidden=!p.image;$('engraving-proof-link').hidden=!proof;$('engraved-other-original').hidden=p.id!=='plate-score-02-cont';$('plate-expand').hidden=!isScore;
+ $('play').disabled=!!p.image;$('play').textContent=p.image?'♪ Narration muted':'▶ Read aloud';
+ img.onload=null;img.onerror=null;engraved.onload=null;engraved.onerror=null;img.removeAttribute('src');engraved.removeAttribute('src');
+ img.hidden=true;engraved.hidden=true;zoom.hidden=true;err.hidden=true;canvas.hidden=true;canvas.width=0;canvas.height=0;tools.hidden=true;info.hidden=true;
+ scoreReady=false;scanReady=false;engravedReady=false;activeScoreMode=null;
+ $('engraved-directions').hidden=true;$('engraved-directions-text').replaceChildren();
+ $('plate-engraved').hidden=!proof;$('plate-engraved').disabled=true;$('plate-original').disabled=true;$('plate-enhanced').disabled=true;
+ for(const id of ['plate-engraved','plate-original','plate-enhanced'])$(id).setAttribute('aria-pressed','false');
+ $('score-zoom-tools').hidden=true;$('score-zoom-help').hidden=true;$('score-contrast-wrap').hidden=true;setScoreZoom(100,true);
  if(!p.image)return;
- $('plate-caption').textContent=p.source+' · Original October 1883 scan, Gardner-Webb University';img.alt=p.title;img.hidden=false;
- const isScore=p.id.startsWith('plate-score-');
+ $('plate-caption').textContent=p.source+' · Original October 1883 scan, Gardner-Webb University';img.alt=p.title;
+ if(isScore){tools.hidden=false;$('score-zoom-tools').hidden=false;$('score-zoom-help').hidden=false;}
+ if(proof){
+  $('engraving-proof-link').href=proof.page;$('engraving-proof-link').textContent='♫ Print / open Exercise No. '+proof.n+' · Editorial proof';
+  for(const text of pages.find(x=>x.id==='text-6')?.paragraphs||[]){const el=document.createElement('p');el.textContent=text;$('engraved-directions-text').append(el);}
+  engraved.alt='Piano Exercise No. '+proof.n+' — engraved editorial proof';
+  info.hidden=false;info.textContent='Loading engraved proof…';
+  engraved.onload=()=>{if(!current())return;engravedReady=true;$('plate-engraved').disabled=false;setScoreMode('engraved');err.hidden=true;};
+  engraved.onerror=()=>{if(!current())return;$('plate-engraved').disabled=true;info.hidden=false;if(scanReady)setScoreMode(scoreReady?'enhanced':'original');else info.textContent='Engraving unavailable; loading original scan.';};
+  engraved.src=proof.src;
+ }
  img.onload=()=>{
-  if(pages[state.page]!==p)return;
-  zoom.href=p.image;zoom.hidden=false;
-  if(!isScore)return;
-  $('score-zoom-tools').hidden=false;$('score-zoom-help').hidden=false;
-  tools.hidden=false;info.hidden=false;$('plate-enhanced').disabled=true;$('plate-enhanced').setAttribute('aria-pressed','false');$('plate-original').setAttribute('aria-pressed','true');
-  try{
-   if(!window.OpheliaScoreRestoration)throw Error('Enhancement unavailable');
-   window.OpheliaScoreRestoration.enhance(img,canvas);canvas.setAttribute('aria-label',p.title+' — automatically enhanced preview');
-   scoreReady=true;$('plate-enhanced').disabled=false;setScoreMode(scoreMode);
-  }catch{canvas.hidden=true;img.hidden=false;info.textContent='Enhanced preview unavailable. Original scan is shown.';}
+  if(!current())return;scanReady=true;zoom.href=p.image;zoom.hidden=false;err.hidden=true;
+  if(!isScore){img.hidden=false;return;}
+  $('plate-original').disabled=false;
+  try{if(!window.OpheliaScoreRestoration)throw Error('Enhancement unavailable');window.OpheliaScoreRestoration.enhance(img,canvas);canvas.setAttribute('aria-label',p.title+' — automatically enhanced preview');scoreReady=true;$('plate-enhanced').disabled=false;}catch{}
+  if(engravedReady){if(!activeScoreMode)setScoreMode('engraved');}
+  else if(!activeScoreMode)setScoreMode(scoreReady&&scoreMode==='enhanced'?'enhanced':'original');
  };
- img.onerror=()=>{if(pages[state.page]===p){img.hidden=true;canvas.hidden=true;tools.hidden=true;info.hidden=true;err.hidden=false;zoom.hidden=true;$('score-zoom-tools').hidden=true;$('score-zoom-help').hidden=true;$('score-contrast-wrap').hidden=true;}};
+ img.onerror=()=>{if(!current())return;scanReady=false;zoom.hidden=true;if(!engravedReady){err.hidden=false;err.textContent='The original artwork file is unavailable.';}};
  img.src=p.image;status(quiet);
 }
 function restorePosition(id,legacy,fallback){const wanted=typeof id==='string'?id:(Number.isInteger(legacy)&&legacy>=0?'text-'+legacy:null);const index=pages.findIndex(p=>p.id===wanted);return index>=0?index:fallback;}
