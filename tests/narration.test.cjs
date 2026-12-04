@@ -81,6 +81,8 @@ assert.ok(hannahMasterSpoken.includes('nothing much out of the ordinary: quite m
 assert.ok(n.speechChunks(hannahMaster).join(' ').includes('the old master was like other folk'));
 assert.equal(n.normalizeForSpeech('“of a mak’ of their own.”'),'“of a kind all their own.”');
 assert.ok(n.speechChunks('“of a mak’ of their own.”').join(' ').includes('of a kind all their own.'));
+assert.equal(n.normalizeForSpeech('never fell out nor “threaped.”'),'never fell out nor “bickered.”');
+assert.ok(n.speechChunks('never fell out nor “threaped.”').join(' ').includes('bickered'));
 
 delete sandbox.window.location;
 

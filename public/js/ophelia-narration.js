@@ -174,6 +174,8 @@
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
       // Render this dialect passage in intelligible English for speech only.
+      // Threaped: argued or bickered, in Hannah's account of the siblings.
+      text=text.replace(/\bthreaped\b/gi,w=>w[0]==='T'?'Bickered':'bickered');
       text=text.replace(/\bof a mak['’]\s*of their own\./gi,'of a kind all their own.');
       // Hannah's description of the old master; keep the author's sentence rhythm.
       text=text.replace(/\bthe owd maister was like other folk(?=[\s\u2060]*—)/gi,'the old master was like other folk');
