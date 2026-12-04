@@ -66,6 +66,10 @@ assert.ok(n.speechChunks(hannahApology).join(' ').includes('you must forgive me.
 const hannahCare='I thought more o’ th’ childer nor of mysel: poor things! They’ve like nobody to tak’ care on ’em but me. I’m like to look sharpish.”';
 assert.equal(n.normalizeForSpeech(hannahCare),'I thought more of the children than of myself: poor things! They’ve hardly anybody to take care of them but me. I have to be watchful.”');
 assert.ok(n.speechChunks(hannahCare).join(' ').includes('take care of them but me.'));
+const hannahReconsider='“No more I ought,” said she: “Mr. St. John tells me so too; and I see I wor wrang—but I’ve clear a different notion on you now to what I had. You look a raight down dacent little crater.”';
+const hannahReconsiderSpoken=n.normalizeForSpeech(hannahReconsider);
+for(const phrase of ['Nor should I,','I see I was wrong','I’ve quite a different opinion of you now from what I had.','You look a downright decent little creature.'])assert.ok(hannahReconsiderSpoken.includes(phrase),phrase);
+assert.ok(n.speechChunks(hannahReconsider).join(' ').includes('downright decent little creature.'));
 
 delete sandbox.window.location;
 

@@ -174,6 +174,10 @@
       // Keep the full stop for natural sentence timing, not the redundant dash.
       text=text.replace(/\b(hereafter)\.[\s\u2060]*—[\s\u2060]*(?=Go\b)/gi,'$1. ');
       // Render this dialect passage in intelligible English for speech only.
+      text=text.replace(/\bNo more I ought,(?=[”"']\s*said she:)/gi,'Nor should I,');
+      text=text.replace(/\bI see I wor wrang(?=[\s\u2060]*—)/gi,'I see I was wrong');
+      text=text.replace(/\bI['’]ve clear a different notion on you now to what I had\./gi,'I’ve quite a different opinion of you now from what I had.');
+      text=text.replace(/\bYou look a raight down dacent little crater\./gi,'You look a downright decent little creature.');
       text=text.replace(/\bI thought more o['’]\s*th['’]\s*childer nor of mysel:\s*poor things!/gi,'I thought more of the children than of myself: poor things!');
       text=text.replace(/\bThey['’]ve like nobody to tak['’]\s*care on ['’]em but me\./gi,'They’ve hardly anybody to take care of them but me.');
       text=text.replace(/\bI['’]m like to look sharpish\./gi,'I have to be watchful.');
