@@ -168,6 +168,9 @@
       // Do not change the five occurrences meaning the past tense of wind.
       text=text.replace(/\bwound(?=\s+(?:me|you)\b)/gi,w=>w[0]==='W'?'Woond':'woond');
       text=text.replace(/\b(Mason['’]s\s+)wounds\b/gi,'$1woonds');
+      // All 20 verified occurrences of content in Jane Eyre mean satisfaction
+      // or being satisfied. Cue the unstressed first syllable and stressed tent.
+      text=text.replace(/\bcontent\b/gi,w=>w[0]==='C'?'Kuhntent':'kuhntent');
       // Wind round you means entwine, with the long i of kind, not moving air.
       text=text.replace(/\bwind(?=\s+round you\b)/gi,w=>w[0]==='W'?'Wined':'wined');
       // Mane (hair) rhymes with plane; use its homophone in speech only.
@@ -651,7 +654,7 @@
   }
   function comparableWord(value){
     const clean=String(value).toLowerCase().replace(/['’]/g,'').replace(/-/g,'');
-    const aliases={mane:'main',di:'die',reed:'read',livz:'lives',meena:'mina',meenas:'minas',bough:'bow',party:'parti',tare:'tear',led:'lead',messers:'messrs',honorable:'hon',woond:'wound',woonds:'wounds',wahnlooking:'wanlooking',wahneyed:'waneyed',wined:'wind',
+    const aliases={kuhntent:'content',mane:'main',di:'die',reed:'read',livz:'lives',meena:'mina',meenas:'minas',bough:'bow',party:'parti',tare:'tear',led:'lead',messers:'messrs',honorable:'hon',woond:'wound',woonds:'wounds',wahnlooking:'wanlooking',wahneyed:'waneyed',wined:'wind',
       wineds:'winds',mister:'mr',doctor:'dr',missus:'mrs',miz:'ms',
       one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',
       seven:'7',eight:'8',nine:'9',ten:'10'};

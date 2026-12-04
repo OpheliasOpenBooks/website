@@ -46,6 +46,10 @@ assert.equal(n.normalizeForSpeech('wild as a mane, hid its head'),'wild as a mai
 assert.ok(n.speechChunks('this shaggy black mane.').join(' ').includes('black main.'));
 assert.equal(n.normalizeForSpeech('and wind round you, because your strength offers them so safe a prop.'),'and wined round you, because your strength offers them so safe a prop.');
 assert.ok(n.speechChunks('and wind round you').join(' ').includes('wined round you'));
+assert.equal(n.normalizeForSpeech('Famine for food, expectation for content.'),'Famine for food, expectation for kuhntent.');
+assert.equal(n.normalizeForSpeech('I am content.'),'I am kuhntent.');
+assert.ok(n.speechChunks('expectation for content.').join(' ').includes('expectation for kuhntent.'));
+assert.equal(n.normalizeForSpeech('the contents of the book'),'the contents of the book');
 assert.equal(n.normalizeForSpeech('The wind sighed low in the firs:'),'The wind sighed low in the firs:');
 assert.equal(n.normalizeForSpeech('She had read the book.'),'She had red the book.');
 
