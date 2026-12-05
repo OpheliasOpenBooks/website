@@ -338,3 +338,10 @@ function initializePageButtons(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializePageButtons);else initializePageButtons();
 })();
+/* Optional analytics module: no Google requests unless the reader consents. */
+(function(){
+  if(window.OpheliaAnalytics || document.querySelector('script[data-ophelia-analytics-loader]'))return;
+  const s=document.createElement('script');
+  s.src='/website/public/js/ophelia-analytics.js?v=20261205-consent1';
+  s.defer=true;s.dataset.opheliaAnalyticsLoader='yes';document.head.appendChild(s);
+})();
