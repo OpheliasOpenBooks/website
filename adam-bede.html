@@ -135,6 +135,13 @@ function paginate(sections){
   page291.paragraphs[last]=page291.paragraphs[last].replace(/\sFor example, I have often heard Mr\.$/,'');
   page292.paragraphs[0]='For example, I have often heard Mr. '+page292.paragraphs[0];
  }
+ // Pages 306–307: move the interrupted sentence to its continuation.
+ const page306=out[305],page307=out[306];
+ if(page306&&page307&&page306.section===page307.section&&/\sOn the outside of this knot stood Mr\.$/.test(page306.paragraphs.at(-1)||'')&&page307.paragraphs[0]){
+  const last=page306.paragraphs.length-1;
+  page306.paragraphs[last]=page306.paragraphs[last].replace(/\sOn the outside of this knot stood Mr\.$/,'');
+  page307.paragraphs[0]='On the outside of this knot stood Mr. '+page307.paragraphs[0];
+ }
  return out;
 }
 function stop(){window.OpheliaNarration?.clearReading?.();
