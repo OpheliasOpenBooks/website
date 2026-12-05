@@ -193,7 +193,47 @@
       "id": "leaf-08",
       "title": "Original scan leaf 8",
       "image": "public/art/etude-1930-12/leaf-08.jpg",
-      "text": ""
+      "text": "",
+      "sections": [
+        {
+          "id": "leaf-08",
+          "title": "Original page 852 — piano instruction and toy orchestra",
+          "kind": "visual",
+          "image": "public/art/etude-1930-12/leaf-08.jpg",
+          "side": "left",
+          "source": "Printed page 852",
+          "editorialNote": "Original page preserved; remaining piano and orchestra articles await completion."
+        },
+        {
+          "id": "miscellaneous-teaching-hints",
+          "title": "Miscellaneous Teaching Hints",
+          "text": "By Julia E. Broughton\n\nPiano Instructor, New York University\n\nIf possible, have ensemble classes with four people playing at two pianos.\n\nUse duet material in various grades, and occasionally music written for eight hands.\n\nDrill on folk songs from any school song book.\n\nAn excellent plan for developing alertness and concentration is to have each pupil play exactly one measure (with one pupil sitting at each piano). Then the other pupil plays the next measure, without a break. This forces pupils to count, and they enjoy doing it. Then change places and have the other two pupils play, one at each piano. Have these pupils play exactly two measures alternately until one makes a mistake, then change places again.\n\nA good easy exercise for relaxation is this. Play the chromatic scale from F to B with the usual fingering 1-3, 1-3, and so on. Drop the wrist every time a white key is played and raise it high when playing each black key. Be sure to play legato. This undulating motion frees the muscles from all stiffness. Practice this exercise first with each hand alone.\n\nPupils should practice all new pieces with each hand alone at first. The teacher should play the left-hand part while the pupil plays the right-hand part and vice versa. Pupils must count in order to keep with the teacher. They have fun “playing with teacher” and are cured of the idea that they can play just as well when they count to themselves.\n\nThe teacher should always be enthusiastic and as encouraging as possible. If you wish to be efficient, talk to the pupil while he is playing. If he forgets to lift his hand during the rests, just say “Rest coming” in time to warn him.\n\nThe average pupil should be told exactly how many notes to play during a trill such as the one in the Rondo of the Haydn Sonata in D. Write the exact fingering over the notes. Be definite about all instructions.\n\nIf a pupil is not getting on well, change the material. Experiment until you find what will interest him and make him work.\n\nHave much supplementary material in the studio, which you can lend to pupils to help them improve in sight-reading. In addition to their regular work, lend them two or three easy pieces to learn in one week. How they do enjoy these extra pieces! It is an investment which pays dividends in increased interest and progress.\n\nBe sure the pupil studies a variety of things. Then he will practice more without realizing just how much time he is spending at the piano.",
+          "kind": "article",
+          "source": "Printed page 852",
+          "image": "public/art/etude-1930-12/leaf-08.jpg",
+          "side": "left",
+          "editorialNote": "Compared with original printed page. Final narration review pending."
+        },
+        {
+          "id": "toward-facility",
+          "title": "Toward Facility",
+          "text": "By Rena I. Carver\n\nIt was a short phrase and she played it correctly as far as notes were concerned. But it lacked fluency. The notes were an eighth note (C), sixteenth notes (D and E), and an eighth note (F), to be played legato. After careful work it was a clear legato but too labored.\n\nTeacher and pupil tried different ways of making it graceful but no attempt gave the necessary airiness. Then they went to a table and, starting with a swing of the wrist, tapped it off. They tried to make it “ripple.” That word won, and, when they went back to the piano, the phrase rippled merrily and gracefully, and all worked with a better zest.",
+          "kind": "article",
+          "source": "Printed page 852",
+          "image": "public/art/etude-1930-12/leaf-08.jpg",
+          "side": "left",
+          "editorialNote": "Compared with original printed page. Final narration review pending."
+        },
+        {
+          "id": "leaf-08-right",
+          "title": "Music and Music Study in the Startling Seventies — original opening page",
+          "kind": "visual",
+          "source": "Printed page 853",
+          "image": "public/art/etude-1930-12/leaf-08.jpg",
+          "side": "right",
+          "editorialNote": "Original World’s Peace Jubilee illustration and article opening preserved. Article transcription pending."
+        }
+      ]
     },
     {
       "id": "leaf-09",
