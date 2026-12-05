@@ -373,6 +373,9 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 197 and all other occurrences: lamed is one syllable, rhyming with named.
+  // Voice-only cue; retain the original spelling in the printed text.
+  text=text.replace(/\blamed\b/gi,m=>keepCase(m,'laymd'));
   // Chapter IX: clarify the Poysers' dialect in their discussion of Adam's prospects.
   // Speech only: preserve Eliot's original printed dialogue.
   text=text.replace(/\bMester Burge is in the right on['’]t to want him to go partners and marry his daughter, if it['’]s true what they say;/g,"Mister Burge is right to want him to become his partner and marry his daughter, if what they say is true.")
