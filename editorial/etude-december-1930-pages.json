@@ -239,7 +239,48 @@
       "id": "leaf-09",
       "title": "Original scan leaf 9",
       "image": "public/art/etude-1930-12/leaf-09.jpg",
-      "text": ""
+      "text": "",
+      "sections": [
+        {
+          "id": "leaf-09",
+          "title": "Music in the Seventies — original continuation",
+          "image": "public/art/etude-1930-12/leaf-09.jpg",
+          "text": "",
+          "kind": "pending",
+          "side": "left",
+          "source": "Printed page 854",
+          "editorialNote": "Continuation of Mary Turner Salter’s article; transcription pending."
+        },
+        {
+          "id": "piano-study-children",
+          "kind": "article",
+          "title": "What Piano Study Will Do for Children",
+          "source": "Printed page 855 · A Message to Parents",
+          "image": "public/art/etude-1930-12/leaf-09.jpg",
+          "side": "right",
+          "text": "A Message to Parents\n\nThe following inspirational article, and its design, are printed by the courtesy of the Weaver Piano Company.\n\nPiano study enables children to enjoy life more: by hearing music more intelligently and appreciating it more. By being able to sing in harmony with others in a group in church, school or any other society. If you have ever tried to sing in church or in any other group, while seated next to someone who sings out of harmony, you will know how hard it is to prevent yourself from becoming a Pharisee and thanking the Lord that in this respect at least you are not as other men are.\n\nPiano study develops the mind, strengthens memory, accuracy, precision, concentration, and other faculties.\n\nPiano study promotes refinement and personal charm which bring social preferment.\n\nPiano study develops leadership.\n\nPiano study affords a worthy pursuit that enriches and adds joy to any life.\n\nPiano study affords recreation that is refining and character building and that enables one to entertain others in a pleasing and happy manner.\n\nPiano study brings financial gain through teaching music and singing or playing for pay professionally. Many boys and girls work their way through college by their musical ability. Others earn money near home by singing publicly as soloists, by singing in church choirs, by leading church choirs, by playing piano or organ in church, by playing in small or large orchestras.\n\nThe above and many more advantages come to those who learn to produce music, but not to those who only hear it.\n\nOver 1,000,000 children in the United States are now taking piano lessons. Yours should be among them. “The Richest Child is Poor without Musical Training.”\n\nThe praise of your children after they grow up, will sound good to you if you give them the advantages that will come to them with their ability to produce music, and you will be proud of your children and will rejoice that you gave them the chance to enrich their lives.",
+          "editorialNote": "Source-compared prose from the sponsored inspirational article. Its illustrated diagram and accompanying promotional copy remain in the silent original view."
+        },
+        {
+          "id": "piano-study-original",
+          "kind": "visual",
+          "title": "All Music Is Built Around the Piano — original illustrated promotion",
+          "source": "Printed page 855",
+          "image": "public/art/etude-1930-12/leaf-09.jpg",
+          "side": "right",
+          "editorialNote": "Original illustrated promotional page, including diagram and accompanying copy; silent."
+        },
+        {
+          "id": "christmas-piano",
+          "kind": "article",
+          "title": "The Christmas Piano",
+          "source": "Printed page 855 · Editorial",
+          "image": "public/art/etude-1930-12/leaf-09.jpg",
+          "side": "right",
+          "text": "The advent of the Christmas Piano has often meant the rebirth of the home.\n\nIt has been the stimulus and the medium through which the lives of individuals became identified spiritually with the high ideals of our American life.\n\nThose who at this Christmas time properly evaluate those precious ties that hold the home together, the foundations of our higher achievements, know that it is the concert of interests which is the imperishable cement that binds.\n\nWhen we gather around the piano to listen to music produced by some beloved member of the home circle, we realize that in the possession of the piano we have something which is actively identified with the home as a unit. The music is produced in the home; by members of the home, and has a kind of home interest and charm that cannot possibly come from music produced by others.\n\nChristmas is the ideal time in which to signalize this, and the purchase of a fine new piano at Christmas time is perhaps more appropriate than at any other season of the year.\n\nThere is no way in which the family funds may be more delightfully and profitably spent than in the purchase of a piano—the door to musical understanding.\n\nIn these days of the marvelous achievements of the talking machine and the radio, this understanding becomes more and more valuable.\n\nThe Christmas piano is a gift for every one in the home.",
+          "editorialNote": "Transcribed and compared with the original editorial on printed page 855."
+        }
+      ]
     },
     {
       "id": "leaf-10",
