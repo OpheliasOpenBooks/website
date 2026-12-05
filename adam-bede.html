@@ -373,6 +373,14 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Chapter IX: clarify the Poysers' dialect in their discussion of Adam's prospects.
+  // Speech only: preserve Eliot's original printed dialogue.
+  text=text.replace(/\bMester Burge is in the right on['’]t to want him to go partners and marry his daughter, if it['’]s true what they say;/g,"Mister Burge is right to want him to become his partner and marry his daughter, if what they say is true.")
+   .replace(/\bthe woman as marries him\s+['’]ull have a good take, be['’]t Lady day or Michaelmas\b/g,"The woman who marries him will make a good match, whether it be Lady Day or Michaelmas")
+   .replace(/\bbut mayhappen he['’]ll be a ready-made fool;\s*and it['’]s no use filling your pocket full o['’] money/g,"but perhaps he’ll be a ready-made fool. And it’s no use filling your pocket full of money")
+   .replace(/\bIt['’]ll do you no good to sit in a spring-cart o['’] your own, if you['’]ve got a soft to drive you:\s*he['’]ll soon turn you over into the ditch\./g,"It’ll do you no good to sit in a spring-cart of your own if you’ve got a fool to drive you. He’ll soon turn you over into the ditch.")
+   .replace(/\bI allays said I['’]d never marry a man as had got no brains;\s*for where['’]s the use of a woman having brains of her own if she['’]s tackled to a geck as everybody['’]s a-laughing at\?/g,"I always said I’d never marry a man who had no brains. For what’s the use of a woman having brains of her own if she’s tied to a fool whom everybody’s laughing at?")
+   .replace(/\bShe might as well dress herself fine to sit back['’]ards on a donkey\b/g,"She might as well dress herself fine to sit backwards on a donkey");
   // Page 148: distinguish the first-person pronoun from a Roman numeral in speech.
   text=text.replace(/\bnest of green,?\s+I am afraid\s+Hetty\b/g,'nest of green, I am afraid Hetty');
   // Lead as a metal, not the verb: rhymes with bed.
