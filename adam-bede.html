@@ -45,7 +45,7 @@
  <p class="status" id="message" role="status">Preparing 55 chapters…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">read the complete book at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source">Complete 1859 public-domain novel <em>Adam Bede</em> by George Eliot, including six books, all 55 chapters and the epilogue. Text from <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">Project Gutenberg eBook 507</a>, stored locally. Narration is created by this site's browser reader, not a prerecorded audiobook.</div></div></div><script src="public/js/ophelia-narration.js?v=adam-bede-full-titles-20261129d"></script>
+<div class="source">Complete 1859 public-domain novel <em>Adam Bede</em> by George Eliot, including six books, all 55 chapters and the epilogue. Text from <a href="https://www.gutenberg.org/ebooks/507" target="_blank" rel="noopener">Project Gutenberg eBook 507</a>, stored locally. Narration is created by this site's browser reader, not a prerecorded audiobook.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.30-adam-jane-pacing-20261205"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -816,23 +816,27 @@ const adamBedeOpeningSpoken=[
 function adamBedeBatchPieces(pieces){
  const batch=[];
  const etcEnd=/\bet cetera\.[”’"')\]]*\s*$/i;
- const questionEnd=/\?[”’"')\]]*\s*$/;
+ // Match Jane Eyre: the browser reads consecutive phrases in one batch,
+ // including short questions, rather than restarting at each punctuation mark.
  for(const text of pieces){
   const prev=batch.at(-1);
-  if(prev&&!etcEnd.test(prev.text)&&!questionEnd.test(prev.text)&&
+  if(prev&&!etcEnd.test(prev.text)&&
      !/[\uE000-\uF8FF]/.test(prev.text+text)&&prev.text.length+1+text.length<=300){
    prev.text+=' '+text;
   }else batch.push({text});
  }
+ for(const part of batch)if(etcEnd.test(part.text))part.pauseMs=350;
  return batch;
 }
-function adamBedePauseAfter(part){
- if(/\bet cetera\.[”’"')\]]*\s*$/i.test(part.text))return 350;
- const end=part.text.trim().replace(/[”’"' )\]]+$/,'');
- if(/[.!?]$/.test(end))return 25;
- if(/[;:—–,]$/.test(end))return 15;
+function adamBedePauseAfter(part,next){
+ if(part.pauseMs!=null)return part.pauseMs;
+ if(!next)return 0;
+ const clean=part.text.trim().replace(/[”’"' )\]]+$/,'');
+ if(/[.!?]$/.test(clean))return 25;
+ if(/[;:—–,]$/.test(clean))return 15;
  return 0;
 }
+let adamBedePageEndPause=0;
 function adamBedeNarrationParts(){
  const introduction=chapterAnnouncementForSpeech();
  const page=pages[state.page];
@@ -912,7 +916,10 @@ function finishPage(token){
  if(token!==speechToken)return;
  speaking=false;paused=false;pageSpeechDone=false;speechQueue=[];updatePlay();
  note('Finished page '+(state.page+1)+'.');
- if(state.autoTurn&&state.page<pages.length-1){state.page++;save();render();startSpeech(0);}
+ if(state.autoTurn&&state.page<pages.length-1){
+  const advance=()=>{if(token!==speechToken)return;state.page++;save();render();startSpeech(0);};
+  if(adamBedePageEndPause)startTimer=setTimeout(advance,adamBedePageEndPause);else advance();
+ }
  else if(state.page===pages.length-1)note('You have finished Adam Bede.');
 }
 function startSpeech(startAt=speechResumeAt){
@@ -923,7 +930,9 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=adamBedeNarrationParts().slice(startAt);
+ const allChunks=adamBedeNarrationParts();
+ adamBedePageEndPause=allChunks.at(-1)?.pauseMs||0;
+ const chunks=allChunks.slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;
@@ -932,10 +941,10 @@ function startSpeech(startAt=speechResumeAt){
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((part,i)=>{
    const u=new SpeechSynthesisUtterance(part.text);let ended=false;
-   u.__opheliaPauseMs=adamBedePauseAfter(part);
+   u.__opheliaPauseMs=adamBedePauseAfter(part,chunks[i+1]);
    // Keep the combined title and opening sentence available to the word slider.
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
-   u.rate=state.speed;u.volume=1;
+   u.rate=state.speed;u.pitch=1;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
      started=true;utterance=u;speechCursor=startAt+i;clearTimeout(startTimer);
      note((part.heading?'Announcing '+pages[state.page].sectionName+' · ':'')+'Reading page '+(state.page+1)+' of '+pages.length+'…');updatePlay();};
