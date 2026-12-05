@@ -1,0 +1,95 @@
+name: Prepare remaining December 1930 Etude transcription candidates
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prepare-etude-1930-12-text.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: etude-december-1930-text
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Prepare source-page crops for a single transcription pass
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '79007e244e341a3fd192d563c189449c31b7caed  public/art/etude-1930-12/original.pdf' | sha1sum -c -
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng python3-pil poppler-utils
+          mkdir -p /tmp/etude-text
+          pdftoppm -r 260 -jpeg -jpegopt quality=95 -f 6 -l 41 public/art/etude-1930-12/original.pdf /tmp/etude-text/leaf
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          # Printed page 842 is the left half of scan leaf 3; verified at pp. 844, 847, 848, 849, 850, 851, and 914.
+          # Skip music supplement (867–894), ads preceding 847, and already-transcribed editorials.
+          root=Path('/tmp/etude-text')
+          pages=list(range(849,867))+list(range(895,920))
+          paths=[]
+          for p in pages:
+              leaf=3+(p-842)//2
+              side=(p-842)%2
+              im=Image.open(root/f'leaf-{leaf:02}.jpg')
+              w,h=im.size
+              half=im.crop((w//2 if side else 0,0,w if side else w//2,h)).convert('L')
+              out=root/f'page-{p}.png'
+              half.save(out)
+              paths.append(str(out))
+          (root/'input.txt').write_text('\n'.join(paths)+'\n')
+          (root/'pages.json').write_text(__import__('json').dumps(pages))
+          PY
+      - name: Extract provisional text from the remaining printed article-region pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          OMP_THREAD_LIMIT=2 tesseract /tmp/etude-text/input.txt /tmp/etude-text/draft -l eng --psm 3 tsv
+          python3 - <<'PY'
+          import csv, json, pathlib, collections, re
+          root=pathlib.Path('/tmp/etude-text')
+          numbers=json.loads((root/'pages.json').read_text())
+          blocks=collections.defaultdict(lambda:collections.defaultdict(lambda:collections.defaultdict(list)))
+          for row in csv.DictReader((root/'draft.tsv').open(),delimiter='\t'):
+              if row.get('level')!='5' or not (row.get('text') or '').strip(): continue
+              index=int(row['page_num'])-1
+              if not 0<=index<len(numbers): raise ValueError('Unexpected OCR page number')
+              key=(int(row['block_num']),int(row['par_num']))
+              blocks[numbers[index]][key][int(row['line_num'])].append(row['text'])
+          result=[]
+          for p in numbers:
+              paras=[]
+              for _,lines in sorted(blocks[p].items()):
+                  text='\n'.join(' '.join(words) for _,words in sorted(lines.items()))
+                  text=re.sub(r'(?<=\w)-\n(?=[a-z])','',text)
+                  text=re.sub(r'\n',' ',text).strip()
+                  if text: paras.append(text)
+              result.append({'printedPage':p,'leaf':3+(p-842)//2,'side':'left' if p%2==0 else 'right','status':'raw-unreviewed','text':'\n\n'.join(paras)})
+          assert len(result)==43
+          assert sum(bool(p['text'].strip()) for p in result)>=30, 'Insufficient source text; do not commit'
+          target=pathlib.Path('editorial/etude-december-1930-raw-transcription.json')
+          target.write_text(json.dumps({'source':'public/art/etude-1930-12/original.pdf','status':'Raw transcription candidates only. May include ads, captions, errors or out-of-order columns. Not approved for narration or publication as articles. Manually separate, proofread, and join continuations against the original.', 'pages':result},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('Candidate pages:',len(result),'nonempty:',sum(bool(p['text'].strip()) for p in result))
+          PY
+      - name: Save separate editorial candidate file without overwriting reviewed sections
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add editorial/etude-december-1930-raw-transcription.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Prepare remaining Etude source transcription candidates for editorial review"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
