@@ -116,6 +116,11 @@ function paginate(sections){
   before.paragraphs[last]=before.paragraphs[last].replace(/\sFor St\.$/,'');
   after.paragraphs[0]='For St. '+after.paragraphs[0];
  }
+ // Chapter IX, page 148: restore the clause boundary before the pronoun I.
+ const page148=out[147];
+ if(page148&&page148.section===9){
+  page148.paragraphs=page148.paragraphs.map(p=>p.replace(/\bnest of green\s+I am afraid\s+Hetty\b/g,'nest of green, I am afraid Hetty'));
+ }
  // Pages 105–106: keep Mr. Irwine's name and sentence together.
  const page105=out[104],page106=out[105];
  if(page105&&page106&&page105.section===5&&page106.section===5&&/\sAnd Mr\.$/.test(page105.paragraphs.at(-1)||'')&&/^Irwine[’']s recollections of young enthusiasm/.test(page106.paragraphs[0]||'')){
@@ -368,6 +373,8 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 148: distinguish the first-person pronoun from a Roman numeral in speech.
+  text=text.replace(/\bnest of green,?\s+I am afraid\s+Hetty\b/g,'nest of green, I am afraid Hetty');
   // Lead as a metal, not the verb: rhymes with bed.
   text=text.replace(/\blead(?=[-\s]+mines?\b)/gi,m=>keepCase(m,'led'));
   // Page 43: clarify the blacksmith's dialect for narration only.
