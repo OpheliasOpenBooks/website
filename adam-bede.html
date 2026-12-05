@@ -391,6 +391,8 @@ function chapterAnnouncementForSpeech(){
   text=text.replace(/\bbabb(?:y|ies)\b/gi,m=>keepCase(m,/ies$/i.test(m)?'babies':'baby'));
   // Page 258: dialect plural uns means ones; do not spell out the letters.
   text=text.replace(/(?<![A-Za-z])['’]?uns(?![A-Za-z'’\-])/gi,m=>keepCase(m.replace(/^['’]/,''),'ones'));
+  // Page 329: Mr. Craig on the weather and almanacs; narration only.
+  text=text.replace(/\bthe weather,\s*you see,\s*['’]s\s+a\s+ticklish thing,\s*an['’]\s+a fool\s+['’]ull hit on['’]t sometimes when a wise man\s+misses;\s*that['’]s why the almanecks get so much credit\.\s*It['’]s one o['’]\s+them\s+chancy things as fools thrive on\./gi,m=>keepCase(m,"the weather, you see, is a ticklish thing, and a fool will hit on it sometimes when a wise man misses. That’s why the almanacs get so much credit. It’s one of those chancy things that fools thrive on."));
   // Page 328: wound is the past tense of wind, rhyming with round; narration only.
   text=text.replace(/\bwound(?=\s+their\s+way\s+down\s+to\s+the\s+valley\b)/gi,m=>keepCase(m,'wownd'));
   // Page 255: winds means follows a winding path, with the long i of wine.
