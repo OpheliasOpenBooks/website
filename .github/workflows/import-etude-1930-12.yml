@@ -1,0 +1,52 @@
+name: Import December 1930 Etude public-domain facsimile
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-etude-1930-12.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: etude-december-1930-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify the public-domain Commons file
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/art/etude-1930-12
+          curl --fail --location --retry 2 --max-time 120 --user-agent 'OpheliasOpenBooks/1.0 (public domain magazine preservation)' 'https://upload.wikimedia.org/wikipedia/commons/a/a7/The_Etude_1930-12.pdf' -o /tmp/etude-1930-12.pdf
+          echo '79007e244e341a3fd192d563c189449c31b7caed  /tmp/etude-1930-12.pdf' | sha1sum -c -
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          pdfinfo /tmp/etude-1930-12.pdf
+          test "$(pdfinfo /tmp/etude-1930-12.pdf | awk '/^Pages:/ {print $2}')" = 43
+          cp /tmp/etude-1930-12.pdf public/art/etude-1930-12/original.pdf
+          pdftoppm -r 180 -jpeg -jpegopt quality=94 /tmp/etude-1930-12.pdf public/art/etude-1930-12/leaf
+          pdftotext -layout /tmp/etude-1930-12.pdf /tmp/etude-1930-12.txt
+          python3 - <<'PY'
+          import json, pathlib
+          d=pathlib.Path('public/art/etude-1930-12')
+          images=sorted(d.glob('leaf-*.jpg'),key=lambda p:int(p.stem.split('-')[-1]))
+          assert len(images)==43
+          raw=pathlib.Path('/tmp/etude-1930-12.txt').read_text(encoding='utf-8',errors='replace').split('\f')
+          pages=[{'id':f'leaf-{i+1:02d}','title':'Cover' if i==0 else f'Original scan leaf {i+1}', 'image':str(p), 'text':raw[i].strip() if i<len(raw) else ''} for i,p in enumerate(images)]
+          pathlib.Path('editorial/etude-december-1930-pages.json').write_text(json.dumps({'source':'https://commons.wikimedia.org/wiki/File:The_Etude_1930-12.pdf','source_sha1':'79007e244e341a3fd192d563c189449c31b7caed','pages':pages},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - name: Commit verified source, facsimiles and extracted draft text
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/art/etude-1930-12 editorial/etude-december-1930-pages.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import December 1930 Etude source and original scan leaves"
+          git pull --rebase origin main
+          git push origin HEAD:main
