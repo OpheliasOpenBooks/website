@@ -373,6 +373,8 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 223: kinder has the long i of kind; voice-only cue.
+  text=text.replace(/\bkinder(?=\s+and\s+more\s+respectful\b)/gi,m=>keepCase(m,'kind-er'));
   // Page 197 and all other occurrences: lamed is one syllable, rhyming with named.
   // Voice-only cue; retain the original spelling in the printed text.
   text=text.replace(/\blamed\b/gi,m=>keepCase(m,'laymd'));
