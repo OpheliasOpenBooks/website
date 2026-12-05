@@ -128,6 +128,13 @@ function paginate(sections){
   page105.paragraphs[last]=page105.paragraphs[last].replace(/\sAnd Mr\.$/,'');
   page106.paragraphs[0]='And Mr. '+page106.paragraphs[0];
  }
+ // Pages 291–292: preserve Mr. Gedge's complete sentence across pagination.
+ const page291=out[290],page292=out[291];
+ if(page291&&page292&&page291.section===page292.section&&/\sFor example, I have often heard Mr\.$/.test(page291.paragraphs.at(-1)||'')&&/^Gedge,/.test(page292.paragraphs[0]||'')){
+  const last=page291.paragraphs.length-1;
+  page291.paragraphs[last]=page291.paragraphs[last].replace(/\sFor example, I have often heard Mr\.$/,'');
+  page292.paragraphs[0]='For example, I have often heard Mr. '+page292.paragraphs[0];
+ }
  return out;
 }
 function stop(){window.OpheliaNarration?.clearReading?.();
