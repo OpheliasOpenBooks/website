@@ -6,21 +6,81 @@
       "id": "leaf-01",
       "title": "Cover",
       "image": "public/art/etude-1930-12/leaf-01.jpg",
-      "text": ""
+      "text": "",
+      "kind": "visual",
+      "editorialNote": "Original cover, preserved without narration."
     },
     {
       "id": "leaf-02",
-      "title": "The World of Music — opening column (printed page 841)",
+      "title": "The World of Music (printed page 841; continuation on 914)",
       "image": "public/art/etude-1930-12/leaf-02.jpg",
       "text": "The complete works of Jean Baptiste Lully (1632–1687), as edited by Henry Prunières, are being published by the French Society of Musicology. Lully was both so prolific and so comprehensive in his creative work that there will be thirty-six large folio volumes in all. Though born in Florence, Lully, when but thirteen, was taken to France by the Chevalier de Guise, spent the remainder of his life there and became the founder of the French school of opera.\n\nThe “Old Vic” opera season, of London, opened on September eighteenth, with a performance of Verdi’s “The Force of Destiny,” in which the English singers’ enunciation was so clear that “the audience had no difficulty in following the plot.” (American singers, please take note!) And this in that outstanding achievement where grand opera is given in the vernacular with seats beginning at eighteen cents.\n\nThe one thousandth anniversary of the death of Hucbald, the Flemish church musician who contributed so much to the development of early French musical art, was observed at St. Amand, France, on August thirty-first. The Archbishop of Cambrai celebrated Mass in the morning, for which a musical setting by Dufay of the mid-fifteenth century was used. The evening was devoted to a historical lecture-program illustrating “the continual progress from the severely simple and crude Hucbald harmonies, through the various phases of fugal development, down to the fine line of counterpoint of Palestrina and Byrd and the fuller harmonic counterpoint of later men.”\n\nThe “Society of American Musicians” is a progressive organization of about two hundred of the leading professional musicians and teachers of Chicago. Among its purposes are: “Greater recognition of music as an educational factor; stressing music credits in the public schools; encouraging music study in the home; and arranging public appearances for young artists.”\n\nBasil Cameron, the well-known English conductor, is on his first visit to The States, being here to conduct the early part of the season of the San Francisco Orchestra.\n\nFour American composers have shared in the award of the Victor Company Prize of twenty-five thousand dollars. Robert Russell Bennett has received ten thousand dollars for his “Sights and Sounds” and “Abraham Lincoln”; and five thousand dollars each were received by Louis Gruenberg for a “Symphony,” by Ernest Bloch for “Helvetia,” and by Aaron Copland for his “A Dance Symphony.”",
       "textStatus": "partial-editorial-transcription",
-      "editorialNote": "Printed page 841, first column of The World of Music only. Three remaining news columns, continuation on printed page 914, and facing Steinway advertisement are not yet transcribed. Names, punctuation and wording require final comparison with the original."
+      "editorialNote": "The opening article has been separated into five reading sections and the facing Steinway advertisement into a silent visual page. Editorial proofreading pending.",
+      "sections": [
+        {
+          "id": "leaf-02-ad",
+          "kind": "visual",
+          "title": "Beyond the Doll House — Steinway advertisement",
+          "image": "public/art/etude-1930-12/leaf-02.jpg",
+          "side": "left",
+          "source": "Facing printed page 841",
+          "editorialNote": "Original Steinway advertisement and photograph, preserved without narration."
+        },
+        {
+          "id": "leaf-02",
+          "kind": "article",
+          "title": "The World of Music",
+          "image": "public/art/etude-1930-12/leaf-02.jpg",
+          "source": "Printed page 841 · First column",
+          "text": "The complete works of Jean Baptiste Lully (1632–1687), as edited by Henry Prunières, are being published by the French Society of Musicology. Lully was both so prolific and so comprehensive in his creative work that there will be thirty-six large folio volumes in all. Though born in Florence, Lully, when but thirteen, was taken to France by the Chevalier de Guise, spent the remainder of his life there and became the founder of the French school of opera.\n\nThe “Old Vic” opera season, of London, opened on September eighteenth, with a performance of Verdi’s “The Force of Destiny,” in which the English singers’ enunciation was so clear that “the audience had no difficulty in following the plot.” (American singers, please take note!) And this in that outstanding achievement where grand opera is given in the vernacular with seats beginning at eighteen cents.\n\nThe one thousandth anniversary of the death of Hucbald, the Flemish church musician who contributed so much to the development of early French musical art, was observed at St. Amand, France, on August thirty-first. The Archbishop of Cambrai celebrated Mass in the morning, for which a musical setting by Dufay of the mid-fifteenth century was used. The evening was devoted to a historical lecture-program illustrating “the continual progress from the severely simple and crude Hucbald harmonies, through the various phases of fugal development, down to the fine line of counterpoint of Palestrina and Byrd and the fuller harmonic counterpoint of later men.”\n\nThe “Society of American Musicians” is a progressive organization of about two hundred of the leading professional musicians and teachers of Chicago. Among its purposes are: “Greater recognition of music as an educational factor; stressing music credits in the public schools; encouraging music study in the home; and arranging public appearances for young artists.”\n\nBasil Cameron, the well-known English conductor, is on his first visit to The States, being here to conduct the early part of the season of the San Francisco Orchestra.\n\nFour American composers have shared in the award of the Victor Company Prize of twenty-five thousand dollars. Robert Russell Bennett has received ten thousand dollars for his “Sights and Sounds” and “Abraham Lincoln”; and five thousand dollars each were received by Louis Gruenberg for a “Symphony,” by Ernest Bloch for “Helvetia,” and by Aaron Copland for his “A Dance Symphony.”",
+          "editorialNote": "Editorial transcription of the first column. Wording and names await final proofreading."
+        },
+        {
+          "id": "world-of-music-02",
+          "kind": "article",
+          "title": "The World of Music — continued",
+          "image": "public/art/etude-1930-12/leaf-02.jpg",
+          "source": "Printed page 841 · Second column",
+          "text": "Frederick Stock, eminent leader of the Chicago Symphony Orchestra, received an ovation when late in the summer he conducted the annual festival concert of the Bavarian State Orchestra at the Odeon of Munich. This is doubly gratifying, as it was the first instance of a foreign leader having been chosen for these important events. Dr. Stock loyally placed an American composition on the program, the “From the Northland” Suite of Leo Sowerby of Chicago.\n\nThe musical world “do move.” But a few years ago the tonal fare at a moving picture theater was almost less than cheap; yet in a recent week the programs of a leading picture theater of New York included the Prelude, Chorale and Fugue in D Minor of Bach, the Concerto in D Major for Harpsichord by Borghi and the “Don Juan” Tone Poem of Richard Strauss.\n\nThe Haslemere Festival, that notable achievement of the enthusiasm for early music, of the Dolmetsch family in England, took place this year from August twenty-fifth to September fifth. Two programs were devoted to Bach, two to miscellaneous old English composers, one to Purcell and Lawes, five to old music of other nations, and two to festive music and dances. The most interesting feature of the occasion was the first performance since the eighteenth century of Bach’s Concerto for Three Harpsichords and Strings, on instruments made by Mr. Dolmetsch.\n\nThe New York Philharmonic-Symphony Orchestra, America’s oldest organization of this nature, having been in unbroken existence for eighty-eight years, will this season broadcast forty-two of the Saturday and Sunday concerts, with Arturo Toscanini, Erich Kleiber and Bernardino Molinari conducting the regular series and Ernest Schelling leading the five Young People’s Concerts.\n\nMr. Bryceson Treharne, editor of the Boston Music Company, received the degree of Doctor of Music, at a recent convocation at McGill University of Montreal, Canada.\n\nThe North London Orchestral Society is an organization of music lovers that meets each week for the benefits and pleasure of rehearsing the best of music. It has its own library which includes most of the classics and many of the modern symphonies.\n\nMme. Florence Austral has been making a triumphal tour of her native Australia. When, assisted by John Amadio the flutist, she appeared at the Sydney Town Hall, the great auditorium was crowded, even though the city was in gala mood and alive to welcome Amy Johnson the flyer.\n\nA radiola-phonograph instrument has been invented and placed on the market, by which one may make his or her own records in the home. While it is not claimed that these will be at all equal to the products of a recording laboratory, still it does already open up possibilities for the taking of interesting “audible snapshots.”",
+          "editorialNote": "Editorial transcription; names and wording await final proofreading."
+        },
+        {
+          "id": "world-of-music-03",
+          "kind": "article",
+          "title": "The World of Music — continued",
+          "image": "public/art/etude-1930-12/leaf-02.jpg",
+          "source": "Printed page 841 · Third column",
+          "text": "“Music Week” in Australia was celebrated early in September. Features of the event in Sydney were a State Chorus of school children, a concert by the Conservatorium String Quartet and a program by Wilhelm Backhaus in which the concluding number was the “Emperor Concerto” of Beethoven, with the Conservatorium Orchestra assisting the great pianist.\n\nThe San Francisco Opera Company had a two weeks season of performances from September eleventh to twenty-seventh. “Mignon” and “La Traviata,” with Clairbert (the new Belgian coloratura) and Gigli in the leading roles; “La Bohème,” with Queena Mario and Gigli; “Lucia,” with Clairbert; and “Salome,” “Tannhäuser” and “The Girl of the Golden West,” featuring Jeritza, were attractions in the repertoire. During the following two weeks the Los Angeles Grand Opera Association offered the same operatic feast.\n\nThe United States Marine Band has been on a tour including the Pacific Coast, on which it was enthusiastically received.\n\nThe Salzburg Festival, in the tenth of its series, seems this year to have set a high mark among similar Continental events. With its casts about entire from the Vienna State Opera and with the superb Vienna Philharmonic Orchestra, the repertoire of which the central interest is in the works of the sweet singer of Salzburg, Mozart, is sure of a high interpretative quality, and especially with the baton in the hand of the devoted Franz Schalk.\n\nThe Wagner Museum at Bayreuth has been considerably enlarged, due in a large degree to the generosity of Heinrich Bales, a dealer in dyestuffs at Cologne, who wrote, “Wagner’s works saved my life in a difficult hour.” Along with a library of several thousand volumes of books and manuscripts by the great composer and dealing with his life, there is a large collection of mementoes of the master, including a lock of his hair and the sofa on which he died in the Palazzo Vendramin at Venice.\n\nTo Ravinia must be given “the palms” for summer opera. Where else will one go to hear seventy-three consecutive summer nights of grand opera, sumptuously staged and with such artists interpreting the roles as Lucrezia Bori for Manon, Yvonne Gall for Juliette, Elisabeth Rethberg for Marguerite, Julia Claussen for Delila, Martinelli and Tokatyan for Pinkerton, Edward Johnson for Turandot and Bonelli for Amonasro? And all through the enthusiasm of Mr. Louis Eckstein. Bravo, Mr. Eckstein!\n\nArturo Toscanini is announced definitely as to be the leading conductor of the Bayreuth Festival of next summer. It is further rumored that the magnetic Italian may take up a permanent residence in Bayreuth.",
+          "editorialNote": "Editorial transcription; names and wording await final proofreading."
+        },
+        {
+          "id": "world-of-music-04",
+          "kind": "article",
+          "title": "The World of Music — continued",
+          "image": "public/art/etude-1930-12/leaf-02.jpg",
+          "source": "Printed page 841 · Fourth column",
+          "text": "An all-Czech program was given as the opening performance of the Society of the Friends of Music, in New York, on October twenty-sixth. The “Festival Mass” of Leoš Janáček was the principal feature of the occasion. It was given with the chorus of the society and the Metropolitan Opera Orchestra, under the baton of Artur Bodansky. Editha Fleischer, Karin Branzell, Friedrich Schorr and Dan Gridley were the soloists.\n\nThe Philadelphia Grand Opera Company opened its season with a gala performance of “Aïda,” with Anne Roselle and Aroldo Lindi in the leading roles and with Emil Mlynarski conducting. Full advantage of the opportunities for sumptuous settings and pageantry was taken in a memorable presentation of Verdi’s perennial masterpiece. Cyrena van Gordon was an imperial Amneris, physically, histrionically and vocally; and the Littlefield Ballet, with petite Catherine Littlefield as première danseuse, gave a glamorous brilliancy to the grand triumphal scene.\n\nRosa Ponselle made her debut on the Continent when, at the close of her triumphant summer season at Covent Garden, London, she gave a song recital at St. Moritz, Switzerland.\n\nThe Boston Symphony Orchestra, with Serge Koussevitzky conducting, broadcasted its program of October fourth, with the stage of Symphony Hall fitted up as a studio for this purpose—the first time that the organization had tried this experiment, though it has been “on the air” from other stations.\n\nThe Riker Prize of one hundred dollars, offered for the best song by a graduate of the New England Conservatory, has been awarded to Homer Humphrey, for his setting of Give Me of Thy Delight by Homer Woodbridge.\n\nWilliam L. Tomlins, first conductor of the Apollo Club of Chicago, and who made of it one of the leading large singing organizations of America, died in Chicago late in September, at the age of eighty-six. Born and educated in London, he came to America at the age of twenty-five.\n\nThe Pasdeloup Concerts opened the series for this season at the Théâtre des Champs-Élysées, on October fourth, under the direction of M. Rhené-Baton. That other famous Parisian institution, the Colonne Concerts, began at the Théâtre du Châtelet, on October eleventh, with the baton in the hand of M. Gabriel Pierné. The Association of Poulet Concerts will give also a season of twenty-two programs under M. G. Poulet, at the Théâtre Sarah-Bernhardt. A veritable Lucullian feast of orchestral music for one city.",
+          "editorialNote": "Editorial transcription; names and wording await final proofreading."
+        },
+        {
+          "id": "world-of-music-05",
+          "kind": "article",
+          "title": "The World of Music — conclusion",
+          "image": "public/art/etude-1930-12/leaf-39.jpg",
+          "source": "Printed page 914 · Continuation from page 841",
+          "text": "The Hollywood Bowl Prize committee has reported that none of the eighty compositions submitted in the 1930 contest was deemed worthy of the Katherine Harwell Prize of one thousand dollars. Announcement is made that the same prize will be again offered next year.\n\nThe fiftieth anniversary of the death of Offenbach has been celebrated at Vienna by the performance of a series of his operettas.\n\n“Boris Godounov” has been recently performed in a huge open-air arena at Verona, Italy.\n\nThe National Brass Band Festival was held at the Crystal Palace (London) on September 27th, with one hundred and seventy-nine bands composed of nearly four thousand players, participating.\n\nEugène Ysaÿe, the eminent Belgian violinist, has written, at the age of seventy-three, an opera which is to be performed in December at the Théâtre Royal of Liège. The work, “Pier li Houïeu (Peter the Miner),” is based on a miners’ strike, the composer having been born among these hard-working people. The libretto is in the Walloon dialect.\n\nPhonograph records as the source of a desire to hear the compositions “in their natural form” was the reason given [unclear passage] in a children’s program conducted by Sir Hamilton Harty of England, in his series of Northern Promenade Concerts by the Hallé Orchestra of Manchester.\n\nThe “musical nobility” was represented by Count John McCormack and Sir Henry Lauder, when the King and Queen of England recently gave a garden party at Buckingham Palace.\n\nCompetitions.\n\nThe National Federation of Music Clubs offers the following prizes to American Composers: $1000 for a Symphony or Symphonic Poem; $500 for a Three-part chorus for Women’s Voices; and $500 for a Trio for Violin, Violoncello and Piano. Competition closes December 1st. Particulars may be had from Miss Virginia Anderson, 22 Rhode Island Avenue, Providence, Rhode Island.\n\nThe Edward Garrett McCollin Memorial Prize of one thousand dollars is offered for a composition for string quartet and orchestra. The competition closes December 15, 1930; and full particulars may be had from Arthur L. Church, 1520 Spruce Street, Philadelphia, Pennsylvania.\n\nAmerican composers are to be favored on the programs of the New Jersey Orchestra with René Pollain as conductor. The management is ready to consider scores for use in the 1930–1931 season, but, before forwarding these, composers should communicate with the Secretary, New Jersey Orchestra, 4 Central Avenue, Orange, New Jersey.\n\nThe Rome Prize in musical composition, known as the Walter Damrosch Fellowship at the American Academy of Rome, is open for competition, which closes March 1st, 1931. The stipend amounts to two thousand dollars, with residence and studio in the Academy. Particulars may be had from Roscoe Guernsey, Secretary, 101 Park Avenue, New York City.",
+          "editorialNote": "Editorial transcription. One phrase in the phonograph item is unclear and explicitly marked. Names, competition details and wording await final proofreading. The source leaf also contains other articles to be transcribed separately."
+        }
+      ]
     },
     {
       "id": "leaf-03",
-      "title": "Original scan leaf 3",
+      "title": "Contents, notices and Christmas gift advertisements",
       "image": "public/art/etude-1930-12/leaf-03.jpg",
-      "text": ""
+      "text": "",
+      "kind": "visual",
+      "editorialNote": "Original printed contents, notices and advertisements, preserved as a silent visual spread."
     },
     {
       "id": "leaf-04",
@@ -236,7 +296,8 @@
       "id": "leaf-39",
       "title": "Original scan leaf 39",
       "image": "public/art/etude-1930-12/leaf-39.jpg",
-      "text": ""
+      "text": "",
+      "editorialNote": "Original spread retained. The World of Music continuation is already placed with that article near the start of the reader; the other articles on this spread await transcription."
     },
     {
       "id": "leaf-40",
@@ -262,5 +323,6 @@
       "image": "public/art/etude-1930-12/leaf-43.jpg",
       "text": ""
     }
-  ]
+  ],
+  "readingFormatVersion": 1
 }
