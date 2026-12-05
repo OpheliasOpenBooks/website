@@ -391,6 +391,8 @@ function chapterAnnouncementForSpeech(){
   text=text.replace(/\bbabb(?:y|ies)\b/gi,m=>keepCase(m,/ies$/i.test(m)?'babies':'baby'));
   // Page 258: dialect plural uns means ones; do not spell out the letters.
   text=text.replace(/(?<![A-Za-z])['’]?uns(?![A-Za-z'’\-])/gi,m=>keepCase(m.replace(/^['’]/,''),'ones'));
+  // Page 328: wound is the past tense of wind, rhyming with round; narration only.
+  text=text.replace(/\bwound(?=\s+their\s+way\s+down\s+to\s+the\s+valley\b)/gi,m=>keepCase(m,'wownd'));
   // Page 255: winds means follows a winding path, with the long i of wine.
   text=text.replace(/\bwinds(?=\s+among\s+the\s+pleasant\s+lanes\b)/gi,m=>keepCase(m,'wineds'));
   // Page 223: kinder has the long i of kind; voice-only cue.
