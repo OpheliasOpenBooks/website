@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Download and verify the public-domain Commons file
         shell: bash
         run: |
@@ -48,5 +49,10 @@ jobs:
           git add public/art/etude-1930-12 editorial/etude-december-1930-pages.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Import December 1930 Etude source and original scan leaves"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
