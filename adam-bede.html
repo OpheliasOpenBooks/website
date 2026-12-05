@@ -116,6 +116,13 @@ function paginate(sections){
   before.paragraphs[last]=before.paragraphs[last].replace(/\sFor St\.$/,'');
   after.paragraphs[0]='For St. '+after.paragraphs[0];
  }
+ // Pages 105–106: keep Mr. Irwine's name and sentence together.
+ const page105=out[104],page106=out[105];
+ if(page105&&page106&&page105.section===5&&page106.section===5&&/\sAnd Mr\.$/.test(page105.paragraphs.at(-1)||'')&&/^Irwine[’']s recollections of young enthusiasm/.test(page106.paragraphs[0]||'')){
+  const last=page105.paragraphs.length-1;
+  page105.paragraphs[last]=page105.paragraphs[last].replace(/\sAnd Mr\.$/,'');
+  page106.paragraphs[0]='And Mr. '+page106.paragraphs[0];
+ }
  return out;
 }
 function stop(){window.OpheliaNarration?.clearReading?.();
