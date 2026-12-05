@@ -84,21 +84,104 @@
     },
     {
       "id": "leaf-04",
-      "title": "Original scan leaf 4",
+      "title": "Christmas gifts and music-school advertisements",
       "image": "public/art/etude-1930-12/leaf-04.jpg",
-      "text": ""
+      "text": "",
+      "kind": "visual",
+      "editorialNote": "Original advertisements, printed pages 844–845; narration muted."
     },
     {
       "id": "leaf-05",
       "title": "Original scan leaf 5",
       "image": "public/art/etude-1930-12/leaf-05.jpg",
-      "text": ""
+      "text": "",
+      "sections": [
+        {
+          "id": "leaf-05",
+          "kind": "visual",
+          "title": "The Curtis Institute of Music — announcement",
+          "source": "Printed page 846",
+          "image": "public/art/etude-1930-12/leaf-05.jpg",
+          "side": "left",
+          "editorialNote": "Original printed material, preserved without narration."
+        },
+        {
+          "id": "symphony-of-christmas",
+          "kind": "article",
+          "title": "The Symphony of Christmas",
+          "source": "Printed page 847 · Editorial",
+          "text": "Above all other holidays of the year, Christmas is the holiday (Holy Day) of the home.\n\nThe wonderful spirit of the Nativity makes it that.\n\nEven those far from the welcome shadows of their own portals find themselves returning in spirit to join with loved ones still here and with those who are precious memories at this gladsome festival of the home.\n\nChristmas is first of all a feast of love in its highest form. It exerts a mystic force on the hearts of men which draws together from all parts of the universe those who love us in spirit.\n\nThe tokens of this spirit of love have the form of presents—the frankincense and myrrh—which we unconsciously place on the altar of Christmas.\n\nThe joy of giving to make others happy is one of the fundamental principles of Christianity. He who has not learned this first step in the religion of Christ has not gone very far in the spirit of Him who made the supreme sacrifice for the salvation of man. Naturally and properly, Christmas has become a carnival of giving; and those who get the most from Christmas give the most in proportion to their means.\n\nThe symbolism of the present is a beautiful one, only when it embodies the ideals of real giving. Perhaps we all give too little—far too little to those whose lives contact with ours and make our own happiness possible.\n\nGiving at this season, without Christmas joy, is little better than avarice.\n\nBecause Christmas is the festival that brings us all together in harmony, there is very good reason why music has become a part of the feast. Whether it be the glad song of the ruddy cheeked carolers, the happy blare of little trumpets, sleigh-bells jingling over the crunching snow, junior’s irrepressible drum, chorals of laughter from tiny tots, the roll of majestic organs, or above all, the chimes—the everlasting chimes—it is the Symphony of Christmas, the day which more than all others is the happiest of the year to those who love the great message of the Little Babe of Bethlehem.\n\nThe Etude sends its most sincere and heartfelt Christmas Greetings to its friends in all parts of the world.",
+          "image": "public/art/etude-1930-12/leaf-05.jpg",
+          "side": "right",
+          "editorialNote": "Transcribed from the original printed page; final proofreading pending."
+        },
+        {
+          "id": "christmas-bells",
+          "kind": "visual",
+          "title": "Christmas Bells — original illustrated editorial",
+          "source": "Illustration, printed page 847",
+          "image": "public/art/etude-1930-12/leaf-05.jpg",
+          "side": "right",
+          "editorialNote": "Original illustrated editorial page with Edward Blashfield’s painting; narration muted for this visual view."
+        }
+      ]
     },
     {
       "id": "leaf-06",
       "title": "Original scan leaf 6",
       "image": "public/art/etude-1930-12/leaf-06.jpg",
-      "text": ""
+      "text": "",
+      "sections": [
+        {
+          "id": "leaf-06",
+          "kind": "article",
+          "title": "Von Fielitz’ Delightful Art",
+          "source": "Printed page 848 · Editorial",
+          "text": "There are certain composers who have held such a strong grip upon the emotional nature of the average music lover that we often feel that, in our adulation of the so-called classics, these writers are unjustly neglected. One instance is that of the lovely “In a Persian Garden” by Liza Lehmann. Surely few things have come into the art that have a more ingratiating appeal. The same thought applies in large measure to the works of Chaminade. Here is a great genius, with an idiom unusually distinctive. The great popularity of her works caused them to be over-played and brought about the inevitable surfeit and reaction. However, we confidently predict that the works of Chaminade will be recognized in the future and become a permanent part of the literature of enduring music, when much of the futuristic trash of widely heralded composers of to-day has been forgotten.\n\nThe passing of Alexander von Fielitz in August last removed a composer whose works were filled with an individual charm rarely equalled. He will not be reckoned with Schubert, Schumann or Brahms; but the removal of such lovely things as “Eliland” or “Schön Gretlein” would rob music of some of its finest adornments.\n\nVon Fielitz was born in Leipzig, December 28, 1860. He was of noble blood and proud of a Polish background. His principal teachers were Schulhoff and Kretschmer. For many years he was an opera conductor. Ill health obliged him to live in seclusion in that garden of dreams, Capri. He returned to Berlin as a teacher and thereafter lived for some time in Chicago where he conducted a large orchestra and taught in the Chicago Musical College. He then returned to Berlin where he succeeded Hollaender as director of the Stern Conservatory. In the various meetings we have had with Von Fielitz, here and abroad, we have always wished that there might be active in the musical field more men of his delightful personality, his unforgettable courtesy, his poetic insight and his rich experience.",
+          "image": "public/art/etude-1930-12/leaf-06.jpg",
+          "side": "left",
+          "editorialNote": "Transcribed from the original printed page; final proofreading pending."
+        },
+        {
+          "id": "what-about-lullabies",
+          "kind": "article",
+          "title": "What About Lullabies?",
+          "source": "Printed page 848 · Editorial",
+          "text": "Usually the first composition that the amateur composer essays is a “Lullaby.” If he were to talk with the critic of a great music house, he would find that a lullaby is just about the hardest of all things to sell. The Chopin “Berceuse,” that delicate dream of gossamer fairies dancing on dewdrops, Brahms’ little folk song, Hauser’s pretty violin “Melody in A,” and a very few other choice musical bits, these just about make up the collection of lullabies that the public has accepted.\n\nNow, the psychopathologists, who tell us of the things we do in babyhood that bring us harm in after life, are trying to tell us that these little mother songs should not be; that, like fairy stories, they wreak havoc by creating illusions of unreality. Some even go so far as to trace future insanity to our affection by melodies of cradle days. Thus do our psychoanalytical Bolshevists sound the threnody of imagination in childhood.\n\nWhat can the world be thinking? If the lullaby is to lead to later nervous collapse, then is the whole of mankind insane. If we were told that the melodramatic thrillers, that children see night after night in the movies, could have a baleful future effect upon the nervous system of the little folks, who sit quivering upon the edge of their seats, we could understand. But the lullaby—poured into the infant’s ear as it rests so near to the mother’s heart—please, please, spare us our lullabies!\n\nWhere is the mother who has not instinctively gathered her little one to her breast and crooned it to sleep with loving tunes. This first musical bond that we hear half-consciously, is it not one of the most exquisite things we retain in our visions of Motherhood? Must our babies give this up to be confined in a sanitary steel crib with a thermostat as the only guardian angel? We strongly advise all babies to go on a boycott against the anti-lullaby fanatics.",
+          "image": "public/art/etude-1930-12/leaf-06.jpg",
+          "side": "left",
+          "editorialNote": "Transcribed from the original printed page; final proofreading pending."
+        },
+        {
+          "id": "gilt-edged-security",
+          "kind": "article",
+          "title": "A Gilt-Edged Security",
+          "source": "Printed page 848 · Editorial",
+          "text": "In various past editorials we have stressed the numerous practical advantages of music in the developing of human traits which help the individual, in any calling, to larger success in life. We have done this conscious of the fact that our readers, who are club executives and teachers and leaders of thought in their fields, require such material for further dissemination.\n\nThus we have discussed the unsurpassed value of music in mental acceleration, in coordinating the mind and the muscles, in developing attention and concentration, in drill in accuracy, in affording poise, in developing the memory, in cultivating a fine sense of aesthetic balance and good taste. These remarkable advantages of music study can be scarcely paralleled by those of any educational course. Finally, we have repeatedly called attention to the long list of valuable men at the apexes of their callings, who have had musical training in their youth and have lately stated their belief in the value of music as a basis for intellectual, social and ethical training that leads to success.\n\nPerhaps we have given altogether too little attention to the matter of imagination in its relation to music. Possibly the development of this trait is the most important of all in that road which leads to a real life triumph. Our future is always a castle of dreams, dreams brought into being by labor. Without dreams and dreamers, we might still be in the Dark Ages. The pyramids, the Acropolis, the Parthenon, Notre Dame, St. Paul’s, and the Lincoln Memorial, each was one day but a dream, a figment of the imagination of some man. The world moves ahead by imagination. We are traveling in a barque of dreams.\n\nProfessor C. H. Farnsworth, late of Columbia University, in his booklet, “Music and Imagination,” says, “The remarkable aspect of imagination is that it does not stop with making us see mentally what we want, but it goes much further. Through this very capacity to make us feel the truth of our dream, it helps us to realize it in some concrete shape.”\n\nMusic is a constant and powerful stimulant to the imagination, perhaps the greatest of all stimuli; and this quality alone, it would seem, would make investment in music and music lessons for children what is known in the shadow of the stock exchange as “a gilt-edged security.”",
+          "image": "public/art/etude-1930-12/leaf-06.jpg",
+          "side": "left",
+          "editorialNote": "Transcribed from the original printed page; final proofreading pending."
+        },
+        {
+          "id": "opera-and-uproar",
+          "kind": "article",
+          "title": "Opera and Uproar",
+          "source": "Printed page 848 · Editorial",
+          "text": "Just as we are writing this editorial Mme. Ernestine Schumann-Heink, now in her 70th year, is singing in Roxy’s Theater and singing thirty times a week and singing very beautifully indeed. Married three times and the mother of as many children as she has grandchildren, she has had about as many types of marital experience as one could expect in one lifetime. “How under the sun” asked a caustic friend “could she accomplish so much with such an uproar as one usually has in a large family?” The answer is that she has done it and while doing it has supported a large number of dependents. Schumann-Heink’s art, today as always, is supreme whether she sings in a moving picture cathedral, comic opera or the Metropolitan or Bayreuth. Of course her years of careful training and drilling in the Old Italian operas have had a large part in helping to preserve her beautiful voice in marvelous manner, but the miraculous thing is that she has been able to do all she has done and fulfill every obligation of the wife and mother.\n\nIt would seem that a large family contributes to the longevity of the singer’s voice. Mme. Horner’s career is another instance. In bygone days the raising of a family was never considered an impediment to a career. Many famous singers have literally been born behind the footlights (the children of touring opera singers), as was Adelina Patti.\n\nThere are numerous examples of musicians who have had large families and have not been affected in their careers. The eight children of Clara Schumann is one notable instance.",
+          "image": "public/art/etude-1930-12/leaf-06.jpg",
+          "side": "left",
+          "editorialNote": "Transcribed from the original printed page; final proofreading pending."
+        },
+        {
+          "id": "galli-curci-original",
+          "kind": "pending",
+          "title": "Why I Prefer Concert to Opera — original interview page",
+          "source": "Printed page 849",
+          "image": "public/art/etude-1930-12/leaf-06.jpg",
+          "side": "right",
+          "editorialNote": "Interview with Mme. Amelita Galli-Curci; transcription and continuation not yet complete. Original page preserved."
+        }
+      ]
     },
     {
       "id": "leaf-07",
