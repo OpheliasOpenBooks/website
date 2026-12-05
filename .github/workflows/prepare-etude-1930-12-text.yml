@@ -54,10 +54,11 @@ jobs:
           OMP_THREAD_LIMIT=2 tesseract /tmp/etude-text/input.txt /tmp/etude-text/draft -l eng --psm 3 tsv
           python3 - <<'PY'
           import csv, json, pathlib, collections, re
+          csv.field_size_limit(10000000)
           root=pathlib.Path('/tmp/etude-text')
           numbers=json.loads((root/'pages.json').read_text())
           blocks=collections.defaultdict(lambda:collections.defaultdict(lambda:collections.defaultdict(list)))
-          for row in csv.DictReader((root/'draft.tsv').open(),delimiter='\t'):
+          for row in csv.DictReader((root/'draft.tsv').open(),delimiter='\t',quoting=csv.QUOTE_NONE):
               if row.get('level')!='5' or not (row.get('text') or '').strip(): continue
               index=int(row['page_num'])-1
               if not 0<=index<len(numbers): raise ValueError('Unexpected OCR page number')
@@ -72,7 +73,7 @@ jobs:
                   text=re.sub(r'\n',' ',text).strip()
                   if text: paras.append(text)
               result.append({'printedPage':p,'leaf':3+(p-842)//2,'side':'left' if p%2==0 else 'right','status':'raw-unreviewed','text':'\n\n'.join(paras)})
-          assert len(result)==43
+          assert len(result)==len(numbers)==43
           assert sum(bool(p['text'].strip()) for p in result)>=30, 'Insufficient source text; do not commit'
           target=pathlib.Path('editorial/etude-december-1930-raw-transcription.json')
           target.write_text(json.dumps({'source':'public/art/etude-1930-12/original.pdf','status':'Raw transcription candidates only. May include ads, captions, errors or out-of-order columns. Not approved for narration or publication as articles. Manually separate, proofread, and join continuations against the original.', 'pages':result},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
