@@ -177,10 +177,12 @@ let pageEndPause=0;
 function startupVoices(synth){
  const english=synth.getVoices().filter(voice=>/^en(?:[-_]|$)/i.test(voice.lang));
  const selected=english.find(voice=>voice.voiceURI===state.voice);
- const previous=lastWorkingVoice===null?null:english.find(voice=>voice.voiceURI===lastWorkingVoice);
+ const previous=english.find(voice=>voice.voiceURI===lastWorkingVoice);
+ const natural=english.filter(voice=>/\b(?:natural|neural|premium|enhanced)\b/i.test(voice.name));
+ const google=english.filter(voice=>/^Google (?:US English|UK English)/i.test(voice.name));
  const device=english.find(voice=>voice.localService&&voice.default)||english.find(voice=>voice.localService);
  const alternate=english.find(voice=>voice.default&&voice!==device)||english.find(voice=>voice!==device&&voice!==selected);
- return [...new Set([previous,selected,device,null,alternate].filter(voice=>voice!==undefined))];
+ return [...new Set([selected,previous,...natural.slice(0,2),google[0],device,null,alternate].filter(voice=>voice!==undefined))];
 }
 function startSpeech(startAt=speechResumeAt){
  if(!soundOn){note('Sound is off. Select Sound on before starting narration.');return;}
