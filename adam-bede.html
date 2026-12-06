@@ -391,6 +391,8 @@ function chapterAnnouncementForSpeech(){
   text=text.replace(/\bbabb(?:y|ies)\b/gi,m=>keepCase(m,/ies$/i.test(m)?'babies':'baby'));
   // Page 258: dialect plural uns means ones; do not spell out the letters.
   text=text.replace(/(?<![A-Za-z])['’]?uns(?![A-Za-z'’\-])/gi,m=>keepCase(m.replace(/^['’]/,''),'ones'));
+  // Page 388: Miss Lyddy rhymes with pity; narration only.
+  text=text.replace(/\bLyddy\b/gi,m=>keepCase(m,'Litty'));
   // Page 371: minute means very small, pronounced my-NOOT; narration only.
   text=text.replace(/\bminute(?=\s+differences\b)/gi,m=>keepCase(m,'my noot'));
   // Page 364: Mrs. Poyser defends Dinah; narration only.
