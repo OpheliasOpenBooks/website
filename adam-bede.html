@@ -391,6 +391,14 @@ function chapterAnnouncementForSpeech(){
   text=text.replace(/\bbabb(?:y|ies)\b/gi,m=>keepCase(m,/ies$/i.test(m)?'babies':'baby'));
   // Page 258: dialect plural uns means ones; do not spell out the letters.
   text=text.replace(/(?<![A-Za-z])['’]?uns(?![A-Za-z'’\-])/gi,m=>keepCase(m.replace(/^['’]/,''),'ones'));
+  // Page 363: the Poysers tease Hetty about Dinah’s clothes; narration only.
+  text=text.replace(/Why,\s+Hetty,\s+lass,\s+are\s+ye\s+turned\s+Methodist\?/g,"Why, Hetty, lass, have you turned Methodist?");
+  text=text.replace(/You\s+must\s+pull\s+your\s+face\s+a\s+deal\s+longer\s+before\s+you['’]ll\s+do\s+for\s+one;\s+mustna\s+she,\s+Adam\?\s+How\s+come\s+you\s+put\s+them\s+things\s+on,\s+eh\?/g,"You must pull your face a good deal longer before you’ll do for one. Mustn’t she, Adam? How come you put those things on, eh?");
+  text=text.replace(/Adam\s+said\s+he\s+liked\s+Dinah['’]s\s+cap\s+and\s+gown\s+better\s+nor\s+my\s+clothes,/g,"Adam said he liked Dinah’s cap and gown better than my clothes,");
+  text=text.replace(/He\s+says\s+folks\s+looks\s+better\s+in\s+ugly\s+clothes\./g,"He says folks look better in ugly clothes.");
+  text=text.replace(/I\s+only\s+said\s+they\s+seemed\s+to\s+suit\s+Dinah\.\s+But\s+if\s+I['’]d\s+said\s+you['’]d\s+look\s+pretty\s+in\s+['’]em,\s+I\s+should\s+ha['’]\s+said\s+nothing\s+but\s+what\s+was\s+true\./g,"I only said they seemed to suit Dinah. But if I’d said you’d look pretty in them, I should have said nothing but what was true.");
+  text=text.replace(/Why,\s+thee\s+thought['’]st\s+Hetty\s+war\s+a\s+ghost,\s+didstna\?/g,"Why, you thought Hetty was a ghost, didn’t you?");
+  text=text.replace(/Thee\s+look['’]dst\s+as\s+scared\s+as\s+scared\./g,"You looked as scared as could be.");
   // Chapter XX: the Poysers react to the second broken jug; narration only.
   text=text.replace(/It['’]s\s+them\s+nasty\s+glazed\s+handles—they\s+slip\s+o['’]er\s+the\s+finger\s+like\s+a\s+snail\./g,"It’s those nasty glazed handles. They slip over the finger like a snail.");
   text=text.replace(/Why,\s+thee['’]st\s+let\s+thy\s+own\s+whip\s+fly\s+i['’]\s+thy\s+face,/g,"Why, you’ve let your own whip fly in your face,");
