@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Preparing five staves…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load A Christmas Carol</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/46" target="_blank" rel="noopener">read the complete tale at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source">Charles Dickens’s complete <em>A Christmas Carol. In Prose. Being a Ghost Story of Christmas</em> (1843), including the original preface and all five staves. Local public-domain text from <a href="https://www.gutenberg.org/ebooks/46" target="_blank" rel="noopener">Project Gutenberg #46</a>, prepared by Jose Menendez. View the original 1843 first-edition cloth cover at <a href="https://commons.wikimedia.org/wiki/File:Charles_Dickens-A_Christmas_Carol-Cloth-First_Edition_1843.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>. <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-a-christmas-carol.md" target="_blank" rel="noopener">Editorial source notes</a>. Spoken narration is generated through the site's own browser speech controls; no prerecorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source">Charles Dickens’s complete <em>A Christmas Carol. In Prose. Being a Ghost Story of Christmas</em> (1843), including the original preface and all five staves. Local public-domain text from <a href="https://www.gutenberg.org/ebooks/46" target="_blank" rel="noopener">Project Gutenberg #46</a>, prepared by Jose Menendez. View the original 1843 first-edition cloth cover at <a href="https://commons.wikimedia.org/wiki/File:Charles_Dickens-A_Christmas_Carol-Cloth-First_Edition_1843.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>. <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-a-christmas-carol.md" target="_blank" rel="noopener">Editorial source notes</a>. Spoken narration is generated through the site's own browser speech controls; no prerecorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.30-christmas-flow"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -106,12 +106,15 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
-function getText(){
- const page=pages[state.page];if(!page)return '';
+function getNarrationParagraphs(){
+ const page=pages[state.page];
+ if(!page)return [];
  const first=state.page===0||pages[state.page-1].section!==page.section;
- const intro=first?segments[page.section].name.replace(/\s*[·×]\s*/g,'. ').replace(/\s+/g,' ').trim()+'. ':'';
- const spoken=first&&page.section>0&&page.paragraphs[0]===segments[page.section].heading?page.paragraphs.slice(1):page.paragraphs;
- return intro+spoken.map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1')).join(' ');
+ const label=segments[page.section].name.replace(/\s*[·×]\s*/g,'. ');
+ const heading=label.replace(/\s+/g,' ').trim();
+ const introduction=first?[heading+(/[.!?][”’"')\]]*$/.test(heading)?'':'.')]:[];
+ const body=first&&page.section>0&&page.paragraphs[0]===segments[page.section].heading?page.paragraphs.slice(1):page.paragraphs;
+ return introduction.concat(body).map(p=>/^[IVXLCDM]+$/.test(p.trim())?'Section '+romanToNumber(p.trim())+'.':p.replace(/_([^_]+)_/g,'$1'));
 }
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
@@ -176,10 +179,14 @@ function finishPage(token){
  if(token!==speechToken)return;
  speaking=false;paused=false;pageSpeechDone=false;speechQueue=[];updatePlay();
  note('Finished page '+(state.page+1)+'.');
- if(state.autoTurn&&state.page<pages.length-1){state.page++;save();render();startSpeech(0);}
+ if(state.autoTurn&&state.page<pages.length-1){
+  const advance=()=>{if(token!==speechToken)return;state.page++;save();render();startSpeech(0);};
+  if(pageEndPause)startTimer=setTimeout(advance,pageEndPause);else advance();
+ }
  else if(state.page===pages.length-1)note('You have finished A Christmas Carol.');
 }
 let lastWorkingVoice;
+let pageEndPause=0;
 function startupVoices(synth){
  const english=synth.getVoices().filter(voice=>/^en(?:[-_]|$)/i.test(voice.lang));
  const selected=english.find(voice=>voice.voiceURI===state.voice);
@@ -194,7 +201,11 @@ function startSpeech(startAt=speechResumeAt){
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){note('Read aloud is unavailable in this browser.');return;}
  if(speaking)stop();
  const synth=window.speechSynthesis;
- const chunks=speechChunks(getText()).slice(startAt);
+ const paragraphs=getNarrationParagraphs();
+ const narrator=window.OpheliaNarration;
+ const parts=narrator?.flowingProse?.(paragraphs,speechChunks)||speechChunks(paragraphs.join(' ')).map(text=>({text}));
+ pageEndPause=parts.at(-1)?.pauseMs||0;
+ const chunks=parts.slice(startAt);
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  const voices=startupVoices(synth);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
@@ -215,10 +226,11 @@ function startSpeech(startAt=speechResumeAt){
    clearTimeout(startTimer);
    startTimer=setTimeout(retry,delay);
   }
-  speechQueue=chunks.map((text,i)=>{
-   const u=new SpeechSynthesisUtterance(text);let ended=false;
+  speechQueue=chunks.map((part,i)=>{
+   const u=new SpeechSynthesisUtterance(part.text);let ended=false;
+   u.__opheliaPauseMs=narrator?.flowingPauseAfter?.(part,chunks[i+1]);
    u.lang=voice?.lang||'en-US';if(voice)u.voice=voice;
-   u.rate=state.speed;u.volume=1;
+   u.rate=state.speed;u.pitch=1;u.volume=1;
    u.onstart=()=>{
     if(token!==speechToken||!speaking)return;
     started=true;lastWorkingVoice=voice?.voiceURI??null;utterance=u;speechCursor=startAt+i;
@@ -241,7 +253,7 @@ function startSpeech(startAt=speechResumeAt){
   try{
    if(synth.paused)synth.resume();
    if(window.OpheliaNarration?.speakWithPauses){
-    window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused);
+    window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused,{sectionAnnouncement:false});
    }else{
     for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}
    }

@@ -1119,5 +1119,30 @@
     // DOMContentLoaded precedes async book-text loading, but follows inline control setup.
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
   })();
-  root.OpheliaNarration=Object.freeze({version:'1.4.30',libraryRate,normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,pauseReading,resumeReading,clearReading});
+  // Match the Jane Eyre reader's flowing English narration and page-end breath.
+  function flowingProse(paragraphs,prepare=speechChunks){
+    const boundary=/\b[eE][tT][cC]\.[”’"')\]]*(?=\s*$|\s+(?:[“‘"']\s*)?\p{Lu})/gu;
+    const marker='\uE221';
+    const sections=paragraphs.map(p=>p.replace(boundary,m=>m+marker)).join(' ').split(marker);
+    return sections.flatMap((section,index)=>{
+      const parts=[];
+      for(const text of prepare(section)){
+        const previous=parts.at(-1);
+        if(previous&&!/[\uE000-\uF8FF]/.test(previous.text+text)&&previous.text.length+1+text.length<=300){
+          previous.text+=' '+text;
+        }else parts.push({text});
+      }
+      if(index<sections.length-1&&parts.length)parts.at(-1).pauseMs=350;
+      return parts;
+    });
+  }
+  function flowingPauseAfter(part,next){
+    if(part.pauseMs!=null)return part.pauseMs;
+    if(!next)return 0;
+    const clean=part.text.trim().replace(/[”’"' )\]]+$/,'');
+    if(/[.!?]$/.test(clean))return 25;
+    if(/[;:—–,]$/.test(clean))return 15;
+    return 0;
+  }
+  root.OpheliaNarration=Object.freeze({version:'1.4.30',libraryRate,normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,flowingProse,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
