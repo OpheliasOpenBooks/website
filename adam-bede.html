@@ -387,6 +387,9 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Chapter XXX: Lisbeth greets her sons and Adam replies; narration only.
+  text=text.replace(/“Eh,\s+my\s+lads!\s+Th['’]\s+hours\s+war\s+ne['’]er\s+so\s+long\s+sin['’]\s+I\s+war\s+born\s+as\s+they['’]n\s+been\s+this\s+blessed\s+Sunday\s+night\.\s+What\s+can\s+ye\s+both\s+ha['’]\s+been\s+doin['’]\s+till\s+this\s+time\?”/g,"“Eh, my lads! Never since I was born have the hours seemed so long as they have this blessed Sunday night. What can you both have been doing until this time?”");
+  text=text.replace(/“Thee\s+shouldstna\s+sit\s+i['’]\s+the\s+dark,\s+Mother,”\s+said\s+Adam;\s+“that\s+makes\s+the\s+time\s+seem\s+longer\.”/g,"“You shouldn’t sit in the dark, Mother,” said Adam; “that makes the time seem longer.”");
   // Speak dialect babby and babbies as baby and babies throughout the novel.
   text=text.replace(/\bbabb(?:y|ies)\b/gi,m=>keepCase(m,/ies$/i.test(m)?'babies':'baby'));
   // Page 258: dialect plural uns means ones; do not spell out the letters.
