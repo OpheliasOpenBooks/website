@@ -678,6 +678,7 @@ const genreByPage={
  'oedipus-rex.html':'Ancient Classics'
 };
 const progressByPage={
+ 'twas-the-night-before-christmas.html':'ophelia-twas-the-night-before-christmas-1823-v1',
  'the-twelve-caesars-suetonius.html':'ophelia-twelve-caesars-thomson-1883-v1',
  'the-annals-tacitus.html':'ophelia-tacitus-annals-church-brodribb-v1',
  'a-princess-of-mars.html':'ophelia-a-princess-of-mars-1917-v1',
@@ -818,6 +819,7 @@ const progressByPage={
  'oedipus-rex.html':'ophelia-oedipus-rex-storr-1912-alice-voice-v1'
 };
 const catalogOnlyBooks=[
+ {title:"’Twas the Night Before Christmas",author:'Published anonymously · Troy Sentinel · 1823',href:'twas-the-night-before-christmas.html',image:'https://upload.wikimedia.org/wikipedia/commons/7/7e/A_Visit_From_St_Nicholas_-_Troy_Sentinel.png',alt:'Clipping of the first printing from the Troy Sentinel',description:'The classic Christmas Eve poem, first printed as Account of a Visit from St. Nicholas. Read or listen to the complete 1823 text.',genre:'Poetry'},
  {title:'Benjamin Franklin’s Childhood Library',author:'Special collection · Books remembered by Benjamin Franklin',href:'benjamin-franklins-childhood-library.html',image:'public/art/bunyan-collected-works-titleplate.svg',alt:'Period-inspired title plate for Bunyan’s collected works',description:'Discover the books Franklin remembered reading as a boy, from Bunyan’s religious allegories to Defoe’s practical proposals and the historical collections of R. Burton. A growing reconstruction with documented sources.',genre:'Special Collections'},
  {title:'An Essay upon Projects',author:'Daniel Defoe · 1697 · Henry Morley edition, 1887',href:'an-essay-upon-projects.html',image:'public/art/defoe-projects-1887-titleplate.svg',alt:'Period-inspired title plate for An Essay upon Projects',description:'Daniel Defoe proposes imaginative reforms to banking, roads, insurance, education and public welfare, including opportunities for women. Franklin remembered this work as an influence on his own thinking.',genre:'Social & Political Thought'},
  {title:'The Works of John Bunyan — Collected Edition',author:'John Bunyan · 1628–1688 · George Offor’s three-volume edition',href:'works-of-john-bunyan.html',image:'public/art/bunyan-collected-works-titleplate.svg',alt:'Period-inspired typographic title plate for Bunyan’s collected works',description:'Benjamin Franklin loved Bunyan’s books as a boy. Explore spiritual autobiography, sermons and religious allegories about conscience, temptation, grace and the journey of faith, including Grace Abounding, The Holy War, The Life and Death of Mr. Badman and The Pilgrim’s Progress.',genre:'Religious Literature'},
@@ -948,7 +950,7 @@ const catalogOnlyBooks=[
 ];
 let books=[],letter='';
 const alphabet=['All',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
-const normalize=s=>(s||'').replace(/^(the|a|an)\s+/i,'').toLocaleLowerCase();
+const normalize=s=>(s||'').replace(/^[’'](?=twas\b)/i,'').replace(/^(the|a|an)\s+/i,'').toLocaleLowerCase();
 // One intentional series exception: keep Stevenson's Kidnapped and sequel
 // David Balfour (Catriona) together under K without changing their real titles.
 // All other works retain the usual alphabetical sorting.
