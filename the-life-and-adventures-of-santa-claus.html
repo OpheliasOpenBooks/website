@@ -107,6 +107,8 @@ function getNarrationParagraphs(){
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
 function speechChunks(text){
+ // Baum’s Ryls are read as “riles”. Keep the spelling in the reading text.
+ text=text.replace(/\bRyls\b/g,'riles').replace(/\bRyl\b/g,'rile');
  if(window.OpheliaNarration&&window.OpheliaNarration.speechChunks)return window.OpheliaNarration.speechChunks(text);
  const spokenText=window.OpheliaNarration ? window.OpheliaNarration.normalizeForSpeech(text) : text;
  const clean=spokenText.replace(/\*\s*/g,'').replace(/\s+/g,' ').trim();
