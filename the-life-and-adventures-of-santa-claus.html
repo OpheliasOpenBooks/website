@@ -114,6 +114,8 @@ function getNarrationParagraphs(){
 function speechChunks(text){
  // Baum’s Ryls are read as “riles”. Keep the spelling in the reading text.
  text=text.replace(/\bAk\b/g,'Ack').replace(/\bRyls\b/g,'riles').replace(/\bRyl\b/g,'rile');
+ // In Ak’s statement, content means happiness or satisfaction (kuhn-TENT).
+ text=text.replace(/\bgreatest content\b/gi,'greatest kuhntent');
  if(window.OpheliaNarration&&window.OpheliaNarration.speechChunks)return window.OpheliaNarration.speechChunks(text);
  const spokenText=window.OpheliaNarration ? window.OpheliaNarration.normalizeForSpeech(text) : text;
  const clean=spokenText.replace(/\*\s*/g,'').replace(/\s+/g,' ').trim();
