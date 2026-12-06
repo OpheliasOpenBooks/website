@@ -855,9 +855,27 @@
     if(wordPositionControl){wordPositionControl.wrap.hidden=true;wordPositionControl.input.disabled=true;}
   }
   const libraryRate=1;
+  function preferredEnglishVoices(voices){
+    const english=voices.filter(voice=>/^en(?:[-_]|$)/i.test(voice.lang));
+    const sonia=english.filter(voice=>/\bMicrosoft\b.*\bSonia\b/i.test(voice.name));
+    const natural=english.filter(voice=>/\b(?:natural|neural|premium|enhanced)\b/i.test(voice.name));
+    const google=english.filter(voice=>/^Google (?:US English|UK English)/i.test(voice.name));
+    return [...new Set([...sonia,...natural,...google])];
+  }
+  function narratorSelect(){
+    return ['voice','reader-voice','voice-list'].map(id=>document.getElementById?.(id))
+      .find(el=>el?.tagName==='SELECT')||document.querySelector?.('select[id*="voice" i]');
+  }
+  function automaticEnglishVoice(synth,first,options){
+    if(options.voiceResolved||narratorSelect()?.value)return null;
+    const language=first?.voice?.lang||first?.lang||'en';
+    if(!/^en(?:[-_]|$)/i.test(language))return null;
+    return preferredEnglishVoices(synth.getVoices?.()||[])[0]||null;
+  }
   function speakWithPauses(synth,utterances,isCurrent,isPaused,options={}){
     clearReading();
     if(!utterances||!utterances.length)return null;
+    const automaticVoice=automaticEnglishVoice(synth,utterances[0],options);
     const intro=options.sectionAnnouncement===false?'':openingSectionAnnouncement(utterances);
     if(intro){
       const first=utterances[0];
@@ -993,6 +1011,10 @@
       const u=VoiceUtterance?new VoiceUtterance(spoken):{text:spoken};
       for(const key of ['voice','lang','pitch','volume'])
         if(source[key]!==undefined)u[key]=source[key];
+      if(automaticVoice&&/^en(?:[-_]|$)/i.test(source.voice?.lang||source.lang||'en')){
+        u.voice=automaticVoice;
+        u.lang=automaticVoice.lang;
+      }
       u.rate=Number.isFinite(Number(source.rate))&&Number(source.rate)>0?Number(source.rate):libraryRate;
       // Preserve interrogative intonation on every chosen narrator voice.
       if(/\?[”’"')\]]*\s*$/.test(spoken))
@@ -1144,5 +1166,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.30',libraryRate,normalizeForSpeech,speechChunks,speakWithPauses,pauseAfter,flowingProse,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.30',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
