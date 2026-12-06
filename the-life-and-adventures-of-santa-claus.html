@@ -30,6 +30,7 @@
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Life and Adventures of Santa Claus</h1><p class="byline">L. Frank Baum · 1902</p><p class="edition-note">From the enchanted forest of Burzee to the Laughing Valley, the author of The Wizard of Oz imagines how Claus finds his calling and brings toys to children.</p></div>
  <figure id="story-figure" class="burzee-opening"><img src="public/art/santa-claus-burzee-chapter-1.webp" alt="A sunlit meadow gives way to Burzee’s ancient trees, tangled roots, and a mossy forest floor." width="1200" height="600" loading="eager"><figcaption>The Forest of Burzee</figcaption></figure>
  <figure id="child-of-the-forest-art" class="chapter-opening" hidden><img src="public/art/santa-claus-child-of-the-forest.webp" alt="On Budding Day, Necile offers Queen Zurline the Golden Chalice of Ak beneath an oak with new spring leaves." width="1200" height="600" loading="lazy"><figcaption>Budding Day in Burzee</figcaption></figure>
+ <figure id="the-adoption-art" class="chapter-opening" hidden><img src="public/art/santa-claus-the-adoption.webp" alt="Necile holds the sleeping infant close as Ak rises and Queen Zurline and the nymphs turn in surprise." width="1200" height="600" loading="lazy"><figcaption>Necile brings the sleeping infant before Ak and Queen Zurline.</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">The Life and Adventures of Santa Claus · Complete text</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -269,6 +270,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  $('child-of-the-forest-art').hidden=page.sectionName!=='The Child of the Forest'||pages[state.page-1]?.section===page.section;
+ $('the-adoption-art').hidden=page.sectionName!=='The Adoption'||pages[state.page-1]?.section===page.section;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
