@@ -393,6 +393,8 @@ function chapterAnnouncementForSpeech(){
   text=text.replace(/(?<![A-Za-z])['’]?uns(?![A-Za-z'’\-])/gi,m=>keepCase(m.replace(/^['’]/,''),'ones'));
   // Page 412: Seth reassures Adam; deserts means merits; narration only.
   text=text.replace(/thy\s+honour['’]s\s+our\s+honour;\s+and\s+if\s+thee\s+get['’]st\s+respect,\s+thee['’]st\s+won\s+it\s+by\s+thy\s+own\s+deserts\.\s+The\s+further\s+I\s+see\s+thee\s+above\s+me,\s+the\s+better,\s+so\s+long\s+as\s+thee\s+feel['’]st\s+like\s+a\s+brother\s+to\s+me\.\s+It['’]s\s+because\s+o['’]\s+thy\s+being\s+appointed\s+over\s+the\s+woods,\s+and\s+it['’]s\s+nothing\s+but\s+what['’]s\s+right\.\s+That['’]s\s+a\s+place\s+o['’]\s+trust,\s+and\s+thee['’]t\s+above\s+a\s+common\s+workman\s+now\./g,"your honour’s our honour; and if you gain respect, you’ve earned it by your own merits. The further I see you above me, the better, so long as you feel like a brother to me. It’s because of your being appointed over the woods, and it’s nothing but what’s right. That’s a position of trust, and you’re above a common workman now.");
+  // Page 432: modernize the description of Wiry Ben; narration only.
+  text=text.replace(/the\s+lissom['’]st,\s+springest\s+fellow\s+i['’]\s+the\s+country/g,"the most agile, springiest fellow in the country");
   // Page 388: Miss Lyddy rhymes with pity; narration only.
   text=text.replace(/\bLyddy\b/gi,m=>keepCase(m,'Litty'));
   // Page 371: minute means very small, pronounced my-NOOT; narration only.
