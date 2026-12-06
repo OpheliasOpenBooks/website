@@ -21,6 +21,7 @@
 #prose p{white-space:pre-line;margin:0 0 16px;line-height:1.65}
 </style>
 <style>#story-figure.burzee-opening img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}</style>
+<style>.chapter-opening{margin:12px auto 30px;text-align:center;background:#f4edda;padding:6px;border-radius:3px}.chapter-opening img{display:block;width:100%;height:auto}.chapter-opening figcaption{margin:8px 0 2px}</style>
 </head>
 <body>
 <div class="shell">
@@ -28,6 +29,7 @@
 <main class="book" aria-label="The Life and Adventures of Santa Claus reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Life and Adventures of Santa Claus</h1><p class="byline">L. Frank Baum · 1902</p><p class="edition-note">From the enchanted forest of Burzee to the Laughing Valley, the author of The Wizard of Oz imagines how Claus finds his calling and brings toys to children.</p></div>
  <figure id="story-figure" class="burzee-opening"><img src="public/art/santa-claus-burzee-chapter-1.webp" alt="A sunlit meadow gives way to Burzee’s ancient trees, tangled roots, and a mossy forest floor." width="1200" height="600" loading="eager"><figcaption>The Forest of Burzee</figcaption></figure>
+ <figure id="child-of-the-forest-art" class="chapter-opening" hidden><img src="public/art/santa-claus-child-of-the-forest.webp" alt="On Budding Day, Necile offers Queen Zurline the Golden Chalice of Ak beneath an oak with new spring leaves." width="1200" height="600" loading="lazy"><figcaption>Budding Day in Burzee</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">The Life and Adventures of Santa Claus · Complete text</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -267,6 +269,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
+ $('child-of-the-forest-art').hidden=page.sectionName!=='The Child of the Forest'||pages[state.page-1]?.section===page.section;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
