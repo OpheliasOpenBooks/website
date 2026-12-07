@@ -295,7 +295,8 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const paragraphs=Array.from($('prose').children);
   const scenes=[
    {match:p=>p.startsWith('It was a strange figure--like a child'),src:'a-christmas-carol-stave-2-christmas-past.webp',width:1536,height:1024,alt:"The radiant Ghost of Christmas Past draws aside Scrooge's bed curtains, holding holly and a candle extinguisher.",caption:"The Ghost of Christmas Past appears before Scrooge."},
-   {match:p=>p.startsWith('There were more dances, and there were forfeits'),src:'a-christmas-carol-stave-2-fezziwig.webp',width:1536,height:504,alt:"Mr. and Mrs. Fezziwig dance at their Christmas Eve ball as the guests and fiddler celebrate; Scrooge and the spirit observe.",caption:"The joyous Christmas Eve ball at Fezziwig's warehouse."}
+   {match:p=>p.startsWith('There were more dances, and there were forfeits'),src:'a-christmas-carol-stave-2-fezziwig.webp',width:1536,height:504,alt:"Mr. and Mrs. Fezziwig dance at their Christmas Eve ball as the guests and fiddler celebrate; Scrooge and the spirit observe.",caption:"The joyous Christmas Eve ball at Fezziwig's warehouse."},
+   {match:p=>p.includes('I do; and I release you. With a full heart'),src:'a-christmas-carol-stave-2-belle.webp',width:1536,height:1024,alt:"Belle, wearing a black mourning dress and dark shawl, tearfully releases young Ebenezer Scrooge from their engagement.",caption:"Belle releases Scrooge from their engagement."}
   ];
   for(const scene of scenes){
    const i=page.paragraphs.findIndex(scene.match);
