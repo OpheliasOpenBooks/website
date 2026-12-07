@@ -46,6 +46,7 @@
  <figure id="santa-claus-chapter-art" class="chapter-opening" hidden><img src="public/art/santa-claus-santa-claus.webp" alt="Delighted children show their parents the handmade toys they discovered beside their beds in the morning." width="1774" height="887" loading="lazy" onerror="this.closest('figure').dataset.unavailable='true';this.closest('figure').hidden=true"><figcaption>The children show their families the wonderful gifts they found.</figcaption></figure>
  <figure id="christmas-eve-art" class="chapter-opening" hidden><img src="public/art/santa-claus-christmas-eve.webp" alt="At sunrise outside his snowy cottage, Claus pleads with stern Will Knook on behalf of Glossie and Flossie." width="1774" height="887" loading="lazy" onerror="this.closest('figure').dataset.unavailable='true';this.closest('figure').hidden=true"><figcaption>Claus pleads with Will Knook on behalf of the reindeer.</figcaption></figure>
  <figure id="first-stockings-art" class="chapter-opening" hidden><img src="public/art/santa-claus-how-the-first-stockings-were-hung-by-the-chimneys.webp" alt="Claus studies a drawing for a larger sledge at his workbench surrounded by handmade toys." width="1774" height="887" loading="lazy" onerror="this.closest('figure').dataset.unavailable='true';this.closest('figure').hidden=true"><figcaption>Claus considers how to build a larger and stronger sledge.</figcaption></figure>
+ <figure id="first-christmas-tree-art" class="chapter-opening" hidden><img src="public/art/santa-claus-the-first-christmas-tree.webp" alt="A grown Claus drives his toy-filled sledge with bell-wearing reindeer through a moonlit winter landscape." width="1774" height="887" loading="lazy" onerror="this.closest('figure').dataset.unavailable='true';this.closest('figure').hidden=true"><figcaption>Claus enjoys the merry tinkle of the sleigh-bells on his yearly journey.</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">The Life and Adventures of Santa Claus · Complete text</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -311,6 +312,16 @@ function render(){if(!pages.length)return;const page=pages[state.page];
    figure.append(img,caption);$('prose').children[rideIndex].after(figure);
   }
  }
+ // Place the second Christmas tree illustration only after the children's discovery.
+ if(page.sectionName==='The First Christmas Tree'){
+  const treeIndex=page.paragraphs.findIndex(p=>p.startsWith('You can imagine the wonder and joy of those little ones'));
+  if(treeIndex>=0){
+   const figure=document.createElement('figure');figure.className='chapter-opening';
+   const img=document.createElement('img');img.src='public/art/santa-claus-the-first-christmas-tree-discovery.webp';img.alt='A storybook interpretation of Claus’s gift of a candlelit pine tree, toys and candy to three delighted children on a treeless plain.';img.width=1774;img.height=887;img.loading='lazy';img.onerror=()=>{figure.hidden=true;};
+   const caption=document.createElement('figcaption');caption.textContent='The wonder of the first Christmas tree.';
+   figure.append(img,caption);$('prose').children[treeIndex].after(figure);
+  }
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  $('child-of-the-forest-art').hidden=page.sectionName!=='The Child of the Forest'||pages[state.page-1]?.section===page.section;
@@ -330,6 +341,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('santa-claus-chapter-art').hidden=$('santa-claus-chapter-art').dataset.unavailable==='true'||page.sectionName!=='"Santa Claus!"'||pages[state.page-1]?.section===page.section;
  $('christmas-eve-art').hidden=$('christmas-eve-art').dataset.unavailable==='true'||page.sectionName!=='Christmas Eve'||pages[state.page-1]?.section===page.section;
  $('first-stockings-art').hidden=$('first-stockings-art').dataset.unavailable==='true'||page.sectionName!=='How the First Stockings Were Hung by the Chimneys'||pages[state.page-1]?.section===page.section;
+ $('first-christmas-tree-art').hidden=$('first-christmas-tree-art').dataset.unavailable==='true'||page.sectionName!=='The First Christmas Tree'||pages[state.page-1]?.section===page.section;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
