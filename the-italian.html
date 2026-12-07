@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All three volumes are hosted in Ophelia’s library. Please refresh or consult <a href="https://en.wikisource.org/wiki/The_Italian_(Radcliffe)" target="_blank" rel="noopener noreferrer">Wikisource’s 1797 three-volume transcription</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Italian; or, The Confessional of the Black Penitents</em>, by Ann Radcliffe, was first issued in three volumes with a London 1797 title page. The complete original-English public-domain text is hosted locally here. Volumes I and II follow public-domain <a href="https://www.gutenberg.org/ebooks/74643" target="_blank" rel="noopener noreferrer">Project Gutenberg 74643</a> and <a href="https://www.gutenberg.org/ebooks/74640" target="_blank" rel="noopener noreferrer">74640</a>; Volume III follows the public-domain 1797 text transcribed by <a href="https://www.fadedpage.com/showbook.php?pid=20250925" target="_blank" rel="noopener noreferrer">Distributed Proofreaders Canada (Faded Page, 2025)</a>. The introductory frame story, original epigraphs, all 34 chapters and the ending are included. The texts are reading transcriptions, not photographic reproductions. The authentic <a href="https://commons.wikimedia.org/wiki/File:The_Italian_1st_ed.jpg" target="_blank" rel="noopener noreferrer">1797 first-edition title page</a> is reproduced from Wikimedia Commons (public domain). Narration uses browser/device voices, not recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -204,7 +204,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

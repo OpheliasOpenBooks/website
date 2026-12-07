@@ -49,7 +49,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load this reading part</strong><p>Please refresh, or consult <a href="https://www.gutenberg.org/ebooks/4280" target="_blank" rel="noopener noreferrer">the English public-domain edition</a>.</p></div></aside>
 </div>
 <div class="source">Kant’s <em>Critique of Pure Reason</em> was published in German in 1781 and in a revised second edition in 1787. English translation: J. M. D. Meiklejohn (1855), <a href="https://www.gutenberg.org/ebooks/4280" target="_blank" rel="noopener noreferrer">Project Gutenberg eBook 4280</a>. The separately hosted <a href="kritik-der-reinen-vernunft-original-deutsch.html">1781 German original</a> comes from <a href="https://www.gutenberg.org/ebooks/6342">Project Gutenberg 6342</a>; the text is read-only and does not share the revised English text’s exact wording or structure. <a href="https://commons.wikimedia.org/wiki/File:Kant-KdrV-1781.png">Original 1781 title-page image</a>, public domain. Narration uses visitors’ own browser English voices, not an external recording.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -189,7 +189,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

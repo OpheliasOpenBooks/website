@@ -51,7 +51,7 @@
 </div>
 <div class="source"><em>A Tale of a Tub</em> (first published in 1704), by Jonathan Swift. Text follows the 1889 Henry Morley-edited <em>Carisbrooke Library</em> edition from <a href="https://www.gutenberg.org/ebooks/4737" target="_blank" rel="noopener noreferrer">Project Gutenberg #4737</a>, including Swift’s prefatory material, eleven sections and digressions, conclusion, the <em>History of Martin</em> fragment, the closing project, and the edition’s explanatory notes. The <a href="https://commons.wikimedia.org/wiki/File:Tale-Title.gif" target="_blank" rel="noopener noreferrer">historical 1704 title page</a> is reproduced from a different, original printing and is not claimed to be the 1889 edition’s binding. Audio uses browser/device voices, not a prerecorded audiobook.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -192,7 +192,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

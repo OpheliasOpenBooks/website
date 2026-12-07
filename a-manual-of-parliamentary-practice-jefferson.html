@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Checking all 53 sections…</p>
  <div class="load hidden" id="loadbox"><strong>Complete historical text unavailable</strong><p>Please refresh the reader. The book is hosted in Ophelia’s library and will not redirect to an outside reading service.</p></div></aside>
 </div>
-<div class="source"><em>A Manual of Parliamentary Practice for the Use of the Senate of the United States</em> was first published in Washington City in 1801. The manual was first published in Washington City in 1801. This self-hosted text follows Jefferson’s <strong>1812 second edition, with his own later additions</strong>, transcribed in the public-domain edition available through the <a href="https://constitution.org/1-History/Founders/tj/tj-mpp.htm" target="_blank" rel="noopener">Constitution Society</a>. It is not represented as a word-for-word facsimile of the 1801 first printing. The preface, all 53 sections, and six historical notes are included. Page-number markers and footnote signs are excluded from spoken narration; historical wording is retained. The title-page image is a typography-based reconstruction of the 1801 Washington edition, not a facsimile. Ophelia’s narration uses the visitor’s browser voices.</div></div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><em>A Manual of Parliamentary Practice for the Use of the Senate of the United States</em> was first published in Washington City in 1801. The manual was first published in Washington City in 1801. This self-hosted text follows Jefferson’s <strong>1812 second edition, with his own later additions</strong>, transcribed in the public-domain edition available through the <a href="https://constitution.org/1-History/Founders/tj/tj-mpp.htm" target="_blank" rel="noopener">Constitution Society</a>. It is not represented as a word-for-word facsimile of the 1801 first printing. The preface, all 53 sections, and six historical notes are included. Page-number markers and footnote signs are excluded from spoken narration; historical wording is retained. The title-page image is a typography-based reconstruction of the 1801 Washington edition, not a facsimile. Ophelia’s narration uses the visitor’s browser voices.</div></div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -202,7 +202,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

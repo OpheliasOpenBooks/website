@@ -52,7 +52,7 @@
 </div>
 <div class="source"><em>Civilization and Its Discontents</em> was originally published in German as <em>Das Unbehagen in der Kultur</em> (1930). This U.S. public-domain English edition uses <strong>Joan Riviere’s authorized 1930 translation</strong>, not later copyrighted translations. Source transcription: <a href="https://www.gutenberg.org/ebooks/78221" target="_blank" rel="noopener">Project Gutenberg eBook #78221</a>, drawn from the 1930 Jonathan Cape &amp; Harrison Smith first American edition. Original cover drawn for Ophelia’s Open Book in the historical style of the 1930 dust jacket. Copyright varies outside the United States.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -190,7 +190,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

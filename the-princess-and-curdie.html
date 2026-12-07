@@ -60,7 +60,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this reading part</strong><p>The full historical text is hosted in the library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/36612" target="_blank" rel="noopener noreferrer">the public-domain source</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Princess and Curdie</em> by George MacDonald (1883), complete in 35 chapters. Text is hosted in Ophelia’s own library from <a href="https://www.gutenberg.org/ebooks/36612" target="_blank" rel="noopener noreferrer">Project Gutenberg eBook #36612</a>, a transcription of the historical J. B. Lippincott edition with original James Allen illustrations. The nine loading parts are navigational only; original text is unabridged and publisher advertisements have been excluded.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.25-beeton"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -217,7 +217,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

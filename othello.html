@@ -42,7 +42,7 @@
  <p class="status" id="message" role="status">Preparing all 15 scenes…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete play</strong><p>Refresh or <a href="https://www.gutenberg.org/ebooks/1531" target="_blank" rel="noopener">read the source at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source"><em>Othello, the Moor of Venice</em>, by William Shakespeare, written c. 1603–1604 and first printed in quarto in 1622. This reader hosts all five acts, fifteen scenes, original cast list, verse and stage directions from the public-domain <a href="https://www.gutenberg.org/ebooks/1531" target="_blank" rel="noopener noreferrer">Project Gutenberg eBook #1531</a>. Historical artwork: <a href="https://commons.wikimedia.org/wiki/File:O_Q.jpg" target="_blank" rel="noopener noreferrer">the first quarto title page, 1622</a>. The Gutenberg transcription is not represented as an exact facsimile of that printing.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><em>Othello, the Moor of Venice</em>, by William Shakespeare, written c. 1603–1604 and first printed in quarto in 1622. This reader hosts all five acts, fifteen scenes, original cast list, verse and stage directions from the public-domain <a href="https://www.gutenberg.org/ebooks/1531" target="_blank" rel="noopener noreferrer">Project Gutenberg eBook #1531</a>. Historical artwork: <a href="https://commons.wikimedia.org/wiki/File:O_Q.jpg" target="_blank" rel="noopener noreferrer">the first quarto title page, 1622</a>. The Gutenberg transcription is not represented as an exact facsimile of that printing.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -186,7 +186,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

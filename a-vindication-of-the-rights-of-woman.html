@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>The complete text is hosted in Ophelia’s library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/3420" target="_blank" rel="noopener noreferrer">Project Gutenberg 3420</a>.</p></div></aside>
 </div>
 <div class="source"><em>A Vindication of the Rights of Woman</em> was published in London by J. Johnson in 1792. This hosted text follows the public-domain <a href="https://standardebooks.org/ebooks/mary-wollstonecraft/a-vindication-of-the-rights-of-woman" target="_blank" rel="noopener noreferrer">Standard Ebooks transcription</a> (2024), sourced from <a href="https://www.gutenberg.org/ebooks/3420" target="_blank" rel="noopener noreferrer">Project Gutenberg 3420</a>. The dedication, introduction, thirteen original chapters and 37 endnotes are retained. This transcription is not an exact photographic reproduction of the 1792 printing. The authentic <a href="https://commons.wikimedia.org/wiki/File:A_Vindication_of_the_Rights_of_Woman_title_page.jpg" target="_blank" rel="noopener noreferrer">first-edition title page</a> comes from the New York Public Library via Wikimedia Commons (public domain). Narration uses browser/device voices without recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -203,7 +203,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

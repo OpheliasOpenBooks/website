@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Verifying the complete historical edition…</p>
  <div class="load hidden" id="loadbox"><strong>Complete edition unavailable</strong><p>Please refresh the page. The reading tool does not open a partial edition or redirect to another site.</p></div></aside>
 </div>
-<div class="source"><em>Notes on the State of Virginia</em> was first privately printed in Paris in 1785 and publicly published in London in 1787. This reader hosts the complete, proofread <strong>1802 Ninth American Edition</strong> (Boston: H. Sprague), including all 23 queries and its four appendices. Text transcribed by <a href="https://en.wikisource.org/wiki/Notes_on_the_State_of_Virginia_(1802)" target="_blank" rel="noopener">Wikisource contributors</a> (see their <a href="https://en.wikisource.org/wiki/Notes_on_the_State_of_Virginia_(1802)?action=history" target="_blank" rel="noopener">contributor history</a>; site contributions under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>, historic source in the public domain). Original wording is preserved apart from replacing obsolete long-s letterforms with ordinary s and removing page-navigation artifacts for accessibility. Tables are transcribed as grouped rows. Historical racial language is presented in its original context and is not endorsed by this library. Narration uses your browser's speech voices, not prerecorded audio.</div></div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><em>Notes on the State of Virginia</em> was first privately printed in Paris in 1785 and publicly published in London in 1787. This reader hosts the complete, proofread <strong>1802 Ninth American Edition</strong> (Boston: H. Sprague), including all 23 queries and its four appendices. Text transcribed by <a href="https://en.wikisource.org/wiki/Notes_on_the_State_of_Virginia_(1802)" target="_blank" rel="noopener">Wikisource contributors</a> (see their <a href="https://en.wikisource.org/wiki/Notes_on_the_State_of_Virginia_(1802)?action=history" target="_blank" rel="noopener">contributor history</a>; site contributions under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>, historic source in the public domain). Original wording is preserved apart from replacing obsolete long-s letterforms with ordinary s and removing page-navigation artifacts for accessibility. Tables are transcribed as grouped rows. Historical racial language is presented in its original context and is not endorsed by this library. Narration uses your browser's speech voices, not prerecorded audio.</div></div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -207,7 +207,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

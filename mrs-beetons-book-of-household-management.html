@@ -51,7 +51,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this reading part</strong><p>The full historical text is hosted in the library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/10136" target="_blank" rel="noopener noreferrer">the public-domain source</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Book of Household Management</em>, Mrs. Isabella Beeton, first published as a volume in 1861. The entire public-domain text is hosted within Ophelia’s Open Book, using the <a href="https://www.gutenberg.org/ebooks/10136" target="_blank" rel="noopener noreferrer">Project Gutenberg eBook #10136</a> transcription. Parts are reading divisions rather than abridgments. The cover reproduces the <a href="https://commons.wikimedia.org/wiki/File:Mrs_Beeton_1861_title_page_full_colour.jpg" target="_blank" rel="noopener noreferrer">original 1861 illustrated title page</a>. Historical medical and childcare prescriptions are part of Victorian history and not modern recommendations. Footnote markers and illustration labels are omitted only from the spoken text.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.25-beeton"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -209,7 +209,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

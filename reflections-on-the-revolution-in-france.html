@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All twelve books are hosted here. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/15679" target="_blank" rel="noopener noreferrer">the complete Gutenberg text</a>.</p></div></aside>
 </div>
 <div class="source"><em>Reflections on the Revolution in France</em>, Edmund Burke (1790), entire original letter and author’s preface, plus 61 endnotes, from the <a href="https://standardebooks.org/ebooks/edmund-burke/reflections-on-the-revolution-in-france" target="_blank" rel="noopener noreferrer">public-domain Standard Ebooks edition (2026)</a> based on historical text including <a href="https://www.gutenberg.org/ebooks/15679" target="_blank" rel="noopener noreferrer">Project Gutenberg #15679</a>. The eight reading parts are editorial divisions, not original chapters. <a href="https://commons.wikimedia.org/wiki/File:BurkeReflections.jpg" target="_blank" rel="noopener noreferrer">Historic 1790 first-edition title page</a>. Device voices are used for narration, never prerecorded audio.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -204,7 +204,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All twelve parts are hosted locally. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/3820" target="_blank" rel="noopener noreferrer">the public-domain English source</a>.</p></div></aside>
 </div>
 <div class="source"><em>Nathan the Wise</em> by Gotthold Ephraim Lessing (1779). Complete public-domain English translation by William Taylor (1830), here following the 1893 Cassell edition with introduction by Henry Morley: <a href="https://www.gutenberg.org/ebooks/3820">Project Gutenberg #3820</a>. Complete read-only German original: <a href="https://www.gutenberg.org/ebooks/9186">Project Gutenberg #9186</a>. Photograph of 1779 first-edition book: <a href="https://commons.wikimedia.org/wiki/File:Lessing_Nathan_der_Weise_1779.jpg">Wikimedia: Foto H.-P. Haack</a>.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -203,7 +203,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

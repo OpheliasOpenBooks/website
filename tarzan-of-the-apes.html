@@ -51,7 +51,7 @@
 </div>
 <div class="source"><em>Tarzan of the Apes</em> by Edgar Rice Burroughs was first published in the October 1912 issue of <em>The All-Story</em> magazine, with cover art by Clinton Pettee. Its first hardcover edition appeared in 1914, from A. C. McClurg. This reader contains the complete 28-chapter public-domain book text from <a href="https://www.gutenberg.org/ebooks/78" target="_blank" rel="noopener">Project Gutenberg no. 78</a>, rather than a facsimile of the original magazine printing. The cover is the <a href="https://commons.wikimedia.org/wiki/File:Tarzan_All_Story.jpg" target="_blank" rel="noopener">authentic 1912 magazine artwork</a>, not the later 1914 book dust jacket. Narration uses browser/device voices.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -197,7 +197,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>The complete English text is hosted here. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/42401" target="_blank" rel="noopener noreferrer">the historical Gutenberg edition</a>.</p></div></aside>
 </div>
 <div class="source">William Beckford’s <em>Vathek</em>, first published in Samuel Henley’s English translation (1786), from the George Slater 1849 edition, including William North’s memoir, the translator’s preface and historical notes. Hosted text: <a href="https://www.gutenberg.org/ebooks/42401" target="_blank" rel="noopener noreferrer">Project Gutenberg 42401</a>. Original French text: <a href="vathek-original-francais.html" id="source-original-link">French original · read only</a>. Cover: an original antique-style design. Narration uses local browser/device voices and not prerecorded audio.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -206,7 +206,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

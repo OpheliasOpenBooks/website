@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>The twelve chapters are hosted here. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/15399" target="_blank" rel="noopener noreferrer">the complete public-domain source</a>.</p></div></aside>
 </div>
 <div class="source">Olaudah Equiano’s <em>The Interesting Narrative of the Life of Olaudah Equiano, or Gustavus Vassa, the African</em> (London, 1789). This reader hosts the complete original English text: all twelve chapters from two historical volumes, the dedication to Parliament, the subscribers’ list, contents and the opening passages of Volume II. Text: <a href="https://www.gutenberg.org/ebooks/15399" target="_blank" rel="noopener noreferrer">Project Gutenberg 15399</a>. The genuine 1789 portrait is from the British Library, via Wikimedia Commons. English is the original language, so no translated companion is needed. The voice uses browser/device speech without prerecorded audio.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -208,7 +208,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

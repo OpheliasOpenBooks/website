@@ -60,7 +60,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this reading part</strong><p>The full historical text is hosted in the library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/67090" target="_blank" rel="noopener noreferrer">the public-domain source</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Worm Ouroboros</em> by E. R. Eddison, first published in 1922 by Jonathan Cape. This complete U.S. public-domain original English work includes the “Thomas the Rhymer” epigraph, author’s dedication and introduction, the Induction, all 33 chapters, the chronological Argument and the Bibliographical Note on the Verses. Locally hosted from <a href="https://www.gutenberg.org/ebooks/67090" target="_blank" rel="noopener noreferrer">Project Gutenberg #67090</a>, based on an illustrated 1924 Cape edition; original illustrations by Keith Henderson. The nineteen reading parts are for loading convenience only.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.25-beeton"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -217,7 +217,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

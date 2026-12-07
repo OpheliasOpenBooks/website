@@ -45,7 +45,7 @@
  <p class="status" id="message" role="status">Checking the complete three-volume edition…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to open the complete work</strong><p>All three volumes must be available before the reader opens. Please refresh the page. No outside reader is required.</p></div></aside>
 </div>
-<div class="source">John Adams’s <em>A Defence of the Constitutions of Government of the United States of America</em> (first issued 1787–1788), all three volumes. This locally hosted text is based on the public-domain edition in <em>The Works of John Adams</em> (1851–1856), edited by Charles Francis Adams, volumes 4–6, as digitized by the <a href="https://oll.libertyfund.org/" target="_blank" rel="noopener">Online Library of Liberty</a>. Original headings and the editor’s preface are retained. Modern publisher boilerplate and printed-page navigation have been removed. Voice narration uses your browser’s device voices.</div></div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source">John Adams’s <em>A Defence of the Constitutions of Government of the United States of America</em> (first issued 1787–1788), all three volumes. This locally hosted text is based on the public-domain edition in <em>The Works of John Adams</em> (1851–1856), edited by Charles Francis Adams, volumes 4–6, as digitized by the <a href="https://oll.libertyfund.org/" target="_blank" rel="noopener">Online Library of Liberty</a>. Original headings and the editor’s preface are retained. Modern publisher boilerplate and printed-page navigation have been removed. Voice narration uses your browser’s device voices.</div></div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -213,7 +213,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

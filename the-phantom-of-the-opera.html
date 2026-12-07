@@ -53,7 +53,7 @@
 </div>
 <div class="source">Gaston Leroux’s <em>Le Fantôme de l’Opéra</em> was published in Paris in 1910. This reading page presents the full historical <a href="https://www.gutenberg.org/ebooks/175" target="_blank" rel="noopener">1911 Alexander Teixeira de Mattos English translation</a>, which has omissions compared with the French text. <a href="le-fantome-de-lopera-original-francais.html">Read the complete original French version</a>, from <a href="https://www.gutenberg.org/ebooks/62215" target="_blank" rel="noopener">Project Gutenberg no. 62215</a>. The historical cover was illustrated by <a href="https://commons.wikimedia.org/wiki/File:Gaston_Leroux_-_Le_Fant%C3%B4me_de_l%27Op%C3%A9ra.jpg" target="_blank" rel="noopener">Adolphe Cossard (1910)</a>. Browser voices provide the English narration.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -199,7 +199,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

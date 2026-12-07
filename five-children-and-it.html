@@ -60,7 +60,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this reading part</strong><p>The full historical text is hosted in the library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/17314" target="_blank" rel="noopener noreferrer">the public-domain source</a>.</p></div></aside>
 </div>
 <div class="source"><em>Five Children and It</em> by E. Nesbit, first published by T. Fisher Unwin in 1902. This full original English narrative, including the dedication to John Bland and all eleven chapters, is hosted in Ophelia’s library from the <a href="https://www.gutenberg.org/ebooks/17314" target="_blank" rel="noopener noreferrer">1905 illustrated Dodd, Mead transcription (Project Gutenberg #17314)</a>. The opening cover is the <a href="https://commons.wikimedia.org/wiki/File:Five_Children_and_It_(novel)_1st_ed.jpg" target="_blank" rel="noopener noreferrer">original 1902 first-edition design</a>. The six loading parts are for navigation only; the novel is not abridged. Historical wording and attitudes are retained.</div></div>
- <script src="public/js/ophelia-narration.js?v=1.4.25-beeton"></script>
+ <script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -217,7 +217,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

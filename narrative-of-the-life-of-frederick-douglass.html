@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Preparing Frederick Douglass’s narrative…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/23" target="_blank" rel="noopener">read the original narrative at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source"><em>Narrative of the Life of Frederick Douglass, an American Slave, Written by Himself</em> (Boston: Anti-Slavery Office, 1845). The full public-domain text is hosted locally from <a href="https://www.gutenberg.org/ebooks/23" target="_blank" rel="noopener">Project Gutenberg #23</a>. Includes William Lloyd Garrison’s preface, Wendell Phillips’s letter, Douglass’s eleven chapters, appendix, and “A Parody.” An unrelated modern editorial biography was excluded. The image is an <a href="https://commons.wikimedia.org/wiki/File:LifeOfFrederickDouglassCover.jpg" target="_blank" rel="noopener">1845 title page, public domain</a>. See the <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-narrative-of-the-life-of-frederick-douglass.md">edition and provenance notes</a>. Narration uses device text-to-speech, not a prerecorded audiobook.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><em>Narrative of the Life of Frederick Douglass, an American Slave, Written by Himself</em> (Boston: Anti-Slavery Office, 1845). The full public-domain text is hosted locally from <a href="https://www.gutenberg.org/ebooks/23" target="_blank" rel="noopener">Project Gutenberg #23</a>. Includes William Lloyd Garrison’s preface, Wendell Phillips’s letter, Douglass’s eleven chapters, appendix, and “A Parody.” An unrelated modern editorial biography was excluded. The image is an <a href="https://commons.wikimedia.org/wiki/File:LifeOfFrederickDouglassCover.jpg" target="_blank" rel="noopener">1845 title page, public domain</a>. See the <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-narrative-of-the-life-of-frederick-douglass.md">edition and provenance notes</a>. Narration uses device text-to-speech, not a prerecorded audiobook.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -186,7 +186,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Preparing eight principal chapters…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/66048" target="_blank" rel="noopener">read the complete book at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source">Complete public-domain 1913 English translation by A. A. Brill of Sigmund Freud’s <em>The Interpretation of Dreams</em>; text locally hosted from <a href="https://www.gutenberg.org/ebooks/66048" target="_blank" rel="noopener">Project Gutenberg #66048</a>. This historically important work presents theories that are not established modern medical guidance. Narration uses device speech, not recorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source">Complete public-domain 1913 English translation by A. A. Brill of Sigmund Freud’s <em>The Interpretation of Dreams</em>; text locally hosted from <a href="https://www.gutenberg.org/ebooks/66048" target="_blank" rel="noopener">Project Gutenberg #66048</a>. This historically important work presents theories that are not established modern medical guidance. Narration uses device speech, not recorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -186,7 +186,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

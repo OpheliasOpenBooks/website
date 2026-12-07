@@ -49,7 +49,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load this volume</strong><p>All five books are hosted here. Please refresh or consult <a href="https://standardebooks.org/ebooks/adam-smith/the-wealth-of-nations" target="_blank" rel="noopener noreferrer">the public-domain source</a>.</p></div></aside>
 </div>
 <div class="source">Adam Smith’s <em>An Inquiry into the Nature and Causes of the Wealth of Nations</em> first appeared in 1776. All five books, 32 chapters and appendix are hosted here using <a href="https://standardebooks.org/ebooks/adam-smith/the-wealth-of-nations" target="_blank" rel="noopener noreferrer">Standard Ebooks’ public-domain text</a> following Edwin Cannan’s 1904 edition of Smith’s fifth lifetime edition (1789), including Cannan’s introduction. The 1,647 editor’s <a href="the-wealth-of-nations-endnotes.html">historical notes are available separately</a>. The illustrated title page is the genuine <a href="https://commons.wikimedia.org/wiki/File:Wealth_of_Nations_title.jpg" target="_blank" rel="noopener noreferrer">1776 first printing</a>, not the edition transcribed here. Browser/device English speech only; no prerecorded audio.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -188,7 +188,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

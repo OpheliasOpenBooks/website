@@ -51,7 +51,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this reading part</strong><p>The full historical text is hosted in the library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/10136" target="_blank" rel="noopener noreferrer">the public-domain source</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Fifth Queen: And How She Came to Court</em>, Ford Madox Ford (originally Ford Madox Hueffer), 1906. This is the first book of a trilogy; <em>Privy Seal</em> (1907) and <em>The Fifth Queen Crowned</em> (1908) were separately published sequels. Complete English text hosted from <a href="https://www.gutenberg.org/ebooks/30188" target="_blank" rel="noopener noreferrer">Project Gutenberg eBook #30188</a>. <a href="https://commons.wikimedia.org/wiki/File:FifthQueen-cvr_archive-org_(PD).jpg" target="_blank" rel="noopener noreferrer">Historic 1906 cover</a>. Printed page numbers are excluded only from the spoken narration.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.25-fifth-queen"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -209,7 +209,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

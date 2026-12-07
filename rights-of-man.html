@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>The book is hosted in Ophelia’s library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/3742" target="_blank" rel="noopener noreferrer">Project Gutenberg 3742</a>.</p></div></aside>
 </div>
 <div class="source"><em>Rights of Man</em>, first issued in two parts in 1791 and 1792, is hosted here in the public-domain 1894 Conway edition, as transcribed by <a href="https://standardebooks.org/ebooks/thomas-paine/the-rights-of-man" target="_blank" rel="noopener noreferrer">Standard Ebooks</a> from <a href="https://www.gutenberg.org/ebooks/3742" target="_blank" rel="noopener noreferrer">Project Gutenberg 3742</a>. Paine’s prose, the supplementary historical prefaces, the appendix and all 66 numbered endnotes are retained. This text is not a facsimile of the original printing. Cover: <a href="https://commons.wikimedia.org/wiki/File:PaineRightsOfMan.png" target="_blank" rel="noopener noreferrer">1791 title page, Wikimedia Commons, public domain</a>. Narration uses browser/device voices without recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -203,7 +203,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

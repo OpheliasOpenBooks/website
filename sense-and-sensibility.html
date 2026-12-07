@@ -50,7 +50,7 @@
 </div>
 <div class="source"><em>Sense and Sensibility</em> (1811) by Jane Austen. The complete original English novel in fifty chapters, arranged in three volumes: Volume I (chapters 1–22), Volume II (chapters 23–36), Volume III (chapters 37–50). Text prepared from the public-domain <a href="https://standardebooks.org/ebooks/jane-austen/sense-and-sensibility" target="_blank" rel="noopener">Standard Ebooks edition</a>; compare <a href="https://www.gutenberg.org/ebooks/161" target="_blank" rel="noopener">Project Gutenberg ebook 161</a>. The local cover is inspired by the typographic 1811 title page and is not a facsimile. Narration uses browser/device English voices.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -196,7 +196,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All twelve parts are hosted locally. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/10800" target="_blank" rel="noopener noreferrer">the public-domain English source</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Anatomy of Melancholy</em>, Robert Burton, writing as Democritus Junior, first published 1621. Complete locally hosted literary text from <a href="https://www.gutenberg.org/ebooks/10800" target="_blank" rel="noopener noreferrer">Project Gutenberg #10800</a>, a later modernized edition checked against the 1638 printing. Historic artwork: <a href="https://commons.wikimedia.org/wiki/File:Anatomy-of-Melancholy-Frontispiece-3rd-edition-1628.png" target="_blank" rel="noopener noreferrer">1628 third-edition frontispiece</a>, rather than the modern edition’s printed cover. The displayed editorial notes remain intact; footnote markers are omitted only from the spoken narration.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -204,7 +204,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Preparing 29 chapters…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/820" target="_blank" rel="noopener">read the complete book at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source">Complete 1910 public-domain biography <em>Edison: His Life and Inventions</em>, by Frank Lewis Dyer and Thomas Commerford Martin. This hosted text is derived from <a href="https://www.gutenberg.org/ebooks/820" target="_blank" rel="noopener">Project Gutenberg #820</a>, including its introduction, all 29 chapters, original appendix, and patent record; Gutenberg distributor headers, trailing license, and stray numeric reference signs have been removed for reading. The 1910 Harper &amp; Brothers archival scan comes from <a href="https://archive.org/details/edisonhislifeinv00dyer" target="_blank" rel="noopener">Internet Archive</a>; an authentic photograph is preserved in <a href="https://commons.wikimedia.org/wiki/File:Edison_-_his_life_and_inventions_(1910)_(14778224724).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>. See <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-edison.md">our edition notes</a>. The site's read-aloud voice is browser-generated, not prerecorded.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source">Complete 1910 public-domain biography <em>Edison: His Life and Inventions</em>, by Frank Lewis Dyer and Thomas Commerford Martin. This hosted text is derived from <a href="https://www.gutenberg.org/ebooks/820" target="_blank" rel="noopener">Project Gutenberg #820</a>, including its introduction, all 29 chapters, original appendix, and patent record; Gutenberg distributor headers, trailing license, and stray numeric reference signs have been removed for reading. The 1910 Harper &amp; Brothers archival scan comes from <a href="https://archive.org/details/edisonhislifeinv00dyer" target="_blank" rel="noopener">Internet Archive</a>; an authentic photograph is preserved in <a href="https://commons.wikimedia.org/wiki/File:Edison_-_his_life_and_inventions_(1910)_(14778224724).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>. See <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-edison.md">our edition notes</a>. The site's read-aloud voice is browser-generated, not prerecorded.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -195,7 +195,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

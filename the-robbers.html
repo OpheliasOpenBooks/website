@@ -50,7 +50,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All nineteen parts are hosted locally. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/6782" target="_blank" rel="noopener noreferrer">the public-domain English source</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Robbers</em> by Friedrich Schiller, first published in German in 1781. The English narration and reader use a complete public-domain translation from <a href="https://www.gutenberg.org/ebooks/6782" target="_blank" rel="noopener noreferrer">Project Gutenberg #6782</a>: the author’s historical prefaces, list of characters, and all five acts. The complete <a href="die-raeuber-original-deutsch.html" lang="de">German original (read only)</a> comes from <a href="https://www.gutenberg.org/ebooks/47804" target="_blank" rel="noopener noreferrer">Project Gutenberg #47804</a>, a transcription of a different, revised <strong>1805</strong> German printing. The <a href="https://commons.wikimedia.org/wiki/File:Schiller_Die_R%C3%A4uber_1781.jpg" target="_blank" rel="noopener noreferrer">historical cover image</a> reproduces the 1781 first-edition title page, not the 1805 title page. Narration uses device/browser voices, not recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -204,7 +204,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

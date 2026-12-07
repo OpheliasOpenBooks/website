@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All twelve books are hosted here. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/8918" target="_blank" rel="noopener noreferrer">the complete Gutenberg text</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Life of Samuel Johnson</em> first appeared in London in 1791. The hosted text follows George Birkbeck Hill’s complete <strong>1887 Oxford six-volume edition</strong>, transcribed in <a href="https://www.gutenberg.org/ebooks/8918" target="_blank" rel="noopener noreferrer">Project Gutenberg 8918</a>, <a href="https://www.gutenberg.org/ebooks/9072" target="_blank" rel="noopener noreferrer">9072</a>, <a href="https://www.gutenberg.org/ebooks/9180" target="_blank" rel="noopener noreferrer">9180</a>, <a href="https://www.gutenberg.org/ebooks/10357" target="_blank" rel="noopener noreferrer">10357</a>, <a href="https://www.gutenberg.org/ebooks/10451" target="_blank" rel="noopener noreferrer">10451</a>, and <a href="https://www.gutenberg.org/ebooks/11729" target="_blank" rel="noopener noreferrer">11729</a>. Volumes V and VI contain travel writings and scholarly materials, not extra chapters of the original two-volume 1791 printing. Authentic <a href="https://commons.wikimedia.org/wiki/File:Title_Page_to_The_Life_of_Samuel_Johnson,_LL.D.png" target="_blank" rel="noopener noreferrer">1791 first-edition title-page scan</a> is displayed. Narration uses browser/device voices without recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -202,7 +202,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All chapters are hosted in Ophelia’s library. Please refresh, or consult <a href="https://www.gutenberg.org/ebooks/3268" target="_blank" rel="noopener noreferrer">Project Gutenberg 3268</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Mysteries of Udolpho</em> was first published by G. G. and J. Robinson, London, 1794, in four volumes. This complete original-English transcription follows <a href="https://standardebooks.org/ebooks/ann-radcliffe/the-mysteries-of-udolpho" target="_blank" rel="noopener noreferrer">Standard Ebooks (2024)</a>, with <a href="https://www.gutenberg.org/ebooks/3268" target="_blank" rel="noopener noreferrer">Project Gutenberg 3268</a> as an additional public-domain reference. The 57 chapters, original poems and four notes are included. The cover is a new historically informed typographic reconstruction, not a scanned first edition; the <a href="https://commons.wikimedia.org/wiki/File:The_Mysteries_of_Udolpho_-_Radcliffe_(1794,_Volume_1).djvu" target="_blank" rel="noopener noreferrer">1794 digitized volume</a> documents period typography. Narration uses the browser’s English voices, not recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -205,7 +205,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

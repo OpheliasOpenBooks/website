@@ -51,7 +51,7 @@
 </div>
 <div class="source"><em>The Yellow Wallpaper</em> (1892) by Charlotte Perkins Gilman, originally published as Charlotte Perkins Stetson. Complete U.S. public-domain text from <a href="https://www.gutenberg.org/ebooks/1952" target="_blank" rel="noopener noreferrer">Project Gutenberg #1952</a>, reproduced from its UTF-8 GITenberg mirror. This story was first published in <em>The New England Magazine</em> in January 1892. The <a href="https://commons.wikimedia.org/wiki/File:The_Yellow_Wallpaper_(1899_edition_-_cover).jpg" target="_blank" rel="noopener noreferrer">authentic 1899 book cover</a> is from its first standalone edition, not the original magazine issue. Narration uses your browser or device voices, not prerecorded audio.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -197,7 +197,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

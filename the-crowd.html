@@ -41,7 +41,7 @@
  <p class="status" id="message" role="status">Preparing the complete book…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/445" target="_blank" rel="noopener">read the complete book at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source">Complete public-domain English text of <em>The Crowd: A Study of the Popular Mind</em> by Gustave Le Bon, hosted locally from <a href="https://www.gutenberg.org/ebooks/445">Project Gutenberg eBook #445</a>. <a href="psychologie-des-foules-original-francais.html">Complete French original</a> is hosted on this site and read-only. Historical theories and generalizations in this work are not established contemporary psychology. English narration uses device speech.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source">Complete public-domain English text of <em>The Crowd: A Study of the Popular Mind</em> by Gustave Le Bon, hosted locally from <a href="https://www.gutenberg.org/ebooks/445">Project Gutenberg eBook #445</a>. <a href="psychologie-des-foules-original-francais.html">Complete French original</a> is hosted on this site and read-only. Historical theories and generalizations in this work are not established contemporary psychology. English narration uses device speech.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -187,7 +187,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

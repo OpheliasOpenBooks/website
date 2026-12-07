@@ -49,7 +49,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete journey</strong><p>The full published text is hosted in Ophelia’s library. Refresh to try again, or consult <a href="https://www.gutenberg.org/ebooks/804" target="_blank" rel="noopener noreferrer">the public-domain transcription</a>.</p></div></aside>
 </div>
 <div class="source"><em>A Sentimental Journey through France and Italy</em> (1768), Laurence Sterne. The whole surviving two-volume publication is hosted here with its episodic headings and Henry Morley’s footnotes from the <a href="https://www.gutenberg.org/ebooks/804" target="_blank" rel="noopener noreferrer">1892 George Bell and Son text, Project Gutenberg #804</a>. Sterne’s original unfinished sentence remains intact. The photographed <a href="https://commons.wikimedia.org/wiki/File:Binding_by_Zaehnsdorf,_1896_(5513096339).jpg" target="_blank" rel="noopener noreferrer">1896 Zaehnsdorf binding (1884 printing), National Library of New Zealand</a>, is authentic but not the 1768 first-edition cover. Browser/device voices supply English narration, not recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -187,7 +187,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

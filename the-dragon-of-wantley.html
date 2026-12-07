@@ -58,7 +58,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this reading part</strong><p>The full historical text is hosted in the library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/26448" target="_blank" rel="noopener noreferrer">the public-domain source</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Dragon of Wantley: His Tale</em> by Owen Wister, first published 1892; complete 1895 second-edition text, originally illustrated by John Stewardson. All ten chapters, dedication, original verse preface, 1895 preface and L'Envoi. <a href="https://www.gutenberg.org/ebooks/26448" target="_blank" rel="noopener noreferrer">Project Gutenberg #26448</a>. Original illustrations are not yet embedded; this reader uses a typographic reconstruction of the historical title page. U.S. public domain.</div></div>
- <script src="public/js/ophelia-narration.js?v=1.4.25-beeton"></script>
+ <script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -215,7 +215,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

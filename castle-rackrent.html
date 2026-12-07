@@ -49,7 +49,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All thirteen reading parts are hosted in Ophelia’s library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/1424" target="_blank" rel="noopener noreferrer">the public-domain source at Project Gutenberg</a>.</p></div></aside>
 </div>
 <div class="source"><em>Castle Rackrent, an Hibernian Tale</em> (1800), by Maria Edgeworth. The complete original-English public-domain narrative is hosted locally using <a href="https://www.gutenberg.org/ebooks/1424" target="_blank" rel="noopener noreferrer">Project Gutenberg 1424</a>, transcribed from an 1895 Macmillan edition. The 1800 author’s Preface, Thady Quirk’s first-person memoirs, editor’s conclusion and glossary have been preserved. The separate 1895 introduction by Anne Thackeray Ritchie is not part of the novel and is deliberately excluded; the source transcription also normalizes some typography, replaces italics with capitals and prints some currency as L. The authentic <a href="https://commons.wikimedia.org/wiki/File:Castle_Rackrent_1800_Title_Page.png" target="_blank" rel="noopener noreferrer">1800 first-edition title page</a> appears with permission as a public-domain image from Wikimedia Commons. Narration uses browser/device voices, not recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -203,7 +203,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

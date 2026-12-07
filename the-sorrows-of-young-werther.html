@@ -49,7 +49,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete novel</strong><p>Both books are hosted on this website. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/2527" target="_blank" rel="noopener noreferrer">Project Gutenberg #2527</a>.</p></div></aside>
 </div>
 <div class="source"><em>The Sorrows of Young Werther</em> (1774), Johann Wolfgang von Goethe. English translation by R. D. Boylan, edited in the transcribed edition by Nathen Haskell Dole, from <a href="https://www.gutenberg.org/ebooks/2527" target="_blank" rel="noopener noreferrer">Project Gutenberg #2527</a>. English text, preface, both books and final editorial narrative are fully hosted. A separate <a href="die-leiden-des-jungen-werther-original-deutsch.html">original German, read-only edition</a> hosts both books from Gutenberg #2407 and #2408. The picture shows genuine 1774 German title pages, photographed by H.-P. Haack (<a href="https://commons.wikimedia.org/wiki/File:-1-_Die_Leiden_des_jungen_Werthers._Erstdruck.jpg" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>); they are not the cover of Boylan’s English edition. English narration uses browser voices rather than recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -190,7 +190,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

@@ -54,7 +54,7 @@
 </div>
 <div class="source"><em>Eugene Onegin</em> by Alexander Pushkin, originally completed in Russian in 1833. English narrated edition: Henry Spalding’s public-domain 1881 translation, <a href="https://www.gutenberg.org/ebooks/23997" target="_blank" rel="noopener">Project Gutenberg #23997</a>, stored locally, all eight cantos and original translation preface and notes. <a href="evgeny-onegin-original-russian.html" lang="ru">Евгений Онегин — original Russian text (read only)</a>. The cover is newly created in the style of the 1881 Macmillan clothbound edition, not an original antique cover. Narration uses browser/device English voices.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -200,7 +200,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

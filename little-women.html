@@ -52,7 +52,7 @@
 </div>
 <div class="source"><em>Little Women; or, Meg, Jo, Beth and Amy</em> first appeared in Boston from Roberts Brothers in two volumes: Part First (1868) and Part Second (1869). This complete U.S. public-domain edition contains the original epigraph and all 47 chapters, including the 1869 continuation sometimes separately titled <em>Good Wives</em>. The proofread text comes from <a href="https://standardebooks.org/ebooks/louisa-may-alcott/little-women" target="_blank" rel="noopener">Standard Ebooks</a> (CC0 editorial contributions). Our newly drawn cover is historically inspired by the first edition’s green cloth and gilt title medallion, rather than a facsimile. Copyright rules may vary outside the United States.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -190,7 +190,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

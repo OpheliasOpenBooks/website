@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Preparing Heidi…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/1448" target="_blank" rel="noopener">read the novel at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source"><em>Heidi</em> by Johanna Spyri (1880–1881). The original German story appeared in two volumes; the complete 23-chapter early English translation credited to Marian Edwardes (catalogued by Project Gutenberg as Marion Edwards), including its introduction and table of contents, comes from <a href="https://www.gutenberg.org/ebooks/1448" target="_blank" rel="noopener">Project Gutenberg #1448</a>. The <a href="https://commons.wikimedia.org/wiki/File:Spyri_Heidi_Cover_1887.jpg" target="_blank" rel="noopener">1887 eighth-edition cover</a> is historical, not the original 1880 first-edition binding. Separate original German volumes: <a href="https://www.gutenberg.org/ebooks/7500" target="_blank" rel="noopener">1880</a> and <a href="https://www.gutenberg.org/ebooks/7512" target="_blank" rel="noopener">1881</a> (read-only). See <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-heidi.md">source and edition notes</a>. Narration uses browser/device text-to-speech, not prerecorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><em>Heidi</em> by Johanna Spyri (1880–1881). The original German story appeared in two volumes; the complete 23-chapter early English translation credited to Marian Edwardes (catalogued by Project Gutenberg as Marion Edwards), including its introduction and table of contents, comes from <a href="https://www.gutenberg.org/ebooks/1448" target="_blank" rel="noopener">Project Gutenberg #1448</a>. The <a href="https://commons.wikimedia.org/wiki/File:Spyri_Heidi_Cover_1887.jpg" target="_blank" rel="noopener">1887 eighth-edition cover</a> is historical, not the original 1880 first-edition binding. Separate original German volumes: <a href="https://www.gutenberg.org/ebooks/7500" target="_blank" rel="noopener">1880</a> and <a href="https://www.gutenberg.org/ebooks/7512" target="_blank" rel="noopener">1881</a> (read-only). See <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-heidi.md">source and edition notes</a>. Narration uses browser/device text-to-speech, not prerecorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -185,7 +185,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

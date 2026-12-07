@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Verifying locally hosted Monroe narrative…</p>
  <div class="load hidden" id="loadbox"><strong>Historical narrative unavailable</strong><p>The book’s text must be hosted on Ophelia’s own website. Please refresh or return to the catalog.</p></div></aside>
 </div>
-<div class="source"><strong>Edition notice:</strong> This is <em>Monroe’s narrative only</em>, not a full transcription of his 1797 work. It is based on Stanislaus Murray Hamilton, ed., <em>The Writings of James Monroe</em>, Volume III (New York, G. P. Putnam’s Sons, 1898), which reprints Monroe’s account without the full collection of his original instructions, diplomatic correspondence, and authentic appendices. The <a href="https://digital-collections.princeton.edu/i/view-conduct-executive-foreign-affa/item/90037390-5cb5-415b-bddf-8e401211dd38" target="_blank" rel="noopener">complete original 1797 edition</a> is preserved at Princeton University Library. The reader is self-hosted, and its narration uses browser voices. The title-page image is a modern typographic reconstruction, not a historical scan.</div></div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><strong>Edition notice:</strong> This is <em>Monroe’s narrative only</em>, not a full transcription of his 1797 work. It is based on Stanislaus Murray Hamilton, ed., <em>The Writings of James Monroe</em>, Volume III (New York, G. P. Putnam’s Sons, 1898), which reprints Monroe’s account without the full collection of his original instructions, diplomatic correspondence, and authentic appendices. The <a href="https://digital-collections.princeton.edu/i/view-conduct-executive-foreign-affa/item/90037390-5cb5-415b-bddf-8e401211dd38" target="_blank" rel="noopener">complete original 1797 edition</a> is preserved at Princeton University Library. The reader is self-hosted, and its narration uses browser voices. The title-page image is a modern typographic reconstruction, not a historical scan.</div></div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -179,7 +179,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

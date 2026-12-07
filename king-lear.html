@@ -42,7 +42,7 @@
  <p class="status" id="message" role="status">Preparing all 26 scenes…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete play</strong><p>Refresh or <a href="https://www.gutenberg.org/ebooks/1532" target="_blank" rel="noopener">read the source at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source"><em>The Tragedy of King Lear</em> by William Shakespeare, composed c. 1605–1606, first printed in quarto in 1608. Our locally hosted literary transcription retains all five acts and twenty-six scenes from <a href="https://www.gutenberg.org/ebooks/1532" target="_blank" rel="noopener noreferrer">Project Gutenberg #1532</a> (updated 2017). Authentic historical cover: <a href="https://commons.wikimedia.org/wiki/File:King_lear_title_page.jpg" target="_blank" rel="noopener noreferrer">1608 first-quarto title page</a>. The cover illustrates first publication; the modern electronic text is not presented as a typographic facsimile of the quarto.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><em>The Tragedy of King Lear</em> by William Shakespeare, composed c. 1605–1606, first printed in quarto in 1608. Our locally hosted literary transcription retains all five acts and twenty-six scenes from <a href="https://www.gutenberg.org/ebooks/1532" target="_blank" rel="noopener noreferrer">Project Gutenberg #1532</a> (updated 2017). Authentic historical cover: <a href="https://commons.wikimedia.org/wiki/File:King_lear_title_page.jpg" target="_blank" rel="noopener noreferrer">1608 first-quarto title page</a>. The cover illustrates first publication; the modern electronic text is not presented as a typographic facsimile of the quarto.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -190,7 +190,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Preparing the two-volume collection…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to open this collection</strong><p>Please refresh the page, or read the original 1840 collection at the <a href="https://www.eapoe.org/works/editions/tga.htm" target="_blank" rel="noopener">Edgar Allan Poe Society</a>.</p></div></aside>
 </div>
-<div class="source"><strong>Editorial sources:</strong> The original <a href="https://www.eapoe.org/works/editions/tgavoli.htm" target="_blank" rel="noopener">1840 Volume I</a> and <a href="https://www.eapoe.org/works/editions/tgavolII.htm" target="_blank" rel="noopener">Volume II</a> contents, plus <a href="https://www.eapoe.org/works/misc/tgap.htm" target="_blank" rel="noopener">Poe’s original 1840 preface (read-only)</a>. All 25 tales are hosted here in their original 1840 order, sourced from the later public-domain <a href="https://www.gutenberg.org/ebooks/2147" target="_blank" rel="noopener">Raven Edition</a> (Gutenberg #2147–2151), which is <em>not</em> identical word-for-word to the 1840 edition. The appended Hans Pfaal notes also come from the later edition. The original 1840 title page is from <a href="https://commons.wikimedia.org/wiki/File:GrotesqueAndArabesque.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>. <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-tales-of-the-grotesque-and-arabesque.md">Detailed source notes</a>. Narration uses browser/device voices, not prerecorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><strong>Editorial sources:</strong> The original <a href="https://www.eapoe.org/works/editions/tgavoli.htm" target="_blank" rel="noopener">1840 Volume I</a> and <a href="https://www.eapoe.org/works/editions/tgavolII.htm" target="_blank" rel="noopener">Volume II</a> contents, plus <a href="https://www.eapoe.org/works/misc/tgap.htm" target="_blank" rel="noopener">Poe’s original 1840 preface (read-only)</a>. All 25 tales are hosted here in their original 1840 order, sourced from the later public-domain <a href="https://www.gutenberg.org/ebooks/2147" target="_blank" rel="noopener">Raven Edition</a> (Gutenberg #2147–2151), which is <em>not</em> identical word-for-word to the 1840 edition. The appended Hans Pfaal notes also come from the later edition. The original 1840 title page is from <a href="https://commons.wikimedia.org/wiki/File:GrotesqueAndArabesque.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>. <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-tales-of-the-grotesque-and-arabesque.md">Detailed source notes</a>. Narration uses browser/device voices, not prerecorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -191,7 +191,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

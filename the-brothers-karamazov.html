@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Preparing The Brothers Karamazov…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/28054" target="_blank" rel="noopener">read the novel at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source"><em>The Brothers Karamazov</em> (Fyodor Dostoevsky, serialized 1879–1880; first book edition 1880/1881). Complete public-domain English translation by <strong>Constance Garnett (1912)</strong>, sourced from <a href="https://www.gutenberg.org/ebooks/28054" target="_blank" rel="noopener">Project Gutenberg #28054</a>. Includes all 12 books in four parts, 96 chapters, three epilogue chapters, and original translator’s notes. The cover artwork is an <a href="https://commons.wikimedia.org/wiki/File:The_Brothers_Karamazov_first_edition_cover_page.JPG" target="_blank" rel="noopener">authentic 1881 Russian first-edition title page (volume II)</a> from Wikimedia Commons. <a href="brothers-karamazov-original-russian.html" lang="ru">Russian original, read-only</a>. See <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-the-brothers-karamazov.md">edition and image sources</a>. Spoken narration uses browser/device text-to-speech.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><em>The Brothers Karamazov</em> (Fyodor Dostoevsky, serialized 1879–1880; first book edition 1880/1881). Complete public-domain English translation by <strong>Constance Garnett (1912)</strong>, sourced from <a href="https://www.gutenberg.org/ebooks/28054" target="_blank" rel="noopener">Project Gutenberg #28054</a>. Includes all 12 books in four parts, 96 chapters, three epilogue chapters, and original translator’s notes. The cover artwork is an <a href="https://commons.wikimedia.org/wiki/File:The_Brothers_Karamazov_first_edition_cover_page.JPG" target="_blank" rel="noopener">authentic 1881 Russian first-edition title page (volume II)</a> from Wikimedia Commons. <a href="brothers-karamazov-original-russian.html" lang="ru">Russian original, read-only</a>. See <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-the-brothers-karamazov.md">edition and image sources</a>. Spoken narration uses browser/device text-to-speech.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -201,7 +201,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

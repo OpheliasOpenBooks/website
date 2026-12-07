@@ -51,7 +51,7 @@
 </div>
 <div class="source"><em>The Castle of Otranto</em>, Horace Walpole; first published in December 1764 (first-edition title page dated 1765). This fully hosted reader transcribes the complete five-chapter novel and surviving first-edition preface and sonnet from the <a href="https://www.gutenberg.org/ebooks/696" target="_blank" rel="noopener noreferrer">1901 Cassell edition, Project Gutenberg #696</a>, which includes Henry Morley’s introduction. The binding shown belongs to a 1791 copy and was photographed by the British Library (<a href="https://commons.wikimedia.org/wiki/File:The_Castle_of_Otranto,_a_Gothic_Story_-_Upper_cover_(Davis173).jpg" target="_blank" rel="noopener noreferrer">CC0 source</a>); it is not a cover from 1764. Read-aloud uses browser/device English voices, not prerecorded audio.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -199,7 +199,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

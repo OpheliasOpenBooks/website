@@ -49,7 +49,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete pamphlet</strong><p>This edition is hosted in our library. Refresh or consult <a href="https://www.gutenberg.org/ebooks/147" target="_blank" rel="noopener noreferrer">Project Gutenberg #147</a>.</p></div></aside>
 </div>
 <div class="source"><em>Common Sense</em> by Thomas Paine, first published January 1776. This complete English text is the expanded W. &amp; T. Bradford edition dated February 14, 1776, including the introduction, four main arguments, appendix and address to the Quakers, hosted locally from <a href="https://www.gutenberg.org/ebooks/147" target="_blank" rel="noopener noreferrer">Project Gutenberg #147</a>. The <a href="https://commons.wikimedia.org/wiki/File:Commonsense.jpg" target="_blank" rel="noopener noreferrer">1776 period title page</a> is public-domain historical artwork, but its exact printing is not verified as Bradford's. English narration uses device voices, not recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -189,7 +189,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

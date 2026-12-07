@@ -53,7 +53,7 @@
 </div>
 <div class="source"><em>Die Verwandlung</em> by Franz Kafka, first published 1915. The full English text is Ian Johnston’s October 2003 translation, explicitly placed in the <a href="https://www.kafka.org/translations/english/the-metamorphosis-transl-ian-johnston/" target="_blank" rel="noopener">public domain with attribution required</a>; source and translator are gratefully acknowledged. The <a href="die-verwandlung.html">complete original German text</a> is also available. Original wrapper design by Ottomar Starke (1915, wrapper dated 1916). <a href="https://commons.wikimedia.org/wiki/File:%EC%B9%B4%ED%94%84%EC%B9%B4%EC%9D%98%20%EC%86%8C%EC%84%A4%20-%EB%B3%80%EC%8B%A0-%EC%9D%98%20%EC%B4%88%ED%8C%90%EB%B3%B8%20%EC%B1%85%20%ED%91%9C%EC%A7%80.jpg" target="_blank" rel="noopener">Cover photograph © Franz Pushkin, CC BY-SA 4.0</a>, used unchanged with attribution. Narration uses browser/device voices rather than pre-recorded audio.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -199,7 +199,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

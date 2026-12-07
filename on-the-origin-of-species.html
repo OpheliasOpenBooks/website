@@ -44,7 +44,7 @@
  <p class="status" id="message" role="status">Preparing On the Origin of Species…</p>
  <div class="load hidden" id="loadbox"><strong>Unable to load Darwin’s book</strong><p>Please refresh the page, or <a href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener">read the first edition at Project Gutenberg</a>.</p></div></aside>
 </div>
-<div class="source"><em>On the Origin of Species</em> by Charles Darwin, London: John Murray, 1859, first edition. The local English text preserves the title matter, introduction, fourteen chapters, complete index and closing “THE END,” from <a href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener">Project Gutenberg #1228</a>. The opening image is the <a href="https://commons.wikimedia.org/wiki/File:Origin_of_Species.jpg" target="_blank" rel="noopener">authentic first-edition title pages</a>; Chapter 4 includes the <a href="https://commons.wikimedia.org/wiki/File:On_the_Origin_of_Species_diagram.PNG" target="_blank" rel="noopener">original 1859 divergence diagram</a>, both public domain. <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-on-the-origin-of-species.md">Edition and source notes</a>. Read-aloud uses browser/device speech, not prerecorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.14-pacing-number"></script>
+<div class="source"><em>On the Origin of Species</em> by Charles Darwin, London: John Murray, 1859, first edition. The local English text preserves the title matter, introduction, fourteen chapters, complete index and closing “THE END,” from <a href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener">Project Gutenberg #1228</a>. The opening image is the <a href="https://commons.wikimedia.org/wiki/File:Origin_of_Species.jpg" target="_blank" rel="noopener">authentic first-edition title pages</a>; Chapter 4 includes the <a href="https://commons.wikimedia.org/wiki/File:On_the_Origin_of_Species_diagram.PNG" target="_blank" rel="noopener">original 1859 divergence diagram</a>, both public domain. <a href="https://github.com/OpheliasOpenBooks/website/blob/main/SOURCES-on-the-origin-of-species.md">Edition and source notes</a>. Read-aloud uses browser/device speech, not prerecorded audio.</div></div></div><script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -187,7 +187,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

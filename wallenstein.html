@@ -50,7 +50,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All 24 reading parts are hosted in this library. Refresh, or see <a href="https://www.gutenberg.org/ebooks/6785" target="_blank" rel="noopener noreferrer">the first play’s source at Project Gutenberg</a>.</p></div></aside>
 </div>
 <div class="source"><em>Wallenstein</em>, by Friedrich Schiller, a dramatic trilogy about the Thirty Years’ War. All three full public-domain English translations are locally hosted: <a href="https://www.gutenberg.org/ebooks/6785" target="_blank" rel="noopener noreferrer">Wallenstein’s Camp</a> translated by James Churchill; <a href="https://www.gutenberg.org/ebooks/6786" target="_blank" rel="noopener noreferrer">The Piccolomini</a> and <a href="https://www.gutenberg.org/ebooks/6787" target="_blank" rel="noopener noreferrer">The Death of Wallenstein</a>, translated by Samuel Taylor Coleridge. Coleridge deliberately did not translate the introductory Camp; that play is supplied in Churchill’s independent translation so the complete dramatic trilogy is present. The <a href="wallenstein-original-deutsch.html" lang="de">original German trilogy</a> uses the public-domain texts from Gutenberg #6518, #6525 and #6549, read-only. The image is the genuine <a href="https://commons.wikimedia.org/wiki/File:Schiller_Wallenstein_1800.jpg" target="_blank" rel="noopener noreferrer">1800 first-edition title page</a>; the hosted texts are later public-domain transcriptions, not first-edition facsimiles. English audio uses device/browser voices, not recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -206,7 +206,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

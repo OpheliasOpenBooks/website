@@ -50,7 +50,7 @@
   <div class="load hidden" id="loadbox"><strong>Unable to load this part</strong><p>All fifteen reading parts are hosted in Ophelia’s library. Please refresh or consult <a href="https://www.gutenberg.org/ebooks/468" target="_blank" rel="noopener noreferrer">the public-domain English source at Project Gutenberg</a>.</p></div></aside>
 </div>
 <div class="source"><em>Manon Lescaut</em>, by Abbé Prévost, first published in French in 1731 as <em>Histoire du chevalier des Grieux et de Manon Lescaut</em>. The complete English-language reading and narrated edition follows the public-domain English transcription <a href="https://www.gutenberg.org/ebooks/468" target="_blank" rel="noopener noreferrer">Project Gutenberg #468</a>. Its translator is not identified in that source; do not assume it reproduces the original French edition’s precise divisions or spelling. The <a href="manon-lescaut-original-francais.html" lang="fr">complete French original (read-only)</a> is hosted separately from <a href="https://www.gutenberg.org/ebooks/17983" target="_blank" rel="noopener noreferrer">Gutenberg #17983</a>. The historical artwork is a scanned <a href="https://commons.wikimedia.org/wiki/File:Histoire_Du_Chevalier_des_Grieux_%26_de_Manon_Lescaut_1731.png" target="_blank" rel="noopener noreferrer">opening page of the 1731 edition</a> from the BnF, shared via Wikimedia Commons; it is not a newly fabricated cover. Narration uses browser/device voices, not recordings.</div></div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -204,7 +204,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

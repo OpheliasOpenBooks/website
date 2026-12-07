@@ -51,7 +51,7 @@
 </div>
 <div class="source"><em>The Vicar of Wakefield</em> (1766), Oliver Goldsmith. The complete English novel, including the author’s advertisement and all 32 chapters, is locally hosted using <a href="https://www.gutenberg.org/ebooks/2667" target="_blank" rel="noopener noreferrer">Project Gutenberg #2667</a>. The genuine 1890 cover comes from the <a href="https://commons.wikimedia.org/wiki/File:GOLDSMITH(1890)_The_Vicar_of_Wakefield_(15194410713).jpg" target="_blank" rel="noopener noreferrer">National Library of New Zealand’s Victorian publishers’ bookbindings collection (CC BY 2.0)</a>, not the first edition. English read-aloud uses device voices rather than recordings.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -198,7 +198,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

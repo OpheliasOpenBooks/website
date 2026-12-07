@@ -51,7 +51,7 @@
 </div>
 <div class="source">Complete novel <em>White Fang</em> by Jack London, first published 1906. Text transcribed from the 1915 Methuen edition, via <a href="https://www.gutenberg.org/ebooks/910" target="_blank" rel="noopener">Project Gutenberg</a>. The historical cover is an authentic <a href="https://commons.wikimedia.org/wiki/File:JackLondonwhitefang1.jpg" target="_blank" rel="noopener">Macmillan first-edition cover (1906)</a>, public domain in the United States. Narration uses browser/device voices; the printed text remains unchanged.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -197,7 +197,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;

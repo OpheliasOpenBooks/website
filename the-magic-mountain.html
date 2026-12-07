@@ -50,7 +50,7 @@
 </div>
 <div class="source"><em>The Magic Mountain</em> (original German title <em>Der Zauberberg</em>, 1924) by Thomas Mann. Complete English translation by H. T. Lowe-Porter (1927), including translator’s note and author’s foreword, from the public-domain <a href="https://standardebooks.org/ebooks/thomas-mann/the-magic-mountain/h-t-lowe-porter" target="_blank" rel="noopener">Standard Ebooks edition</a>. Original German first-edition text: <a href="https://www.gutenberg.org/ebooks/65661" target="_blank" rel="noopener">Volume I</a> and <a href="https://www.gutenberg.org/ebooks/65662" target="_blank" rel="noopener">Volume II</a>. Cover image: <a href="https://commons.wikimedia.org/wiki/File:1924_Der_Zauberberg_(2).jpg" target="_blank" rel="noopener">historical photograph of the original 1924 two-volume binding</a>. Narration uses browser/device voices.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.23-maam"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -196,7 +196,7 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=speechChunks(getText()).slice(startAt);
+ const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;
