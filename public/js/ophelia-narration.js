@@ -1,5 +1,5 @@
 /* Ophelia's Open Book — shared spoken-text preparation.
- * Version 1.4.30. Load before each reader's inline narration code.
+ * Version 1.4.31. Load before each reader's inline narration code.
  *
  * Normalize only the words sent to speech synthesis: the printed book,
  * headings, pagination, bookmarks and original manuscripts are unchanged.
@@ -392,7 +392,8 @@
     // "Ste." is also a common abbreviation for Suite, so avoid other contexts.
     text=text.replace(/\b(?:St|Ste)\.\s+(?=(?:George|Joseph|Mary|Peter)\b)/g,'Saint ');
     text=text.replace(/\b([A-Za-z]+(?:-[A-Za-z]+)*)['’]s\b/g,(whole,noun)=>{
-      if(contractionBases.has(noun.toLowerCase()))return whole;
+      // Preserve the approved possessives in Jane Eyre's modernized dialect.
+      if(contractionBases.has(noun.toLowerCase())||/^(?:people|servant)$/i.test(noun))return whole;
       return noun+(/(?:s|x|z|ch|sh)$/i.test(noun)?'es':'s');
     });
     // Dracula IX: "marked 'A' on rough diagram" refers to the map's
@@ -1158,6 +1159,11 @@
       return parts;
     });
   }
+  // Adapter for older prose readers: keep their existing text preparation,
+  // cursor and page callbacks, while grouping short sentences like Jane Eyre.
+  function flowingTextChunks(text,prepare=speechChunks){
+    return flowingProse([String(text??'')],prepare).map(part=>part.text);
+  }
   function flowingPauseAfter(part,next){
     if(part.pauseMs!=null)return part.pauseMs;
     if(!next)return 0;
@@ -1166,5 +1172,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.30',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.31',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
