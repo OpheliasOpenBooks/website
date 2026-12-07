@@ -38,6 +38,7 @@
  <button type="button" class="quiet" id="settings-toggle" aria-expanded="false" aria-controls="reader-options">Settings</button>
  <div id="reader-options" hidden>
   <label class="setting-label" for="page">Go to page</label><select id="page" aria-label="Choose reading page" disabled><option>—</option></select>
+  <label class="setting-label" for="voice">Narrator (device voice)</label><select id="voice"><option value="">Automatic English voice · prefers Sonia</option></select>
   <label class="setting-label" for="speed">Narration speed <output id="speedview">1×</output></label><input id="speed" type="range" min="0.5" max="2" value="1" step="0.05">
   <label class="setting-label" for="size">Text size <output id="sizeview">20 px</output></label><input id="size" type="range" min="16" max="28" value="20" step="1">
   <label class="check"><input id="dark" type="checkbox"> Evening theme</label>
@@ -49,7 +50,7 @@
 </div>
 <div class="source">The complete 1847 novel by Charlotte Brontë, including her preface and all 38 chapters. The locally hosted text is based on <a href="https://standardebooks.org/ebooks/charlotte-bronte/jane-eyre" target="_blank" rel="noopener">Standard Ebooks’ public-domain edition</a>. Historical pen-and-ink illustration by F. H. Townsend (1897), from <a href="https://www.gutenberg.org/ebooks/1260" target="_blank" rel="noopener">Project Gutenberg’s illustrated edition</a>. Narration uses the reader’s browser voices.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.30-jane-page617"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -104,7 +105,7 @@ function stop(){window.OpheliaNarration?.clearReading?.();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
 function getText(){return pages[state.page]?.paragraphs.join(' ')||'';}
-function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice&&/^en(?:-|$)/i.test(v.lang))||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
+function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice&&/^en(?:-|$)/i.test(v.lang))||window.OpheliaNarration?.preferredEnglishVoices?.(voiceList)?.[0]||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
 function speechChunks(text){
@@ -281,7 +282,11 @@ function setupBook(raw){
 function updateVoices(){
  if(!('speechSynthesis' in window))return;
  voiceList=speechSynthesis.getVoices();
+ const selected=state.voice;
+ $('voice').replaceChildren(new Option('Automatic English voice · prefers Sonia',''),...voiceList.filter(v=>/^en(?:[-_]|$)/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));
+ $('voice').value=selected;
 }
+$('voice').onchange=()=>{stop();state.voice=$('voice').value;save();};
 function applySettings(){$('speed').value=state.speed;$('speedview').value=state.speed+'×';$('size').value=state.size;$('sizeview').value=state.size+' px';$('dark').checked=state.night;$('autoturn').checked=state.autoTurn;document.body.classList.toggle('night',state.night);document.documentElement.style.setProperty('--text-size',state.size+'px');}
 ['prev','prev2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page-1)));
 ['next','next2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page+1)));
