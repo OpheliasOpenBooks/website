@@ -23,7 +23,7 @@ for(const file of html){
   issues.push(file+': no versioned shared narration module');
  if(!src.includes('pauseReading?.()')||!src.includes('resumeReading?.()')||!src.includes('clearReading?.()'))
   issues.push(file+': missing shared word-resume handlers');
- if(!knownExceptions.has(file)&&!/(?:OpheliaNarration|engine|e)\.speechChunks\(|OpheliaNarration\.flowingProse\(/.test(src))
+ if(!knownExceptions.has(file)&&!/(?:OpheliaNarration|engine|e)\.speechChunks\(|(?:OpheliaNarration|engine|e)\.flowingProse\([^;\n]*\.speechChunks\)/.test(src))
   issues.push(file+': missing shared grammatical sentence segmentation');
  if(!knownExceptions.has(file)&&!/(?:OpheliaNarration|engine|e)\.speakWithPauses\(/.test(src))
   issues.push(file+': missing shared sequential speech scheduler');
@@ -31,3 +31,12 @@ for(const file of html){
 assert.ok(active.length>=100,'Expected to audit at least 100 speaking books, found '+active.length);
 assert.deepEqual(issues,[],issues.join('\n'));
 console.log('Audited '+active.length+' speaking reader pages; shared pacing and resumable narration verified in source.');
+const refs=new Map(),legacy=[];
+for(const file of active){
+ const src=fs.readFileSync(path.join(root,file),'utf8');
+ const ref=src.match(/ophelia-narration\.js(?:\?v=([^"'\s<]+))?/);
+ const v=ref?.[1]||'unversioned';refs.set(v,(refs.get(v)||0)+1);
+ if(!/flowingProse|flowingTextChunks|flowingJaneChunks|adamBedeNarrationParts|franklinNarrationChunks/.test(src))legacy.push(file);
+}
+console.log('Narration cache references: '+JSON.stringify(Object.fromEntries(refs)));
+console.log('Readers relying on shared speechChunks batching rather than an explicit flowing adapter: '+legacy.length);
