@@ -305,6 +305,22 @@ function render(){if(!pages.length)return;const page=pages[state.page];
    const caption=document.createElement('figcaption');caption.textContent=scene.caption;caption.style.marginTop='8px';figure.append(img,caption);paragraphs[i].after(figure);
   }
  }
+ // Stave III: place each approved illustration after its corresponding passage.
+ if(page.section===2){
+  const paragraphs=Array.from($('prose').children);
+  const scenes=[
+   {match:p=>p.startsWith('Now, being prepared for almost anything'),src:'a-christmas-carol-stave-3-mysterious-light.webp',width:1774,height:887,alt:"Scrooge approaches a door through which a mysterious reddish light shines.",caption:"Scrooge investigates the mysterious light."},
+   {match:p=>p.startsWith('"I am the Ghost of Christmas Present,"'),src:'a-christmas-carol-stave-3-christmas-present.webp',width:1536,height:1024,alt:"The jovial Ghost of Christmas Present, wearing a green robe and holly wreath, welcomes Scrooge amid a magnificent Christmas feast.",caption:"The Ghost of Christmas Present welcomes Scrooge."},
+   {match:p=>p.startsWith('Such a bustle ensued that you might have thought a goose'),src:'a-christmas-carol-stave-3-cratchit-family.webp',width:1774,height:887,alt:"The Cratchit family gathers joyfully around their Christmas goose with Tiny Tim beside Bob, as Scrooge and the spirit look on.",caption:"Christmas dinner with the Cratchit family."}
+  ];
+  for(const scene of scenes){
+   const i=page.paragraphs.findIndex(scene.match);
+   if(i<0)continue;
+   const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+   const img=document.createElement('img');img.src='public/art/'+scene.src;img.alt=scene.alt;img.width=scene.width;img.height=scene.height;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+   const caption=document.createElement('figcaption');caption.textContent=scene.caption;caption.style.marginTop='8px';figure.append(img,caption);paragraphs[i].after(figure);
+  }
+ }
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
