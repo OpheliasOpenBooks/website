@@ -274,6 +274,21 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('stave-one-art').hidden=$('stave-one-art').dataset.unavailable==='true'||page.section!==0||state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');const re=/_([^_]+)_/g;let at=0,m;while((m=re.exec(p))){if(m.index>at)el.append(document.createTextNode(p.slice(at,m.index)));const em=document.createElement('em');em.textContent=m[1];el.append(em);at=re.lastIndex;}if(at<p.length)el.append(document.createTextNode(p.slice(at)));if(/^[IVXLCDM]+$/.test(p.trim()))el.classList.add('roman-section');return el}));
+ // Stave I: reveal illustrations only after the corresponding passage.
+ if(page.section===0){
+  const paragraphs=Array.from($('prose').children);
+  const scenes=[
+   {match:p=>p.startsWith("Marley's face. It was not in impenetrable shadow"),src:'a-christmas-carol-stave-1-door-knocker.webp',alt:"Scrooge recoils at the sight of Marley's face in his door knocker.",caption:"Marley's face appears in the door knocker."},
+   {match:p=>p.startsWith('The same face: the very same.'),src:'a-christmas-carol-stave-1-marley-ghost.webp',alt:"An artistic interpretation of Scrooge's encounter with the ghost of Jacob Marley, burdened with chains, cash-boxes and ledgers.",caption:"Jacob Marley appears, weighed down by the chains he forged in life."}
+  ];
+  for(const scene of scenes){
+   const i=page.paragraphs.findIndex(scene.match);
+   if(i<0)continue;
+   const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+   const img=document.createElement('img');img.src='public/art/'+scene.src;img.alt=scene.alt;img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+   const caption=document.createElement('figcaption');caption.textContent=scene.caption;caption.style.marginTop='8px';figure.append(img,caption);paragraphs[i].after(figure);
+  }
+ }
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
