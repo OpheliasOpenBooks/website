@@ -130,6 +130,8 @@ function speechChunks(text){
  text=text.replace(/\bLive, therefore\b/g,'Liv, therefore');
  // Speak mama with an open ah vowel, while preserving Baum’s printed spelling.
  text=text.replace(/\bmama\b/gi,w=>w[0]==='M'?'Mah-mah':'mah-mah');
+ // Mayrie is sobbing: avoid speaking the isolated consonants as letter names.
+ text=text.replace(/\bI--I--I wants a t--t--tat now!/g,'I, I, I wants a… tuh-tat now!');
  if(window.OpheliaNarration&&window.OpheliaNarration.speechChunks)return window.OpheliaNarration.speechChunks(text);
  const spokenText=window.OpheliaNarration ? window.OpheliaNarration.normalizeForSpeech(text) : text;
  const clean=spokenText.replace(/\*\s*/g,'').replace(/\s+/g,' ').trim();
