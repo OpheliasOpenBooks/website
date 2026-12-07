@@ -143,6 +143,8 @@ function speechChunks(text){
  text=text.replace(/\bI--I--I wants a t--t--tat now!/g,'I, I, I wants a… tuh-tat now!');
  // Pronoun I after 'part' must not be interpreted as a Roman numeral by the voice.
  text=text.replace(/\bFor my part I will allow to every deer\b/g,'For my part, eye will allow to every deer');
+ // Lamb's bleat: one continuous vowel, not individual letters.
+ text=text.replace(/\bbaa(?:[-–—]+a)+\b/gi,'bawww');
  if(window.OpheliaNarration&&window.OpheliaNarration.speechChunks)return window.OpheliaNarration.speechChunks(text);
  const spokenText=window.OpheliaNarration ? window.OpheliaNarration.normalizeForSpeech(text) : text;
  const clean=spokenText.replace(/\*\s*/g,'').replace(/\s+/g,' ').trim();
