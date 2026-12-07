@@ -21,7 +21,6 @@
 <div class="reading-layout">
 <main class="book" aria-label="A Christmas Carol reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>A Christmas Carol</h1><p class="byline">Charles Dickens · First published 19 December 1843 · Chapman &amp; Hall, London</p><p class="fine">All five staves · 1843 edition</p></div>
- <figure id="story-figure" hidden><img id="opening-art" src="public/art/a-christmas-carol-ophelia-cover.webp" alt="Marley’s ghostly face appears at Scrooge’s door, framed in gilt holly" width="760" height="1140" loading="eager"><figcaption>Original cover illustration for Ophelia’s Open Book</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing five staves…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Charles Dickens · 1843</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -272,7 +271,6 @@ function togglePlay(){
 function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.max(0,Math.min(p,pages.length-1));save();render();}
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
- $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');const re=/_([^_]+)_/g;let at=0,m;while((m=re.exec(p))){if(m.index>at)el.append(document.createTextNode(p.slice(at,m.index)));const em=document.createElement('em');em.textContent=m[1];el.append(em);at=re.lastIndex;}if(at<p.length)el.append(document.createTextNode(p.slice(at)));if(/^[IVXLCDM]+$/.test(p.trim()))el.classList.add('roman-section');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
