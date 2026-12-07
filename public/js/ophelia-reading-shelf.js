@@ -10,6 +10,8 @@ const MAX=300;
 const current=location.pathname.split('/').pop()||'index.html';
 const allowed=/^[a-z0-9-]+\.html$/;
 const fallback='public/art/historical-cover-fallback.svg';
+// Dedicated book covers must remain separate from landscape chapter artwork.
+const dedicatedCovers={'the-life-and-adventures-of-santa-claus.html':'public/art/santa-claus-1902-cover.jpg'};
 const $=id=>document.getElementById(id);
 function items(key){
  try{
@@ -64,7 +66,7 @@ function identify(){
  const image=document.querySelector('.book #opening-art,.book-heading + figure img,.book figure img,.reader .intro img');
  let cover=fallback;
  try{
-  const raw=image?.getAttribute('src')||document.querySelector('meta[property="og:image"]')?.content||'';
+  const raw=dedicatedCovers[current]||image?.getAttribute('src')||document.querySelector('meta[property="og:image"]')?.content||'';
   const candidates=artworkCandidates(raw,location.href);
   if(candidates.length)cover=candidates[0];
  }catch{}
@@ -133,7 +135,7 @@ function latestCover(path){
     if(!response.ok)return null;
     const doc=new DOMParser().parseFromString(await response.text(),'text/html');
     const image=doc.querySelector('.book #opening-art,.book-heading + figure img,.book figure img,.reader .intro img');
-    const raw=image?.getAttribute('src')||doc.querySelector('meta[property="og:image"]')?.content;
+    const raw=dedicatedCovers[path]||image?.getAttribute('src')||doc.querySelector('meta[property="og:image"]')?.content;
     return artworkCandidates(raw,pageUrl);
    }catch{return null;}
   })();
