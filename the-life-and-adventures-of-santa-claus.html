@@ -127,6 +127,8 @@ function speechChunks(text){
  text=text.replace(/\bEv['’]ry\b/gi,w=>w[0]==='E'?'Every':'every');
  // Here Live is the verb (short i, rhymes with give), not the adjective.
  text=text.replace(/\bLive, therefore\b/g,'Liv, therefore');
+ // Speak mama with an open ah vowel, while preserving Baum’s printed spelling.
+ text=text.replace(/\bmama\b/gi,w=>w[0]==='M'?'Mah-mah':'mah-mah');
  if(window.OpheliaNarration&&window.OpheliaNarration.speechChunks)return window.OpheliaNarration.speechChunks(text);
  const spokenText=window.OpheliaNarration ? window.OpheliaNarration.normalizeForSpeech(text) : text;
  const clean=spokenText.replace(/\*\s*/g,'').replace(/\s+/g,' ').trim();
