@@ -23,7 +23,7 @@ h1{text-align:center;font:normal clamp(30px,5vw,45px) Georgia,serif;margin:16px 
 <label for="page">Page</label><select id="page" disabled><option>Loading…</option></select>
 <button id="prev" disabled>← Previous</button><span id="pagecount" class="pagecount">Not yet loaded</span><button id="next" disabled>Next →</button>
 <button id="play" disabled>▶ Read aloud</button><button id="stop" disabled>■ Stop</button>
-<label for="speed">Speed</label><select id="speed"><option value=".85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
+<label for="voice">Narrator</label><select id="voice"><option value="">Automatic English voice · prefers Sonia</option></select><label for="speed">Speed</label><select id="speed"><option value=".85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
 <button id="night">Night mode</button>
 </div>
 <p role="status" class="status" id="status">Checking locally hosted source files…</p>
@@ -31,7 +31,7 @@ h1{text-align:center;font:normal clamp(30px,5vw,45px) Georgia,serif;margin:16px 
 <div class="controls"><button id="prev2" disabled>← Previous</button><button id="next2" disabled>Next →</button><a href="catalog.html">Back to Library</a></div>
 <p class="foot">This reader uses the complete nine-volume historical edition edited by Henry Augustine Washington. Source transcriptions: Project Gutenberg eBooks 45847, 50046, 52878, 53603, 53767, 55075, 56035, 56313, and 56578. A reader is enabled only after all nine locally stored files are validated.</p>
 </article></main>
-<script src="public/js/ophelia-narration.js?v=1.4.30"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
 (()=>{
 'use strict';
@@ -42,18 +42,27 @@ const texts={},pageSets={};
 let volume=1,page=0,active=false,position=0;
 function stored(){try{return JSON.parse(localStorage.getItem(storage)||'{}')}catch{return {}}}
 function save(){try{localStorage.setItem(storage,JSON.stringify({volume,page,night:document.body.classList.contains('night')}))}catch{}}
-let speechGeneration=0;
-function stop(){speechGeneration++;if('speechSynthesis'in window)speechSynthesis.cancel();active=false;$('play').textContent='▶ Read aloud'}
+let speechGeneration=0,paused=false;
+function stop(){speechGeneration++;window.OpheliaNarration?.clearReading?.();paused=false;if('speechSynthesis'in window)speechSynthesis.cancel();active=false;$('play').textContent='▶ Read aloud'}
 function paragraphs(t){return t.trim().split(/\n\s*\n/).map(x=>x.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean)}
 function paginate(t){const out=[];let current=[],words=0;for(const p of paragraphs(t)){const a=p.match(/\S+\s*/g)||[];if(current.length&&words+a.length>265){out.push(current);current=[];words=0}if(a.length>310){if(current.length){out.push(current);current=[];words=0}for(let i=0;i<a.length;i+=250)out.push([a.slice(i,i+250).join('').trim()])}else{current.push(p);words+=a.length}}if(current.length)out.push(current);return out}
 function pages(){return pageSets[volume]||[]}
 function show(){stop();position=0;const group=pages();const paras=group[page]||[];const nodes=paras.map(s=>{const p=document.createElement('p');p.textContent=s;if(/^(CHAPTER|CONTENTS|PREFACE|INTRODUCTION|AUTOBIOGRAPHY|LETTERS|VOLUME|INDEX)\b/i.test(s)&&s.length<110)p.className='heading';return p});$('prose').replaceChildren(...nodes);$('pagecount').textContent='Volume '+volume+' of 9 · Page '+(page+1)+' of '+group.length;$('page').replaceChildren(...group.map((_,i)=>new Option('Page '+(i+1),String(i))));$('page').value=String(page);$('volume').value=String(volume);for(const id of ['prev','prev2'])$(id).disabled=volume===1&&page===0;for(const id of ['next','next2'])$(id).disabled=volume===9&&page===group.length-1;save()}
 function open(n,p=0){stop();volume=n;if(!pageSets[n])pageSets[n]=paginate(texts[n]);page=Math.min(Math.max(0,p),pages().length-1);show();document.querySelector('.sheet').scrollIntoView({block:'start'})}
 function move(change){if(page+change<0&&volume>1)open(volume-1,999999);else if(page+change>=pages().length&&volume<9)open(volume+1,0);else open(volume,Math.min(pages().length-1,Math.max(0,page+change)))}
-function speak(){if(!('speechSynthesis'in window)){$('status').textContent='Speech narration is not supported by this browser.';return}stop();active=true;$('play').textContent='■ Stop reading';const paras=pages()[page]||[];const segments=paras.flatMap(x=>window.OpheliaNarration.speechChunks(x));const generation=speechGeneration;const next=()=>{if(!active||generation!==speechGeneration)return;if(position>=segments.length){stop();return}const u=new SpeechSynthesisUtterance(segments[position]);u.lang='en-US';u.rate=Number($('speed').value)||1;u.onend=()=>{if(generation!==speechGeneration)return;position++;setTimeout(next,window.OpheliaNarration.pauseAfter(u.text))};u.onerror=()=>{if(generation===speechGeneration)stop()};speechSynthesis.speak(u)};next()}
+function speak(){if(!('speechSynthesis' in window)){$('status').textContent='Narration is not supported by this browser.';return;}
+ if(active){if(paused){paused=false;if(!window.OpheliaNarration?.resumeReading?.())speechSynthesis.resume();$('play').textContent='Ⅱ Pause';}else{if(!window.OpheliaNarration?.pauseReading?.())speechSynthesis.pause();paused=true;$('play').textContent='▶ Resume';}return;}
+ stop();const engine=window.OpheliaNarration,paras=pages()[page]||[];const parts=engine.flowingProse(paras,engine.speechChunks);if(!parts.length)return;
+ active=true;paused=false;$('play').textContent='Ⅱ Pause';const generation=speechGeneration;let complete=0;
+ const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===$('voice').value);
+ const queue=parts.map((part,i)=>{const u=new SpeechSynthesisUtterance(part.text);u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;u.rate=Number($('speed').value)||1;u.__opheliaPauseMs=engine.flowingPauseAfter(part,parts[i+1]);u.onend=()=>{if(generation!==speechGeneration)return;if(++complete===parts.length){stop();position=0;}};u.onerror=()=>{if(generation===speechGeneration){stop();$('status').textContent='Narration stopped. Try another English voice.';}};return u;});
+ window.OpheliaNarration.speakWithPauses(speechSynthesis,queue,()=>generation===speechGeneration,()=>paused,{sectionAnnouncement:false});
+}
+function voices(){if(!('speechSynthesis' in window))return;const select=$('voice'),selected=select.value;select.replaceChildren(new Option('Automatic English voice · prefers Sonia',''),...speechSynthesis.getVoices().filter(v=>/^en(?:[-_]|$)/i.test(v.lang)).map(v=>new Option(v.name,v.voiceURI)));select.value=selected;}
+if('speechSynthesis' in window){voices();speechSynthesis.addEventListener('voiceschanged',voices);}
 $('prev').onclick=$('prev2').onclick=()=>move(-1);
 $('next').onclick=$('next2').onclick=()=>move(1);
-$('play').onclick=()=>active?stop():speak();$('stop').onclick=()=>{stop();position=0};
+$('play').onclick=speak;$('stop').onclick=()=>{stop();position=0};
 $('volume').onchange=()=>open(Number($('volume').value));$('page').onchange=()=>open(volume,Number($('page').value));
 $('night').onclick=()=>{document.body.classList.toggle('night');save()};window.addEventListener('pagehide',stop);
 (async()=>{try{

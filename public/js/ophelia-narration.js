@@ -692,7 +692,7 @@
   }
 
   function locateVisualWord(spokenWords,position){
-    const body=document.getElementById('prose')||document.getElementById('passage');
+    const body=document.getElementById('prose')||document.getElementById('passage')||document.getElementById('story');
     if(!body)return null;
     const title=document.getElementById('chaptername')||document.getElementById('read-chapter');
     const containers=[];
