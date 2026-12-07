@@ -34,6 +34,7 @@
  <figure id="claus-art" class="chapter-opening" hidden><img src="public/art/santa-claus-claus.webp" alt="Three smiling nymphs lean close as Queen Zurline gently holds the tiny fist of the baby asleep on Necile’s lap." width="1200" height="600" loading="lazy"><figcaption>In Necile’s bower, Queen Zurline takes the sleeping child’s hand.</figcaption></figure>
  <figure id="woodsman-art" class="chapter-opening" hidden><img src="public/art/santa-claus-the-master-woodsman.webp" alt="Young Claus crouches with raspberries in his palm, face to face with a red squirrel as Necile and two nymphs follow along the forest path." width="1200" height="600" loading="lazy"><figcaption>Claus gathers berries in the heart of Burzee.</figcaption></figure>
  <figure id="humanity-art" class="chapter-opening" hidden><img src="public/art/santa-claus-discovers-humanity.webp" alt="Young Claus places his hand on the great Ak’s ornate girdle in a sunlit forest clearing." width="1600" height="800" loading="lazy" onerror="this.closest('figure').dataset.unavailable='true';this.closest('figure').hidden=true"><figcaption>Claus prepares to journey with the great Ak.</figcaption></figure>
+ <figure id="leaves-forest-art" class="chapter-opening" hidden><img src="public/art/santa-claus-leaves-the-forest.webp" alt="Claus rises beside Necile as Queen Zurline holds the golden chalice and the Master Woodsman looks on." width="1728" height="864" loading="lazy" onerror="this.closest('figure').dataset.unavailable='true';this.closest('figure').hidden=true"><figcaption>Claus rises beside Necile before the assembled nymphs.</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">The Life and Adventures of Santa Claus · Complete text</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -280,6 +281,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('claus-art').hidden=page.sectionName!=='Claus'||pages[state.page-1]?.section===page.section;
  $('woodsman-art').hidden=page.sectionName!=='The Master Woodsman'||pages[state.page-1]?.section===page.section;
  $('humanity-art').hidden=$('humanity-art').dataset.unavailable==='true'||page.sectionName!=='Claus Discovers Humanity'||pages[state.page-1]?.section===page.section;
+ $('leaves-forest-art').hidden=$('leaves-forest-art').dataset.unavailable==='true'||page.sectionName!=='Claus Leaves the Forest'||pages[state.page-1]?.section===page.section;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
