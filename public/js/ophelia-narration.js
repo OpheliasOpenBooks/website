@@ -932,7 +932,7 @@
         if(timer!==null){clearTimeout(timer);timer=null;}
         current=null;stopHiss();try{synth.cancel();}catch{}
         pendingFinalEtc=null;index=w.index;offset=w.start;lastBoundary=offset;
-        session.updateWordControl?.(n);
+        session.updateWordControl?.(n);notifyWord();
         if(paused||isPaused()){markPausedWord(utterances,index,offset);return true;}
         clearPausedHighlight();try{synth.resume();}catch{}
         play();return true;
@@ -966,6 +966,15 @@
     };
     activeReading=session;
     showWordPosition(session,wordPositions);
+    if(Number.isInteger(options.startAtWord)&&options.startAtWord>0){
+      const start=wordPositions[Math.min(options.startAtWord,wordPositions.length-1)];
+      if(start){index=start.index;offset=start.start;lastBoundary=offset;session.updateWordControl?.(currentWord());}
+    }
+    function notifyWord(){
+      if(!options.onWordPosition||utterances[index]?.__opheliaChapterIntro)return;
+      const word=currentWord();
+      try{options.onWordPosition(word,locateVisualWord(wordPositions,word));}catch{}
+    }
     function play(){
       if(disposed||paused||!isCurrent()||index>=utterances.length)return;
       if(pendingFinalEtc){const event=pendingFinalEtc.event;pendingFinalEtc=null;complete(event,true);return;}
@@ -1021,12 +1030,12 @@
       if(/\?[”’"')\]]*\s*$/.test(spoken))
         u.pitch=Math.min(1.15,Math.max(1.11,u.pitch||1));
       // Preserve the original book's narration lifecycle and controls.
-      u.onstart=e=>{if(id!==serial||disposed)return;session.updateWordControl?.(currentWord());source.onstart?.(e);};
+      u.onstart=e=>{if(id!==serial||disposed)return;session.updateWordControl?.(currentWord());notifyWord();source.onstart?.(e);};
       u.onboundary=e=>{
         if(id!==serial||disposed||paused)return;
         if(typeof e?.charIndex==='number'&&e.charIndex>=0&&
           (!e.name||e.name==='word')){
-          lastBoundary=base+e.charIndex;session.updateWordControl?.(currentWord());
+          lastBoundary=base+e.charIndex;session.updateWordControl?.(currentWord());notifyWord();
         }
         source.onboundary?.(e);
       };
