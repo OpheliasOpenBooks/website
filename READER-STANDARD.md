@@ -1,6 +1,6 @@
 # Ophelia's Open Book — canonical reading-room standard
 
-**Approved reference:** `les-miserables.html` (the original *Les Misérables* reader).
+**Approved references:** `jane-eyre.html` for narration and reading controls; `les-miserables.html` for the existing library layout and original-language companion panel.
 
 This is the default specification for **all current narrated books and every future title**. Do not create a new layout or reader implementation without an explicit editorial request.
 
@@ -17,6 +17,8 @@ This is the default specification for **all current narrated books and every fut
 
 ## Intentional exceptions
 
+- `magazines.html` and `benjamin-franklins-childhood-library.html`: navigation/collection landing pages, not audiobook readers.
+
 - `the-forsyte-saga.html`, `outline-of-history.html`, `leatherstocking-tales.html`: series landing pages; their volume readers follow the book standard.
 - `king-james-bible-1611.html`: historical **read-only** edition; no invented audio control.
 - `pride-and-prejudice.html`: existing studio plus its actual reader, retained until separately migrated.
@@ -31,6 +33,10 @@ New titles should appear in the **catalog only**, including `catalogOnlyBooks` w
 ## Clean transcription presentation
 
 For every newly hosted edition, inspect the Project Gutenberg or transcription formatting before publication. Strip nonliterary inline formatting markers such as `#` for bold and raw underscore emphasis markers from the displayed reader (while preserving intended italics). Do not expose distribution boilerplate, scanner/transcription notes, publisher metadata or random transcription markup as story paragraphs. Keep the author's narrative wording and historical terminology intact. Make footnote markers silent in narration; keep scholarly source notes available without interrupting the main reader. Test the first rendered page for accidental markup and title-page clutter.
+
+## December 2026 narration policy
+
+Use the governing December 2026 section of `NARRATION_STANDARD.md`: Jane Eyre flowing prose, Sonia-first English narration, optional English narrator choices, shared word-position controls, and preserved per-book state. Do not revert approved book-specific changes. Keep editorial magazine page identities and silence visual-only material.
 
 ## Release checklist
 

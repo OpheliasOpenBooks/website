@@ -48,7 +48,7 @@
 </div>
 <div class="source">May 1852 · Editorial transcription, original pages 1–32. Some uncorrected scan errors remain. Narration uses your browser’s speech voices. <a href="https://archive.org/details/sim_englishwomans-domestic-magazine_1852-1862_1" target="_blank" rel="noopener">Original volume</a> · <a href="https://archive.org/details/sim_englishwomans-domestic-magazine_1852-1862_1/page/n32/mode/2up" target="_blank" rel="noopener">Next issue: June 1852 (original scan)</a> · <a href="https://jmsw.github.io/edm-index/" target="_blank" rel="noopener">Browse all issues, 1852–1879</a>.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.27-magazine"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script src="public/js/ophelia-magazine-reader.js?v=1.1"></script>
 <script>
 'use strict';
@@ -167,7 +167,7 @@ function magazineSpeechChunks(page){
  const chunks=[],group=[];
  const editorialNote=editorialCautionNotes[page.originalPage];
  if(editorialNote){chunks.push(editorialNote.title.replace(/^❧\s*/,'').replace(/\s*·\s*/g,': ')+'.',...speechChunks(editorialNote.body));}
- const flush=()=>{if(group.length){chunks.push(...speechChunks(getText({...page,paragraphs:group.splice(0)})));}};
+ const flush=()=>{if(group.length){const text=getText({...page,paragraphs:group.splice(0)});chunks.push(...(window.OpheliaNarration?.flowingTextChunks?.(text,speechChunks)||speechChunks(text)));}};
  for(const rawParagraph of page.paragraphs){const paragraph=page.originalPage===22?rawParagraph.replace(/^(?:I|II|III|IV|V)\.\n/,''):rawParagraph;
   if(paragraph.trim()==='The End.'||extractHeadings.has(paragraph.trim())){flush();chunks.push(paragraph.trim());}
   else group.push(paragraph);
@@ -258,7 +258,7 @@ function setupIssue(){pages=magazinePages();segments=pages;
  state.page=Math.max(0,Math.min(Number.isInteger(state.page)?state.page:0,pages.length-1));render();save();
  if(state.page!==17)note('The magazine is ready. Press Read aloud to begin.');
 }
-function updateVoices(){if(!('speechSynthesis' in window))return;voiceList=speechSynthesis.getVoices();$('voice').replaceChildren(new Option('Automatic English voice',''),...voiceList.filter(v=>/^en/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));$('voice').value=state.voice;}
+function updateVoices(){if(!('speechSynthesis' in window))return;voiceList=speechSynthesis.getVoices();$('voice').replaceChildren(new Option('Automatic English voice · prefers Sonia',''),...voiceList.filter(v=>/^en/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));$('voice').value=state.voice;}
 function applySettings(){$('speed').value=state.speed;$('speedview').value=state.speed+'×';$('size').value=state.size;$('sizeview').value=state.size+' px';$('dark').checked=state.night;$('autoturn').checked=state.autoTurn;document.body.classList.toggle('night',state.night);document.documentElement.style.setProperty('--text-size',state.size+'px');}
 ['prev','prev2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page-1)));
 ['next','next2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page+1)));

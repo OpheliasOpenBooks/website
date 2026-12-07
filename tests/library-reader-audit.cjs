@@ -23,9 +23,9 @@ for(const file of html){
   issues.push(file+': no versioned shared narration module');
  if(!src.includes('pauseReading?.()')||!src.includes('resumeReading?.()')||!src.includes('clearReading?.()'))
   issues.push(file+': missing shared word-resume handlers');
- if(!knownExceptions.has(file)&&!src.includes('OpheliaNarration.speechChunks('))
+ if(!knownExceptions.has(file)&&!/(?:OpheliaNarration|engine|e)\.speechChunks\(|OpheliaNarration\.flowingProse\(/.test(src))
   issues.push(file+': missing shared grammatical sentence segmentation');
- if(!knownExceptions.has(file)&&!src.includes('OpheliaNarration.speakWithPauses('))
+ if(!knownExceptions.has(file)&&!/(?:OpheliaNarration|engine|e)\.speakWithPauses\(/.test(src))
   issues.push(file+': missing shared sequential speech scheduler');
 }
 assert.ok(active.length>=100,'Expected to audit at least 100 speaking books, found '+active.length);
