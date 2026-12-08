@@ -263,6 +263,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
+ // First Quarter: Trotty listens to the bells, page 9.
+ const bellsSceneIndex=page.section===0?page.paragraphs.findIndex(p=>p.includes('that he was fain to take an extra trot or two, afterwards, to cure it.')):-1;
+ if(bellsSceneIndex>=0){
+  const anchor=$('prose').children[bellsSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-chimes-page-9-trotty-and-bells.webp';img.alt="Trotty Veck gazes open-mouthed toward the church bells on a cold winter day.";img.width=1448;img.height=1086;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Trotty gazes up at his beloved Chimes.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  // First Quarter: reveal the approved illustration after Toby guesses his dinner.
  const megSceneIndex=page.section===0?page.paragraphs.findIndex(p=>p.startsWith('Tripe it was; and Meg, in high joy')):-1;
  if(megSceneIndex>=0){
