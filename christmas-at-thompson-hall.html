@@ -261,7 +261,19 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
  $('poem-end').hidden=state.page!==pages.length-1;
- $('story-figure').hidden=state.page!==0;
+ const chapterArt={
+  0:{src:'public/art/christmas-at-thompson-hall-chapter-01.png',alt:'Mr. and Mrs. Brown arrive at the Grand Hôtel in snowy Paris on a December night, Victorian-style watercolor illustration'},
+  1:{src:'public/art/christmas-at-thompson-hall-chapter-02.png',alt:'Mrs. Brown quietly enters a dark hotel bedroom carrying a candle and a folded handkerchief, Victorian-style watercolor illustration'}
+ };
+ const firstChapterPage=state.page===0||pages[state.page-1].section!==page.section;
+ const art=firstChapterPage?chapterArt[page.section]:null;
+ const figure=$('story-figure');
+ figure.hidden=!art;
+ if(art){
+  const img=figure.querySelector('img');
+  if(img.getAttribute('src')!==art.src)img.setAttribute('src',art.src);
+  img.alt=art.alt;
+ }
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
