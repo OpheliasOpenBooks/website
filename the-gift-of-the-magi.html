@@ -293,6 +293,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-5-jim.webp';img.alt="In an Edwardian watercolor, Della with short auburn curls approaches Jim in his worn overcoat, as he looks at her with an unreadable expression.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
   const caption=document.createElement('figcaption');caption.textContent="Jim returns home and sees Della’s short curls.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
  }
+ // Page 6: Della receives the combs.
+ const combsSceneIndex=page.paragraphs.findIndex(p=>p.includes('My hair grows so fast, Jim!'));
+ if(combsSceneIndex>=0){
+  const anchor=$('prose').children[combsSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-6-combs.webp';img.alt="In an Edwardian watercolor, Della holds her jeweled tortoiseshell combs close to her heart, smiling through tears as Jim embraces her.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Della treasures Jim’s Christmas gift.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
