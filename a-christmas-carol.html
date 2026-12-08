@@ -360,7 +360,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const scenes=[
    {match:p=>p.startsWith('YES! and the bedpost was his own.'),src:'a-christmas-carol-stave-5-awakening.webp',alt:"Scrooge rejoices in his bedroom on Christmas morning, stretching out his arms in delight.",caption:"Scrooge awakens to a new beginning."},
    {match:p=>p.includes('Do you know whether they\'ve sold the prize Turkey'),src:'a-christmas-carol-stave-5-prize-turkey.webp',alt:"Scrooge calls down to a boy in the snowy street to purchase the prize turkey.",caption:"Scrooge orders the prize turkey for the Cratchits."},
-   {match:p=>p.includes('and therefore I am about to raise your salary!'),src:'a-christmas-carol-stave-5-generous-employer.webp',alt:"A smiling Scrooge surprises Bob Cratchit in the counting-house with his newfound generosity.",caption:"Scrooge surprises Bob Cratchit with a raise in salary."}
+   {match:p=>p.includes('and therefore I am about to raise your salary!'),src:'a-christmas-carol-stave-5-generous-employer-revised.webp',alt:"A rejuvenated, clean-shaven Scrooge in his finest Victorian clothes joyfully surprises the aging, gray-haired Bob Cratchit with a raise in salary.",caption:"Scrooge surprises Bob Cratchit with a raise in salary."}
   ];
   for(const scene of scenes){
    const i=page.paragraphs.findIndex(scene.match);
