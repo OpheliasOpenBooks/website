@@ -263,6 +263,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
+ // First Quarter: reveal the approved illustration after Toby guesses his dinner.
+ const megSceneIndex=page.section===0?page.paragraphs.findIndex(p=>p.startsWith('Tripe it was; and Meg, in high joy')):-1;
+ if(megSceneIndex>=0){
+  const anchor=$('prose').children[megSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-chimes-trotty-and-meg.webp';img.alt="Trotty Veck smiles as his dark-haired daughter Meg lifts the cloth from her basket of hot tripe outside the church.";img.width=1448;img.height=1086;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Meg surprises her father with a hot dinner.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
