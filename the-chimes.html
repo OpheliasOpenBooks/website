@@ -102,7 +102,7 @@ function getNarrationParagraphs(){
  const introduction=first?[heading+(/[.!?][”’"')\]]*$/.test(heading)?'':'.')]:[];
  const body=page.paragraphs;
  // Speech-only homophone: prevent the narrator spelling so’s as S O S.
- return introduction.concat(body).map(p=>p.replaceAll('my darling M-e-', 'my darling Me…').replaceAll('Live hard and temperately','Liv hard and temperately').replace(/\band so[’']s the Parliament\b/g,'and sews the Parliament').replace(/\bjust the lit-tle ti-ny cor-ner\b/g,'just the little tiny corner'));
+ return introduction.concat(body).map(p=>p.replaceAll('my darling M-e-', 'my darling Me…').replaceAll('Live hard and temperately','Liv hard and temperately').replaceAll('Live upon our daily','Liv upon our daily').replace(/\band so[’']s the Parliament\b/g,'and sews the Parliament').replace(/\bjust the lit-tle ti-ny cor-ner\b/g,'just the little tiny corner'));
 }
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
