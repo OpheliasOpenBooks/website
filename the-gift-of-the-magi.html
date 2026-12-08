@@ -301,6 +301,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-6-combs.webp';img.alt="In an Edwardian watercolor, Della holds her jeweled tortoiseshell combs close to her heart, smiling through tears as Jim embraces her.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
   const caption=document.createElement('figcaption');caption.textContent="Della treasures Jim’s Christmas gift.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
  }
+ // Page 7: Jim reveals his sacrifice.
+ const giftsSceneIndex=page.paragraphs.findIndex(p=>p.includes('I sold the watch to get the money to buy your combs.'));
+ if(giftsSceneIndex>=0){
+  const anchor=$('prose').children[giftsSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-7-gifts.webp';img.alt="In an Edwardian watercolor, Della offers Jim the platinum chain while he reclines on the couch with his hands behind his head, smiling lovingly. The jeweled combs rest nearby.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Jim and Della discover the true value of their Christmas gifts.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
