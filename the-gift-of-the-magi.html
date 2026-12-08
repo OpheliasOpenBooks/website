@@ -269,6 +269,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-2-della.webp';img.alt="Della lets down her long auburn hair before the pier-glass in her modest flat, in an Edwardian watercolor.";img.width=1448;img.height=1086;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
   const caption=document.createElement('figcaption');caption.textContent="Della lets her beautiful hair fall to its full length.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
  }
+ // Page 3: Madame Sofronie appraises Della's hair.
+ const sofronieSceneIndex=page.paragraphs.findIndex(p=>p.includes('said Madame, lifting the mass with a practised hand.'));
+ if(sofronieSceneIndex>=0){
+  const anchor=$('prose').children[sofronieSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-3-sofronie.webp';img.alt="In an Edwardian watercolor, Madame Sofronie lifts and appraises Della’s long auburn hair in her hair-goods shop.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Madame Sofronie offers Della twenty dollars for her hair.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
