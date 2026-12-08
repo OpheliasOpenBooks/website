@@ -270,6 +270,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const img=document.createElement('img');img.src='public/art/the-chimes-page-22-good-old-times.webp';img.alt="The red-faced gentleman in a blue coat lectures Trotty about the good old times, with Mr. Filer and Alderman Cute nearby and Meg and Richard in the background.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
   const caption=document.createElement('figcaption');caption.textContent="The red-faced gentleman extols the good old times.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
  }
+ // Second Quarter: opening illustration, page 31.
+ const secondQuarterSceneIndex=page.paragraphs.findIndex(p=>p.startsWith('It was a hard frost, that day.'));
+ if(secondQuarterSceneIndex>=0){
+  const anchor=$('prose').children[secondQuarterSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-chimes-second-quarter.webp';img.alt="Trotty Veck holds Alderman Cute’s sealed letter in a corner of his apron, standing in the wealthy district on a bright, frosty winter day.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Trotty carries Alderman Cute’s letter through the wealthy district.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  // First Quarter: Trotty listens to the bells, page 9.
