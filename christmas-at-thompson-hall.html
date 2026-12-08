@@ -99,7 +99,7 @@ function getNarrationParagraphs(){
  const label=page.sectionName;
  const heading=label.replace(/\s+/g,' ').trim();
  const introduction=first?[heading+(/[.!?][”’"')\]]*$/.test(heading)?'':'.')]:[];
- const body=page.paragraphs.map(text=>text.replace(/\b187-(?=\.)/g,'Eighteen, seventy something'));
+ const body=page.paragraphs.map(text=>text.replace(/\b187\s*[-–—−](?!\d)/g,'eighteen, seventy something'));
  return introduction.concat(body);
 }
 // This function is copied from the original Alice reader to preserve its exact
