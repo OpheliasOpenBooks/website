@@ -261,6 +261,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
+ // Page 2: Della lets down her hair.
+ const hairSceneIndex=page.paragraphs.findIndex(p=>p.includes('Rapidly she pulled down her hair and let it fall to its full length.'));
+ if(hairSceneIndex>=0){
+  const anchor=$('prose').children[hairSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-2-della.webp';img.alt="Della lets down her long auburn hair before the pier-glass in her modest flat, in an Edwardian watercolor.";img.width=1448;img.height=1086;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Della lets her beautiful hair fall to its full length.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
