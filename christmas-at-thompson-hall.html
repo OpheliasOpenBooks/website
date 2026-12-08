@@ -99,7 +99,8 @@ function getNarrationParagraphs(){
  const label=page.sectionName;
  const heading=label.replace(/\s+/g,' ').trim();
  const introduction=first?[heading+(/[.!?][”’"')\]]*$/.test(heading)?'':'.')]:[];
- const body=page.paragraphs.map(text=>text.replace(/\b187\s*[-–—−](?!\d)/g,'eighteen, seventy something'));
+ // Narration-only pronunciation cue; the printed text remains unchanged.
+ const body=page.paragraphs.map(text=>text.replace(/\b187\s*[-–—−](?!\d)/g,'eighteen, seventy something').replace(/\bagonizing(?=\s+effort\b)/gi,'ag-uh-nye-zing'));
  return introduction.concat(body);
 }
 // This function is copied from the original Alice reader to preserve its exact
