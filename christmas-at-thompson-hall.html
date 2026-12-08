@@ -168,7 +168,8 @@ function finishPage(token){
  note('Finished page '+(state.page+1)+'.');
  if(state.autoTurn&&state.page<pages.length-1){
   const advance=()=>{if(token!==speechToken)return;state.page++;save();render();startSpeech(0);};
-  if(pageEndPause)startTimer=setTimeout(advance,pageEndPause);else advance();
+  // Let the previous speech queue finish its cleanup before beginning the next page.
+  startTimer=setTimeout(advance,pageEndPause);
  }
  else if(state.page===pages.length-1)note('You have finished Christmas at Thompson Hall.');
 }
@@ -193,51 +194,80 @@ function startSpeech(startAt=speechResumeAt){
  const narrator=window.OpheliaNarration;
  const parts=narrator?.flowingProse?.(paragraphs,speechChunks)||speechChunks(paragraphs.join(' ')).map(text=>({text}));
  pageEndPause=parts.at(-1)?.pauseMs||0;
- const chunks=parts.slice(startAt);
- if(!chunks.length){note('There is no text to narrate on this page.');return;}
+ if(!parts.slice(startAt).length){note('There is no text to narrate on this page.');return;}
  const voices=startupVoices(synth);
+ const recoveryCounts=new Map();
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
- function attempt(index){
+ function attempt(index,from=startAt){
   if(index>=voices.length){
-   stop();note('No English voice responded. Check your device’s speech settings, then press Read aloud again.');return;
+   stop();speechResumeAt=from;note('No English voice responded. Press Read aloud to resume at the interrupted passage.');return;
   }
+  const chunks=parts.slice(from);
   const voice=voices[index],token=++speechToken;
   let started=false,completed=0;
   speaking=true;paused=false;
-  function retry(){
-   if(token!==speechToken||started)return;
-   if(paused){startTimer=setTimeout(retry,500);return;}
-   stop();
-   attempt(index+1);
-  }
-  function scheduleRetry(delay){
+  function watch(delay,action){
    clearTimeout(startTimer);
-   startTimer=setTimeout(retry,delay);
+   const check=()=>{
+    if(token!==speechToken||!speaking)return;
+    if(paused){startTimer=setTimeout(check,500);return;}
+    action();
+   };
+   startTimer=setTimeout(check,delay);
+  }
+  function retryStartup(){
+   if(token!==speechToken||started)return;
+   stop();attempt(index+1,from);
+  }
+  function recover(at){
+   if(token!==speechToken||!speaking)return;
+   const count=(recoveryCounts.get(at)||0)+1;
+   recoveryCounts.set(at,count);
+   stop();speechResumeAt=at;
+   if(count>2){note('Narration was interrupted by the device voice. Press Read aloud to resume at this passage.');return;}
+   note('Reconnecting narration…');
+   // Retry the interrupted batch first with the same voice; then try an alternate.
+   const nextIndex=count===1?index:(index+1<voices.length?index+1:0);
+   attempt(nextIndex,at);
   }
   speechQueue=chunks.map((part,i)=>{
    const u=new SpeechSynthesisUtterance(part.text);let ended=false;
+   const at=from+i;
    u.__opheliaPauseMs=narrator?.flowingPauseAfter?.(part,chunks[i+1]);
-   u.lang=voice?.lang||'en-US';if(voice)u.voice=voice;
+   u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.pitch=1;u.volume=1;
    u.onstart=()=>{
     if(token!==speechToken||!speaking)return;
-    started=true;lastWorkingVoice=voice?.voiceURI??null;utterance=u;speechCursor=startAt+i;
-    clearTimeout(startTimer);note('Reading page '+(state.page+1)+' of '+pages.length+'…');updatePlay();
+    started=true;lastWorkingVoice=voice?.voiceURI??null;utterance=u;speechCursor=at;
+    // Some voices emit no word-boundary events. Allow their full estimated duration.
+    const words=part.text.trim().split(/\s+/).length;
+    watch(Math.max(20000,Math.ceil(words*1000/Math.max(.5,state.speed))+8000),()=>recover(at));
+    note('Reading page '+(state.page+1)+' of '+pages.length+'…');updatePlay();
+   };
+   u.onboundary=()=>{
+    if(token!==speechToken||!speaking||ended)return;
+    // A voice that reports word boundaries should not go silent for this long.
+    watch(12000,()=>recover(at));
    };
    u.onend=()=>{
     if(token!==speechToken||!speaking||ended)return;
     ended=true;completed++;
     if(completed===chunks.length){clearTimeout(startTimer);pageSpeechDone=true;if(!paused)finishPage(token);}
+    else if(i+1<chunks.length){
+     speechCursor=at+1;
+     watch(8000,()=>recover(at+1));
+    }
    };
    u.onerror=e=>{
-    if(token!==speechToken)return;
-    if(!started&&e.error!=='not-allowed'){scheduleRetry(0);return;}
-    stop();note(e.error==='not-allowed'?'The browser blocked narration. Press Read aloud again to allow it.':'Narration stopped ('+(e.error||'speech error')+'). Press Read aloud to try again.');
+    if(token!==speechToken||!speaking)return;
+    if(e.error==='not-allowed'){stop();speechResumeAt=at;note('The browser blocked narration. Press Read aloud again to resume.');return;}
+    if(!started){watch(0,retryStartup);return;}
+    watch(0,()=>recover(at));
    };
    return u;
   });
   note(index?'Trying another English voice…':'Starting narration…');updatePlay();
-  scheduleRetry(2600);
+  watch(8000,retryStartup);
   try{
    if(synth.paused)synth.resume();
    if(window.OpheliaNarration?.speakWithPauses){
@@ -245,7 +275,7 @@ function startSpeech(startAt=speechResumeAt){
    }else{
     for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}
    }
-  }catch{scheduleRetry(0);}
+  }catch{watch(0,()=>started?recover(Math.max(from,speechCursor)):retryStartup());}
  }
  attempt(0);
 }
