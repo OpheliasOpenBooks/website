@@ -278,6 +278,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const img=document.createElement('img');img.src='public/art/the-chimes-second-quarter.webp';img.alt="Trotty Veck holds Alderman Cute’s sealed letter in a corner of his apron, standing in the wealthy district on a bright, frosty winter day.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
   const caption=document.createElement('figcaption');caption.textContent="Trotty carries Alderman Cute’s letter through the wealthy district.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
  }
+ // Second Quarter: Will Fern and Lilian, page 43.
+ const fernSceneIndex=page.paragraphs.findIndex(p=>p.includes('Then slowly winding one of her long tresses round and round his rough forefinger'));
+ if(fernSceneIndex>=0){
+  const anchor=$('prose').children[fernSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-chimes-page-43-will-fern-and-lilian.webp';img.alt="Will Fern gently winds a lock of Lilian’s hair around his finger as Trotty listens sympathetically in a shadowed Victorian alley.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Will Fern and little Lilian share a tender moment as Trotty listens.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  // First Quarter: Trotty listens to the bells, page 9.
