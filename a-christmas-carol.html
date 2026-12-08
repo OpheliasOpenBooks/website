@@ -342,6 +342,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const paragraphs=Array.from($('prose').children);
   const scenes=[
    {match:p=>p.startsWith('It was shrouded in a deep black garment'),src:'a-christmas-carol-stave-4-phantom-revised.webp',alt:"Scrooge recoils before a towering, shadowy Phantom in a dark, indistinct setting, its spectral hand extended from its black shroud.",caption:"The Ghost of Christmas Yet to Come."},
+   {match:p=>p.startsWith('"What has he done with his money?"'),src:'a-christmas-carol-stave-4-businessmen.webp',alt:"A group of Victorian businessmen discuss an unnamed man's death with indifference, including a stout man, a gentleman taking snuff and a red-faced man, while Scrooge listens beside the pointing Phantom.",caption:"Scrooge listens as the businessmen discuss a mysterious death."},
    {match:p=>p.includes('My little, little child!'),src:'a-christmas-carol-stave-4-cratchit-family-mourning.webp',alt:"The grieving Cratchit family gathers beside the fire, with Tiny Tim's empty chair and crutch; Scrooge and the silent spirit watch.",caption:"The Cratchit family mourns Tiny Tim."},
    {match:p=>p.startsWith('Scrooge crept towards it, trembling as he went'),src:'a-christmas-carol-stave-4-scrooges-grave.webp',alt:"Scrooge kneels in a wintry churchyard as the hooded spirit points towards the gravestone bearing his name.",caption:"Scrooge discovers his own name upon the gravestone."}
   ];
