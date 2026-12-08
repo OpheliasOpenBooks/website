@@ -286,6 +286,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const img=document.createElement('img');img.src='public/art/the-chimes-page-43-will-fern-and-lilian.webp';img.alt="Will Fern gently winds a lock of Lilian’s hair around his finger as Trotty listens sympathetically in a shadowed Victorian alley.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
   const caption=document.createElement('figcaption');caption.textContent="Will Fern and little Lilian share a tender moment as Trotty listens.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
  }
+ // Third Quarter: opening Goblin Sight, page 55.
+ const thirdQuarterSceneIndex=page.paragraphs.findIndex(p=>p.includes('he saw this Goblin Sight.'));
+ if(thirdQuarterSceneIndex>=0){
+  const anchor=$('prose').children[thirdQuarterSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-chimes-third-quarter.webp';img.alt="Trotty witnesses a dreamlike vision of enormous bells, shining light, wild spirits and swirling dark clouds in the church tower.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Trotty beholds the mysterious Goblin Sight.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  // First Quarter: Trotty listens to the bells, page 9.
