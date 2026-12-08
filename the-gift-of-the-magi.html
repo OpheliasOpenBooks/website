@@ -277,6 +277,14 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-3-sofronie.webp';img.alt="In an Edwardian watercolor, Madame Sofronie lifts and appraises Della’s long auburn hair in her hair-goods shop.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
   const caption=document.createElement('figcaption');caption.textContent="Madame Sofronie offers Della twenty dollars for her hair.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
  }
+ // Page 4: Della finds Jim's watch chain.
+ const chainSceneIndex=page.paragraphs.findIndex(p=>p.includes('It was a platinum fob chain simple and chaste in design'));
+ if(chainSceneIndex>=0){
+  const anchor=$('prose').children[chainSceneIndex];
+  const figure=document.createElement('figure');figure.style.cssText='margin:24px 0;text-align:center';
+  const img=document.createElement('img');img.src='public/art/the-gift-of-the-magi-page-4-watch-chain.webp';img.alt="Della, wearing her brown hat and jacket, admires a simple platinum watch chain at an Edwardian jeweler’s shop.";img.width=1536;img.height=1024;img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain';img.onerror=()=>{figure.hidden=true;};
+  const caption=document.createElement('figcaption');caption.textContent="Della finds the perfect watch chain for Jim.";caption.style.marginTop='8px';figure.append(img,caption);anchor.after(figure);
+ }
  $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
