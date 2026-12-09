@@ -43,6 +43,10 @@
 #prose .almanac-editorial-note{border:1px solid var(--gold);padding:1em;margin-top:1em;text-align:left;font-size:.8em;line-height:1.65}
 #prose .almanac-editorial-note h3{font:normal 1.15em Georgia,serif;color:var(--gold);margin:0 0 .7em}
 #prose .almanac-editorial-note p{margin-bottom:.8em}
+/* Chapter watercolors fill the illustration panel without cropping or distortion.
+   Preserve the smaller cover layout on the opening page. */
+#story-figure.chapter-watercolor img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto}
+#story-figure.chapter-watercolor figcaption,.night #story-figure.chapter-watercolor figcaption{color:#67563e}
 </style>
 </head>
 <body>
@@ -586,6 +590,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const firstChapterPage=state.page===0||pages[state.page-1].section!==page.section;
  const art=state.page===0?coverArt:firstChapterPage?chapterArt[page.section]:null;
  const figure=$('story-figure');
+ figure.classList.toggle('chapter-watercolor',!!art&&state.page!==0);
  figure.hidden=!art;
  if(art){
   const img=$('opening-art');
