@@ -575,6 +575,8 @@ function chapterAnnouncementForSpeech(){
    .replace(/\bthat['’]ns?\b/gi,m=>keepCase(m,'that way'))
    .replace(/\s+['’]ll\b/g,' will')
    .replace(/\s+['’]ve\b/g,' have');
+  // Dialect pronunciation fallback, after passage-specific replacements.
+  text=text.replace(/\bgells\b/gi,m=>keepCase(m,'girls'));
   return text;
  }
 
