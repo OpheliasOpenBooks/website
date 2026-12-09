@@ -387,6 +387,8 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 587: lead (the metal) rhymes with Ted; narration only.
+  text=text.replace(/(\bEvery\s+word\s+sank\s+like\s+)lead(?=\s+on\s+Hetty['’]s\s+spirits\b)/g,"$1led");
   // Page 583: dialogue with Hetty; narration only.
   text=text.replace(/He['’]s\s+pretty\s+nigh\s+six\s+foot,\s+I['’]ll\s+be\s+bound,\s+isna\s+he,\s+now\?/g,"He’s pretty nearly six feet tall, I’ll be bound, isn’t he, now?");
   text=text.replace(/Why,\s+the\s+sweetheart\s+as\s+you['’]ve\s+left\s+behind,\s+or\s+else\s+him\s+as\s+you['’]re\s+goin['’]\s+arter—which\s+is\s+it\?/g,"Why, the sweetheart you’ve left behind, or else the one you’re going after—which is it?");
