@@ -387,6 +387,8 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 536: dialogue; narration only.
+  text=text.replace(/Think\?\s+Why,\s+I\s+think\s+we\s+shall\s+have\s+the\s+fowl\s+stole\s+before\s+we\s+are\s+much\s+older,\s+wi['’]\s+that\s+gell\s+forgetting\s+to\s+lock\s+the\s+pens\s+up\s+o['’]\s+nights\.\s+What['’]s\s+the\s+matter\s+now,\s+Hetty\?\s+What\s+are\s+you\s+crying\s+at\?/g,"Think? Why, I think we shall have the fowl stolen before we are much older, with that girl forgetting to lock the pens up at night. What’s the matter now, Hetty? What are you crying about?");
   // Page 535: old Martin’s dialogue; narration only.
   text=text.replace(/Na-a-y(?=,["”]\s+said\s+old\s+Martin)/g,"Nay");
   text=text.replace(/But\s+the\s+wench\s+takes\s+arter\s+her\s+mother\.\s+I['’]d\s+hard\s+work\s+t['’]\s+hould\s+[_*]?her[_*]?\s+in,\s+an['’]\s+she\s+married\s+i['’]\s+spite\s+o['’]\s+me\s*—\s*a\s+feller\s+wi['’]\s+on['’]y\s+two\s+head\s+o['’]\s+stock\s+when\s+there\s+should\s+ha['’]\s+been\s+ten\s+on['’]s\s+farm\s*—\s*she\s+might\s+well\s+die\s+o['’]\s+th['’]\s+inflammation\s+afore\s+she\s+war\s+thirty\./g,"But the wench takes after her mother. I had hard work to hold her in, and she married in spite of me—a fellow with only two head of stock when there should have been ten on his farm—she might well die of the inflammation before she was thirty.");
