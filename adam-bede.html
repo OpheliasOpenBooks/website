@@ -387,6 +387,9 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 583: dialogue with Hetty; narration only.
+  text=text.replace(/He['’]s\s+pretty\s+nigh\s+six\s+foot,\s+I['’]ll\s+be\s+bound,\s+isna\s+he,\s+now\?/g,"He’s pretty nearly six feet tall, I’ll be bound, isn’t he, now?");
+  text=text.replace(/Why,\s+the\s+sweetheart\s+as\s+you['’]ve\s+left\s+behind,\s+or\s+else\s+him\s+as\s+you['’]re\s+goin['’]\s+arter—which\s+is\s+it\?/g,"Why, the sweetheart you’ve left behind, or else the one you’re going after—which is it?");
   // Page 571: Martin Poyser and his father; narration only.
   text=text.replace(/it['’]s\s+a\s+poor\s+tale\s+if\s+I\s+mun\s+leave\s+th['’]\s+ould\s+spot\s+an\s+be\s+buried\s+in\s+a\s+strange\s+parish\.\s+An['’]\s+you['’]ll\s+happen\s+ha['’]\s+double\s+rates\s+to\s+pay,/g,"it’s a poor tale if I must leave the old spot and be buried in a strange parish. And you’ll perhaps have double rates to pay,");
   text=text.replace(/Well,\s+thee\s+mustna\s+fret\s+beforehand,\s+father,["“”]\s+said\s+Martin\s+the\s+younger\.\s+["“”]Happen\s+the\s+captain\s+['’]ull\s+come\s+home\s+and\s+make\s+our\s+peace\s+wi['’]\s+th['’]\s+old\s+squire\.\s+I\s+build\s+upo['’]\s+that,\s+for\s+I\s+know\s+the\s+captain\s+['’]ll\s+see\s+folks\s+righted\s+if\s+he\s+can\./g,"Well, you mustn’t fret beforehand, father,” said Martin the younger. “Perhaps the captain will come home and make our peace with the old squire. I count upon that, for I know the captain will see folks righted if he can.");
