@@ -387,6 +387,12 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 569: the Poysers welcome the engagement; narration only.
+  text=text.replace(/What\s+objections\s+can\s+we\s+ha['’]\s+to\s+you,\s+lad\?\s+Never\s+mind\s+your\s+being\s+poorish\s+as\s+yet;\s+there['’]s\s+money\s+in\s+your\s+head-piece\s+as\s+there['’]s\s+money\s+i['’]\s+the\s+sown\s+field,\s+but\s+it\s+must\s+ha['’]\s+time\.\s+You['’]n\s+got\s+enough\s+to\s+begin\s+on,\s+and\s+we\s+can\s+do\s+a\s+deal\s+tow['’]rt\s+the\s+bit\s+o['’]\s+furniture\s+you['’]ll\s+want\.\s+Thee['’]st\s+got\s+feathers\s+and\s+linen\s+to\s+spare—plenty,\s+eh\?/g,"What objections can we have to you, lad? Never mind your being poorish as yet; there’s money in your head-piece just as there’s money in the sown field, but it must have time. You’ve got enough to begin on, and we can do a great deal towards the bit of furniture you’ll want. You’ve got feathers and linen to spare—plenty, eh?");
+  text=text.replace(/It\s+ud\s+be\s+a\s+poor\s+tale\s+if\s+I\s+hadna\s+feathers\s+and\s+linen,["“”]\s+she\s+said,\s+hoarsely,\s+["“”]when\s+I\s+never\s+sell\s+a\s+fowl\s+but\s+what['’]s\s+plucked,\s+and\s+the\s+wheel['’]s\s+a-going\s+every\s+day\s+o['’]\s+the\s+week\./g,"It would be a poor tale if I hadn’t feathers and linen,” she said, hoarsely, “when I never sell a fowl without plucking it, and the wheel’s going every day of the week.");
+  text=text.replace(/I['’]m\s+as\s+wishful\s+t['’]\s+have\s+you\s+settled\s+well\s+as\s+if\s+you\s+was\s+my\s+own\s+daughter;\s+and\s+so['’]s\s+your\s+aunt,\s+I['’]ll\s+be\s+bound,\s+for\s+she['’]s\s+done\s+by\s+you\s+this\s+seven\s+['’]ear,\s+Hetty,\s+as\s+if\s+you['’]d\s+been\s+her\s+own\./g,"I’m as eager to have you settled well as if you were my own daughter; and so is your aunt, I’ll be bound, for she’s looked after you these seven years, Hetty, as if you’d been her own.");
+  text=text.replace(/else\s+y['’]\s+arena\s+half\s+a\s+man\./g,"or else you aren’t half a man.");
+  text=text.replace(/putting\s+his\s+arm\s+round\s+Hetty\s+stooped\s+down\s+and\s+gently\s+kissed\s+her\s+lips\./g,"putting his arm round Hetty, stooped down and gently kissed her lips.");
   // Page 565: read the ordinal date naturally; narration only.
   text=text.replace(/\b2d(?=\s+of\s+November\b)/g,"second");
   // Page 553: the Poysers discuss leaving the farm; narration only.
