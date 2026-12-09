@@ -579,7 +579,20 @@ function renderFranklinVirtueChart(rows){
 }
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
- $('story-figure').hidden=state.page!==0;
+ const chapterArt={
+  1:{src:'public/art/autobiography-benjamin-franklin-chapter-01.png',alt:'Benjamin Franklin at age 65 writing his autobiography with a quill during his country retreat in Twyford, England, in 1771',caption:'Twyford, England, 1771 — Benjamin Franklin begins writing his autobiography to his son William. Original historical watercolor for Ophelia’s Open Book.'}
+ };
+ const coverArt={src:'public/art/benjamin-franklin-historical-cover.jpg',alt:'Period-inspired burgundy and gold cover of The Autobiography of Benjamin Franklin',caption:'New period-inspired cover for Ophelia’s Open Book; not an original historical binding.'};
+ const firstChapterPage=state.page===0||pages[state.page-1].section!==page.section;
+ const art=state.page===0?coverArt:firstChapterPage?chapterArt[page.section]:null;
+ const figure=$('story-figure');
+ figure.hidden=!art;
+ if(art){
+  const img=$('opening-art');
+  if(img.getAttribute('src')!==art.src)img.setAttribute('src',art.src);
+  img.alt=art.alt;
+  figure.querySelector('figcaption').textContent=art.caption;
+ }
  $('franklin-portrait').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{if(page.section===22&&p==='The Pennsylvania Gazette.'){const el=document.createElement('h2');el.className='gazette-masthead';el.textContent=p;return el;}if(page.section===22&&['Transcriptions of newspaper pages','Page 1 of The Pennsylvania Gazette','Number 40.','Containing the freshest Advices Foreign and Domestick.','From Thursday, September 25, to Thursday, October 2, 1729.'].includes(p)){const el=document.createElement('p');el.className='gazette-metadata';el.textContent=p;return el;}if(p===franklinProvisionsSource){const el=document.createElement('p');el.className='franklin-provisions-list';el.textContent=franklinProvisionsText.replace(/\. /g,'.\n');return el;}if(p===almanacNoteMarker)return renderAlmanacEditorialNote();if(p===almanacJunePoem||p===almanacJulyPoem){const el=document.createElement('p');el.className='almanac-verse';el.textContent=p;return el;}if(p===almanacJuneHeading||p===almanacJulyHeading){const el=document.createElement('h3');el.className='almanac-heading';el.textContent=p;return el;}if(p===almanacNoteIntro){const el=document.createElement('p');el.className='almanac-note-intro';el.textContent=p;return el;}if(p===franklinScheduleMarker)return renderFranklinSchedule();const chart=franklinVirtueChart(p);if(chart)return renderFranklinVirtueChart(chart);const el=document.createElement('p');el.textContent=p;if(page.section===22)el.classList.add('edition-document');if(p==='TEMPERANCE.')el.classList.add('virtue-heading');return el}));
