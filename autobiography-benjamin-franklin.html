@@ -622,6 +622,8 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   58:{src:'public/art/autobiography-benjamin-franklin-page-058.png',alt:'Eighteen-year-old Benjamin Franklin admiring Governor William Burnet’s extensive library in New York',caption:'New York, 1724 — Governor William Burnet welcomes Benjamin into his library, where they converse about books and authors. Original historical watercolor for Ophelia’s Open Book.'}
 ,
   63:{src:'public/art/autobiography-benjamin-franklin-page-063.png',alt:'Young Benjamin Franklin contemplating freshly fried cod aboard a sailing vessel off Block Island',caption:'Off Block Island, 1723 — Tempted by freshly fried cod, Benjamin reconsiders his vegetarian principles. Original historical watercolor for Ophelia’s Open Book.'}
+,
+  65:{src:'public/art/autobiography-benjamin-franklin-page-065.png',alt:'Long-bearded Samuel Keimer enjoying a roast pig while young Benjamin Franklin looks on in amusement',caption:'Philadelphia, 1724 — After three months of a vegetarian diet, Keimer gives in to temptation and eats the roast pig before his guests arrive. This imagined watercolor includes Benjamin as an observer. Original historical watercolor for Ophelia’s Open Book.'}
  };
  const art=state.page===0?coverArt:pageArt[state.page+1]||(firstChapterPage?chapterArt[page.section]:null);
  const figure=$('story-figure');
