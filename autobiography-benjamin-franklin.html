@@ -589,7 +589,8 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const coverArt={src:'public/art/benjamin-franklin-historical-cover.jpg',alt:'Period-inspired burgundy and gold cover of The Autobiography of Benjamin Franklin',caption:'New period-inspired cover for Ophelia’s Open Book; not an original historical binding.'};
  const firstChapterPage=state.page===0||pages[state.page-1].section!==page.section;
  const pageArt={
-  17:{src:'public/art/autobiography-benjamin-franklin-page-017.png',alt:'A Tudor-era family reads a concealed English Bible beneath a wooden stool while a child keeps watch at the door',caption:'England, 1553–1558 — Franklin recounts how his ancestors concealed their English Bible during Queen Mary’s reign. Original historical watercolor for Ophelia’s Open Book.'}
+  17:{src:'public/art/autobiography-benjamin-franklin-page-017.png',alt:'A Tudor-era family reads a concealed English Bible beneath a wooden stool while a child keeps watch at the door',caption:'England, 1553–1558 — Franklin recounts how his ancestors concealed their English Bible during Queen Mary’s reign. Original historical watercolor for Ophelia’s Open Book.'},
+  18:{src:'public/art/autobiography-benjamin-franklin-page-018.png',alt:'Young Benjamin Franklin and members of his large family gathered around the dinner table in colonial Boston',caption:'Colonial Boston, early eighteenth century — Franklin recalls his large family and the children gathered at his father’s table. Original historical watercolor for Ophelia’s Open Book.'}
  };
  const art=state.page===0?coverArt:pageArt[state.page+1]||(firstChapterPage?chapterArt[page.section]:null);
  const figure=$('story-figure');
