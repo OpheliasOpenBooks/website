@@ -11,7 +11,7 @@ const current=location.pathname.split('/').pop()||'index.html';
 const allowed=/^[a-z0-9-]+\.html$/;
 const fallback='public/art/historical-cover-fallback.svg';
 // Dedicated book covers must remain separate from landscape chapter artwork.
-const dedicatedCovers={'the-life-and-adventures-of-santa-claus.html':'public/art/santa-claus-1902-cover.jpg','a-christmas-carol.html':'public/art/a-christmas-carol-ophelia-cover.webp'};
+const dedicatedCovers={'bambi.html':'public/art/bambi-cover.png','the-life-and-adventures-of-santa-claus.html':'public/art/santa-claus-1902-cover.jpg','a-christmas-carol.html':'public/art/a-christmas-carol-ophelia-cover.webp'};
 const $=id=>document.getElementById(id);
 const isAliceReader=current==='reader.html'&&!!$('read-title')&&!!$('passage');
 function items(key){
