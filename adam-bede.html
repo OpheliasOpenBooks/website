@@ -387,6 +387,8 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 679: real rhymes with reel; narration only.
+  text=text.replace(/(\bessence\s+of\s+)real(?=\s+human\s+love\b)/gi,"$1reel");
   // Page 653: Martin Poyser and his father's grief; narration only.
   text=text.replace(/I['’]m\s+willing\s+to\s+pay\s+any\s+money\s+as\s+is\s+wanted\s+towards\s+trying\s+to\s+bring\s+her\s+off,/g,"I’m willing to pay any money that is wanted towards trying to bring her off,");
   text=text.replace(/but\s+I['’]ll\s+not\s+go\s+nigh\s+her,\s+nor\s+ever\s+see\s+her\s+again,\s+by\s+my\s+own\s+will\.\s+She['’]s\s+made\s+our\s+bread\s+bitter\s+to\s+us\s+for\s+all\s+our\s+lives\s+to\s+come,\s+an['’]\s+we\s+shall\s+ne['’]er\s+hold\s+up\s+our\s+heads\s+i['’]\s+this\s+parish\s+nor\s+i['’]\s+any\s+other\.\s+The\s+parson\s+talks\s+o['’]\s+folks\s+pitying\s+us:\s+it['’]s\s+poor\s+amends\s+pity\s+['’]ull\s+make\s+us\./g,"but I’ll not go near her, nor ever see her again, of my own free will. She’s made our bread bitter to us for all our lives to come, and we shall never hold up our heads in this parish nor in any other. The parson talks of folks pitying us: it’s poor amends pity will make us.");
