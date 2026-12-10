@@ -221,7 +221,8 @@ function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.m
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  const chapterArt={
-  1:{src:'public/art/huckleberry-finn-chapter-01.png',alt:'Huck Finn seated uneasily in the Widow Douglas’s parlor beside the Widow and Miss Watson',caption:'Huck sits uneasily in the Widow Douglas’s parlor while the Widow and Miss Watson try to civilize him.'}
+  1:{src:'public/art/huckleberry-finn-chapter-01.png',alt:'Huck Finn seated uneasily in the Widow Douglas’s parlor beside the Widow and Miss Watson',caption:'Huck sits uneasily in the Widow Douglas’s parlor while the Widow and Miss Watson try to civilize him.'},
+  2:{src:'public/art/huckleberry-finn-chapter-02.png',alt:'Huck and Tom crouching in the moonlit garden while Jim listens from the illuminated kitchen doorway',caption:'Huck and Tom hide among the garden bushes while Jim listens suspiciously from the kitchen doorway.'}
  };
  const firstInSection=state.page===0||pages[state.page-1].section!==page.section;
  const art=firstInSection?chapterArt[page.section]:null;
