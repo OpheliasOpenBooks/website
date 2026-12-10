@@ -387,6 +387,9 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 624: dialogue concerning Dinah; narration only.
+  text=text.replace(/Gone\s+along\s+wi['’]\s+her\?/g,"Gone along with her?");
+  text=text.replace(/Eh,\s+Dinah['’]s\s+gone\s+to\s+Leeds,\s+a\s+big\s+town\s+ye\s+may\s+ha['’]\s+heared\s+on,\s+where\s+there['’]s\s+a\s+many\s+o['’]\s+the\s+Lord['’]s\s+people\.\s+She['’]s\s+been\s+gone\s+sin['’]\s+Friday\s+was\s+a\s+fortnight:\s+they\s+sent\s+her\s+the\s+money\s+for\s+her\s+journey\./g,"Eh, Dinah’s gone to Leeds, a big town you may have heard of, where there are many of the Lord’s people. She’s been gone since a fortnight ago last Friday: they sent her the money for her journey.");
   // Page 615: modernize the man's dialect; narration only.
   text=text.replace(/Why\s+dooant\s+you\s+keep\s+where\s+there['’]s\s+a\s+finger-poasses\s+an['’]\s+folks\s+to\s+ax\s+the\s+way\s+on\?/g,"Why don’t you keep where there are signposts and folks to ask the way?");
   text=text.replace(/Anybody\s+['’]ud\s+think\s+you\s+was\s+a\s+wild\s+woman,\s+an['’]\s+look\s+at\s+yer\./g,"Anybody would think you were a wild woman, to look at you.");
