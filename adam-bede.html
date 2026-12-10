@@ -622,6 +622,8 @@ function chapterAnnouncementForSpeech(){
   text=text.replace(/\bgells\b/gi,m=>keepCase(m,'girls'));
   // Page 569: prevent the contraction so’s from being pronounced as SOS.
   text=text.replace(/\bso['’]s(?=\s+your\s+aunt\b)/gi,m=>keepCase(m,'so is'));
+  // Page 675: pronounce dialect creatur as creature; narration only.
+  text=text.replace(/\bcreatur\b/gi,m=>keepCase(m,'creature'));
   return text;
  }
 
