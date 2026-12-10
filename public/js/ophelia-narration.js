@@ -139,8 +139,16 @@
     return text.replace(/[ \t]{2,}/g,' ').replace(/[ \t]+(?=[,.!?;:])/g,'').trimEnd();
   }
 
+  // Alice (reader and studio): all ten occurrences of "tears" in the
+  // manuscript and the Chapter II title refer to crying, not ripping.
+  function aliceTearsForSpeech(text){
+    if(!/(?:^|\/)(?:reader|studio)\.html$/i.test(root.location?.pathname||'') ||
+       root.ALICE_BOOK?.title!=='Alice’s Adventures in Wonderland')return text;
+    return text.replace(/\btears\b/gi,word=>word[0]===word[0].toUpperCase()?'Teers':'teers');
+  }
+
   function normalizeForSpeech(value){
-    let text=removeFootnoteMarkersForSpeech(value);
+    let text=aliceTearsForSpeech(removeFootnoteMarkersForSpeech(value));
     // Expand plural military rank without changing the printed text.
     text=text.replace(/\bGens\./gi,'Generals');
     // Keep compound military ranks together in narration.
@@ -658,7 +666,7 @@
   }
   function comparableWord(value){
     const clean=String(value).toLowerCase().replace(/['’]/g,'').replace(/-/g,'');
-    const aliases={kuhntent:'content',mane:'main',di:'die',reed:'read',livz:'lives',meena:'mina',meenas:'minas',bough:'bow',party:'parti',tare:'tear',led:'lead',messers:'messrs',honorable:'hon',woond:'wound',woonds:'wounds',wahnlooking:'wanlooking',wahneyed:'waneyed',wined:'wind',
+    const aliases={kuhntent:'content',mane:'main',di:'die',reed:'read',livz:'lives',meena:'mina',meenas:'minas',bough:'bow',party:'parti',tare:'tear',teers:'tears',led:'lead',messers:'messrs',honorable:'hon',woond:'wound',woonds:'wounds',wahnlooking:'wanlooking',wahneyed:'waneyed',wined:'wind',
       wineds:'winds',mister:'mr',doctor:'dr',missus:'mrs',miz:'ms',
       one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',
       seven:'7',eight:'8',nine:'9',ten:'10'};
@@ -821,7 +829,7 @@
       return '';
     if(/(?:^|\/)(?:huckleberry-finn|autobiography-benjamin-franklin)\.html$/i.test(root.location?.pathname||''))
       return '';
-    return announcement;
+    return aliceTearsForSpeech(announcement);
   }
   // Shared word-position control. The slider uses the actual speech queue, so
   // moving it never changes the printed manuscript or page bookmark.
@@ -1181,5 +1189,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.31',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.32',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
