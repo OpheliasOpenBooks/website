@@ -10,6 +10,7 @@
 @media(max-width:1130px){.home{position:static;display:inline-block;margin:12px 0 0 20px}.shell{padding-top:10px}}@media(max-width:780px){.shell{padding:14px 12px 40px}.reading-layout{grid-template-columns:1fr}.reader-controls{grid-row:2;position:static;max-height:none}.content{padding:24px 19px}.book-heading{padding:22px 12px}.book-heading h1{font-size:29px}figure{margin:0 12px}.pagecount{margin:10px 0}#prose{font-size:var(--text-size,20px)}.footer-nav{padding:12px}}
 #story-figure{background:#f4edda;border-radius:3px;padding:8px}#story-figure img{max-height:520px;width:100%;object-fit:contain}#story-figure figcaption{margin:10px 0 2px}
 #story-figure img{width:100%;max-height:650px;object-fit:contain;background:#f3e9d6}#story-figure{background:#f3e9d6;padding:5px;border-radius:3px}
+#story-figure.chapter-watercolor img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto}
 </style>
 </head>
 <body>
@@ -219,7 +220,23 @@ function togglePlay(){
 function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.max(0,Math.min(p,pages.length-1));save();render();}
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
- $('story-figure').hidden=state.page!==0;
+ const chapterArt={
+  1:{src:'public/art/huckleberry-finn-chapter-01.png',alt:'Huck Finn seated uneasily in the Widow Douglas’s parlor beside the Widow and Miss Watson',caption:'Huck sits uneasily in the Widow Douglas’s parlor while the Widow and Miss Watson try to civilize him.'}
+ };
+ const firstInSection=state.page===0||pages[state.page-1].section!==page.section;
+ const art=firstInSection?chapterArt[page.section]:null;
+ const figure=$('story-figure'),image=$('opening-art');
+ figure.hidden=!art&&state.page!==0;
+ figure.classList.toggle('chapter-watercolor',!!art);
+ if(art){
+  if(image.getAttribute('src')!==art.src)image.src=art.src;
+  image.alt=art.alt;
+  figure.querySelector('figcaption').textContent=art.caption;
+ }else if(state.page===0){
+  image.src='public/art/huckleberry-finn-1885-inspired-cover.svg';
+  image.alt='Original Victorian-style deep-green cloth book cover for Adventures of Huckleberry Finn by Mark Twain, with gold lettering and an engraved riverbank scene showing Huck Finn in a straw hat';
+  figure.querySelector('figcaption').innerHTML='<em>Adventures of Huckleberry Finn</em> · Original historically inspired cover artwork for Ophelia’s Open Book, based on the style of 1885 editions.';
+ }
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
