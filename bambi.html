@@ -121,6 +121,8 @@ function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice&&/^en(?:-
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
 function speechChunks(text){
+ // Narration only: join the spelled-out deer cry into one natural sound.
+ text=String(text).replace(/\bb[-\u2010\u2011\u2012\u2013\u2014\u00ad]a[-\u2010\u2011\u2012\u2013\u2014\u00ad]o[-\u2010\u2011\u2012\u2013\u2014\u00ad]h\b/gi,m=>m.replace(/[-\u2010\u2011\u2012\u2013\u2014\u00ad]/g,''));
  if(window.OpheliaNarration&&window.OpheliaNarration.speechChunks)return window.OpheliaNarration.speechChunks(text);
  const spokenText=window.OpheliaNarration ? window.OpheliaNarration.normalizeForSpeech(text) : text;
  const clean=spokenText.replace(/\*\s*/g,'').replace(/\s+/g,' ').trim();
