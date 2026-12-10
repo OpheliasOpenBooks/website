@@ -13,6 +13,7 @@ const fallback='public/art/historical-cover-fallback.svg';
 // Dedicated book covers must remain separate from landscape chapter artwork.
 const dedicatedCovers={'the-life-and-adventures-of-santa-claus.html':'public/art/santa-claus-1902-cover.jpg','a-christmas-carol.html':'public/art/a-christmas-carol-ophelia-cover.webp'};
 const $=id=>document.getElementById(id);
+const isAliceReader=current==='reader.html'&&!!$('read-title')&&!!$('passage');
 function items(key){
  try{
   const list=JSON.parse(localStorage.getItem(key)||'[]');
@@ -61,23 +62,23 @@ function artworkCandidates(raw,base){
  }catch{return [];}
 }
 function identify(){
- const h=document.querySelector('.book-heading h1,main.book h1,.reader .intro h1');
+ const h=isAliceReader?$('read-title'):document.querySelector('.book-heading h1,main.book h1,.reader .intro h1');
  if(!h||!allowed.test(current))return null;
  const image=document.querySelector('.book #opening-art,.book-heading + figure img,.book figure img,.reader .intro img');
  let cover=fallback;
  try{
-  const raw=dedicatedCovers[current]||image?.getAttribute('src')||document.querySelector('meta[property="og:image"]')?.content||'';
+  const raw=dedicatedCovers[current]||(isAliceReader?'public/art/alice-01-01.png':null)||image?.getAttribute('src')||document.querySelector('meta[property="og:image"]')?.content||'';
   const candidates=artworkCandidates(raw,location.href);
   if(candidates.length)cover=candidates[0];
  }catch{}
  return {path:current,title:h.textContent.trim().slice(0,200),
-   byline:(document.querySelector('.book-heading .byline,.reader .intro strong')?.textContent||'').trim().slice(0,220),cover};
+   byline:((isAliceReader?$('read-author'):document.querySelector('.book-heading .byline,.reader .intro strong'))?.textContent||'').trim().slice(0,220),cover};
 }
 function pagePosition(){
- const picker=$('page');
+ const picker=isAliceReader?$('page-select'):$('page');
  if(picker&&picker.options.length>1&&!picker.disabled)
   return {page:Math.max(1,picker.selectedIndex+1),total:picker.options.length};
- const text=$('pagecount')?.textContent||'';
+ const text=(isAliceReader?$('navigation-page'):$('pagecount'))?.textContent||'';
  const match=text.match(/(?:Page\s*)?(\d+)\s*(?:of|\/)\s*(\d+)/i);
  return match?{page:+match[1],total:+match[2]}:{page:0,total:0};
 }
@@ -135,7 +136,7 @@ function latestCover(path){
     if(!response.ok)return null;
     const doc=new DOMParser().parseFromString(await response.text(),'text/html');
     const image=doc.querySelector('.book #opening-art,.book-heading + figure img,.book figure img,.reader .intro img');
-    const raw=dedicatedCovers[path]||image?.getAttribute('src')||doc.querySelector('meta[property="og:image"]')?.content;
+    const raw=dedicatedCovers[path]||(path==='reader.html'&&doc.getElementById('read-title')?'public/art/alice-01-01.png':null)||image?.getAttribute('src')||doc.querySelector('meta[property="og:image"]')?.content;
     return artworkCandidates(raw,pageUrl);
    }catch{return null;}
   })();
@@ -219,8 +220,8 @@ function initShelfPage(){
 }
 function initReader(){
  const book=identify();
- if(!book||!$('prose'))return;
- const parent=document.querySelector('.reader-controls,aside.controls,aside.panel');
+ if(!book||(!isAliceReader&&!$('prose')))return;
+ const parent=document.querySelector(isAliceReader?'.reader-layout .player':'.reader-controls,aside.controls,aside.panel');
  if(!parent||parent.querySelector('.ob-reading-ribbon-control'))return;
  const style=document.createElement('style');
  style.textContent='.ob-reading-ribbon-control{margin:15px 0;padding:13px 0;border-top:1px solid #d8d8c7;display:flex;flex-direction:column;gap:8px;text-align:center}.ob-reading-ribbon-control button{background:#f8f1df;color:#2a4538;border:1px solid #bba67e;border-radius:24px;min-height:40px;padding:8px 12px;font:13px Georgia,serif;cursor:pointer}.ob-reading-ribbon-control a{font:13px Georgia,serif;text-decoration:underline;text-underline-offset:3px}.ob-reading-ribbon-control small{font:12px/1.5 Georgia,serif;color:#697463}.night .ob-reading-ribbon-control button{background:#344b3b;color:#f8edcf}.night .ob-reading-ribbon-control small{color:#d2d9cc}';
@@ -229,7 +230,9 @@ function initReader(){
  const btn=document.createElement('button');btn.type='button';
  const msg=document.createElement('small');msg.setAttribute('aria-live','polite');msg.textContent='Following several stories? Keep a ribbon for each.';
  const a=document.createElement('a');a.href='my-bookshelf.html';a.textContent='Visit My Bookshelf ❦';
- div.append(btn,msg,a);parent.append(div);
+ div.append(btn,msg,a);
+ const bookmark=isAliceReader?parent.querySelector('.bookmark-controls'):null;
+ if(bookmark)bookmark.insertAdjacentElement('afterend',div);else parent.append(div);
  function updateButton(){
   const isReading=read().some(x=>x.path===book.path);
   btn.textContent=isReading?'✓ On your reading shelf':'♧ Keep on My Bookshelf';
@@ -254,9 +257,9 @@ function initReader(){
   updateButton();
  };
  const observer=new MutationObserver(update);
- for(const target of [$('pagecount'),$('progresslabel'),$('page')].filter(Boolean))
+ for(const target of [isAliceReader?$('navigation-page'):$('pagecount'),$('progresslabel'),isAliceReader?$('page-select'):$('page')].filter(Boolean))
   observer.observe(target,{attributes:true,childList:true,characterData:true,subtree:true});
- $('page')?.addEventListener('change',update);
+ (isAliceReader?$('page-select'):$('page'))?.addEventListener('change',update);
  document.addEventListener('ophelia-shelf-changed',updateButton);
  update();
 }
