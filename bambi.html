@@ -123,6 +123,8 @@ function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice&&/^en(?:-
 function speechChunks(text){
  // Narration only: join the spelled-out deer cry into one natural sound.
  text=String(text).replace(/\bb[-\u2010\u2011\u2012\u2013\u2014\u00ad]a[-\u2010\u2011\u2012\u2013\u2014\u00ad]o[-\u2010\u2011\u2012\u2013\u2014\u00ad]h\b/gi,m=>m.replace(/[-\u2010\u2011\u2012\u2013\u2014\u00ad]/g,''));
+ // Yellowbird call: pronounce two words, not separate letters.
+ text=text.replace(/\bdiu\s+diyu\b/gi,'Dew dee-yoo');
  if(window.OpheliaNarration&&window.OpheliaNarration.speechChunks)return window.OpheliaNarration.speechChunks(text);
  const spokenText=window.OpheliaNarration ? window.OpheliaNarration.normalizeForSpeech(text) : text;
  const clean=spokenText.replace(/\*\s*/g,'').replace(/\s+/g,' ').trim();
