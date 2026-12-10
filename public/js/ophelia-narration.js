@@ -1,5 +1,5 @@
 /* Ophelia's Open Book — shared spoken-text preparation.
- * Version 1.4.31. Load before each reader's inline narration code.
+ * Version 1.4.33. Load before each reader's inline narration code.
  *
  * Normalize only the words sent to speech synthesis: the printed book,
  * headings, pagination, bookmarks and original manuscripts are unchanged.
@@ -141,14 +141,34 @@
 
   // Alice (reader and studio): all ten occurrences of "tears" in the
   // manuscript and the Chapter II title refer to crying, not ripping.
-  function aliceTearsForSpeech(text){
+  // Alice: use Jane Eyre's context-specific, speech-only phonetic cues.
+  function aliceVocabularyForSpeech(text){
     if(!/(?:^|\/)(?:reader|studio)\.html$/i.test(root.location?.pathname||'') ||
        root.ALICE_BOOK?.title!=='Alice’s Adventures in Wonderland')return text;
-    return text.replace(/\btears\b/gi,word=>word[0]===word[0].toUpperCase()?'Teers':'teers');
+    const cue=(word,spoken)=>word[0]===word[0].toUpperCase()?spoken[0].toUpperCase()+spoken.slice(1):spoken;
+    // All ten occurrences and the chapter title mean crying.
+    text=text.replace(/\btears\b/gi,w=>cue(w,'teers'));
+    // The one use of content means satisfied.
+    text=text.replace(/\bcontent\b/gi,w=>cue(w,'kuhntent'));
+    text=text.replace(/\breal\b/gi,w=>cue(w,'reel'));
+    // Three present-tense verbs; "cost them their lives" is a plural noun.
+    text=text.replace(/\blives(?=\s+(?:there|a\s+(?:Hatter|March\s+Hare))\b)/gi,w=>cue(w,'livz'));
+    // Eleven verified uses of read: separate past actions from infinitives and commands.
+    text=text.replace(/\bread\b/gi,(w,at,all)=>{
+      const before=all.slice(Math.max(0,at-100),at);
+      const after=all.slice(at+w.length,at+w.length+80);
+      if(/\bused\s+to\s+$/i.test(before)||/^\s+(?:the\s+accusation|them)\b/i.test(after))
+        return cue(w,'reed');
+      if(/\b(?:had|I['’]ve(?:\s+so\s+often)?|and|Rabbit)\s+$/i.test(before))
+        return cue(w,'red');
+      return w;
+    });
+    // Jane Eyre's stop-and-dash cleanup also prevents spoken "dot".
+    return text.replace(/([.!?:;][”’"')\]]*)[\s\u2060]*[—–][\s\u2060]*/gu,'$1 ');
   }
 
   function normalizeForSpeech(value){
-    let text=aliceTearsForSpeech(removeFootnoteMarkersForSpeech(value));
+    let text=aliceVocabularyForSpeech(removeFootnoteMarkersForSpeech(value));
     // Expand plural military rank without changing the printed text.
     text=text.replace(/\bGens\./gi,'Generals');
     // Keep compound military ranks together in narration.
@@ -666,7 +686,7 @@
   }
   function comparableWord(value){
     const clean=String(value).toLowerCase().replace(/['’]/g,'').replace(/-/g,'');
-    const aliases={kuhntent:'content',mane:'main',di:'die',reed:'read',livz:'lives',meena:'mina',meenas:'minas',bough:'bow',party:'parti',tare:'tear',teers:'tears',led:'lead',messers:'messrs',honorable:'hon',woond:'wound',woonds:'wounds',wahnlooking:'wanlooking',wahneyed:'waneyed',wined:'wind',
+    const aliases={kuhntent:'content',mane:'main',di:'die',reed:'read',livz:'lives',meena:'mina',meenas:'minas',bough:'bow',party:'parti',tare:'tear',teers:'tears',reel:'real',led:'lead',messers:'messrs',honorable:'hon',woond:'wound',woonds:'wounds',wahnlooking:'wanlooking',wahneyed:'waneyed',wined:'wind',
       wineds:'winds',mister:'mr',doctor:'dr',missus:'mrs',miz:'ms',
       one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',
       seven:'7',eight:'8',nine:'9',ten:'10'};
@@ -829,7 +849,7 @@
       return '';
     if(/(?:^|\/)(?:huckleberry-finn|autobiography-benjamin-franklin)\.html$/i.test(root.location?.pathname||''))
       return '';
-    return aliceTearsForSpeech(announcement);
+    return aliceVocabularyForSpeech(announcement);
   }
   // Shared word-position control. The slider uses the actual speech queue, so
   // moving it never changes the printed manuscript or page bookmark.
@@ -1022,7 +1042,7 @@
       const tail=raw.slice(offset);
       const leading=tail.length-tail.trimStart().length;
       const start=offset+leading;
-      const spoken=raw===HISS_MARKER?'hiss':tail.trimStart().replace(/—\s*$/,'').trimEnd();
+      const spoken=raw===HISS_MARKER?'hiss':aliceVocabularyForSpeech(tail.trimStart().replace(/—\s*$/,'').trimEnd());
       if(!spoken){complete(null);return;}
       const id=++serial,base=start;
       const VoiceUtterance=root.SpeechSynthesisUtterance;
@@ -1189,5 +1209,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.32',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.33',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
