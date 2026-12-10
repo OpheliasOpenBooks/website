@@ -271,7 +271,19 @@ function togglePlay(){
 function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.max(0,Math.min(p,pages.length-1));save();render();}
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
- $('story-figure').hidden=state.page!==0;
+ const chapterArt={
+  0:{src:'public/art/bambi-page-001.png',alt:'Newborn Bambi, a spotted European roe deer fawn, resting beside his mother in a sheltered woodland thicket',caption:'Bambi and his mother in the hidden forest glade.'},
+  1:{src:'public/art/bambi-chapter-02.png',alt:'Young Bambi following his mother along a narrow woodland trail in early summer',caption:'Bambi follows his mother along a narrow forest path.'}
+ };
+ const firstInSection=state.page===0||pages[state.page-1].section!==page.section;
+ const art=firstInSection?chapterArt[page.section]:null;
+ const figure=$('story-figure'),image=$('opening-art');
+ figure.hidden=!art;
+ if(art){
+  if(image.getAttribute('src')!==art.src){image.onerror=()=>{figure.hidden=true;};image.src=art.src;}
+  image.alt=art.alt;
+  figure.querySelector('figcaption').textContent=art.caption;
+ }
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
