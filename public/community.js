@@ -13,7 +13,7 @@ function categories(book){try{return JSON.parse(book.categories);}catch{return [
 function tagPicker(){const friends=(data.friends||[]).filter(f=>f.status==='accepted');return friends.length?friends.map(f=>`<label><input type="checkbox" name="tag" value="${esc(f.id)}"> @${esc(f.handle)}</label>`).join(''):'<p class="hint">Add a friend to tag them in a post or comment.</p>';}
 function tagsHtml(tags){return tags?.length?'<div class="tags">With '+tags.map(t=>`<a href="${wallLink(t.id)}">@${esc(t.handle)}</a>`).join(', ')+'</div>':'';}
 function empty(title,note=''){return `<div class="empty"><div class="ornament">❧</div><p>${esc(title)}</p><p class="hint">${esc(note)}</p></div>`;}
-function cover(book){return book.id==='alice'?'<img class="book-cover" src="alice-riverbank.png" alt="Alice beside the river">':`<div class="book-cover plain-cover" aria-hidden="true">${esc(book.title.slice(0,1))}</div>`;}
+function cover(book){return book.id==='alice'?'<img class="book-cover" src="alice-riverbank.webp" alt="Alice beside the river">':`<div class="book-cover plain-cover" aria-hidden="true">${esc(book.title.slice(0,1))}</div>`;}
 function mini(book){return `<div class="book-mini">${cover(book)}<div><h3>${esc(book.title)}</h3><p>${esc(book.author)}</p><progress value="${Number(book.page)}" max="${Number(book.total)}" aria-label="Reading progress"></progress><p class="hint">Page ${Number(book.page)} of ${Number(book.total)}</p>${book.id==='alice'?`<a class="button" href="${readLink(book.page)}">Continue reading</a>`:''}${data.wall?.id===data.me?.id||page==='my-books'?` <button class="quiet" data-edit-book="${esc(book.id)}">Update progress</button>`:''}</div></div>`;}
 function render(){
  const banner=$('account-banner');

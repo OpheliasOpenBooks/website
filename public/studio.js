@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const bookData=window.ALICE_BOOK;
 const catalog=bookData.chapters.flatMap((chapter,ci)=>chapter.pages.map((page,pi)=>({...page,ci,pi,chapter:chapter.title,art:pi%2===0?`art/alice-${String(ci+1).padStart(2,'0')}-${String(pi+1).padStart(2,'0')}.png`:null})));
-catalog[0].art='alice-riverbank.png';
+catalog[0].art='alice-riverbank.webp';
 const defaults={title:bookData.title,author:bookData.author,direction:'An elegant, theatrical storyteller with a gentle British inflection. Warm and curious in the narration; quick and anxious for the White Rabbit. Expressive pauses and subtle character changes. Keep every word of the original text.',size:20,speed:1,theme:'paper',art:true,highlight:true,autoTurn:true,page:0,finished:false,cues:[],edits:{},alts:{},voice:''};
 const key='ophelia-alice-complete-v1';let state={...defaults};
 try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object')for(const k of Object.keys(defaults)){if(typeof saved[k]===typeof defaults[k]&&saved[k]!==null)state[k]=saved[k];}else{const old=JSON.parse(localStorage.getItem('ophelia-studio-v1')||'null');if(old)for(const k of ['size','speed','theme','art','highlight','autoTurn'])if(typeof old[k]===typeof defaults[k])state[k]=old[k];}}catch{}

@@ -221,11 +221,11 @@ function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.m
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  const chapterArt={
-  1:{src:'public/art/huckleberry-finn-chapter-01.png',alt:'Huck Finn seated uneasily in the Widow Douglas’s parlor beside the Widow and Miss Watson',caption:'Huck sits uneasily in the Widow Douglas’s parlor while the Widow and Miss Watson try to civilize him.'},
-  2:{src:'public/art/huckleberry-finn-chapter-02.png',alt:'Huck and Tom crouching in the moonlit garden while Jim listens from the illuminated kitchen doorway',caption:'Huck and Tom hide among the garden bushes while Jim listens suspiciously from the kitchen doorway.'},
-  3:{src:'public/art/huckleberry-finn-chapter-03.png',alt:'Widow Douglas gently cleaning Huck’s muddy jacket as Miss Watson sternly reprimands him',caption:'The kindly Widow Douglas cleans Huck’s dirty clothes while Miss Watson sternly reprimands him.'},
-  4:{src:'public/art/huckleberry-finn-chapter-04.png',alt:'Huck practicing arithmetic on a slate in a schoolhouse on a snowy winter morning',caption:'Huck struggles with his arithmetic lessons in the schoolhouse on a cold winter morning.'},
-  5:{src:'public/art/huckleberry-finn-chapter-05.png',alt:'Huck holding a candle in his bedroom and discovering his ragged father Pap seated beside the open window',caption:'Huck is startled to discover his ragged father, Pap, sitting in his bedroom.'}
+  1:{src:'public/art/huckleberry-finn-chapter-01.webp',alt:'Huck Finn seated uneasily in the Widow Douglas’s parlor beside the Widow and Miss Watson',caption:'Huck sits uneasily in the Widow Douglas’s parlor while the Widow and Miss Watson try to civilize him.'},
+  2:{src:'public/art/huckleberry-finn-chapter-02.webp',alt:'Huck and Tom crouching in the moonlit garden while Jim listens from the illuminated kitchen doorway',caption:'Huck and Tom hide among the garden bushes while Jim listens suspiciously from the kitchen doorway.'},
+  3:{src:'public/art/huckleberry-finn-chapter-03.webp',alt:'Widow Douglas gently cleaning Huck’s muddy jacket as Miss Watson sternly reprimands him',caption:'The kindly Widow Douglas cleans Huck’s dirty clothes while Miss Watson sternly reprimands him.'},
+  4:{src:'public/art/huckleberry-finn-chapter-04.webp',alt:'Huck practicing arithmetic on a slate in a schoolhouse on a snowy winter morning',caption:'Huck struggles with his arithmetic lessons in the schoolhouse on a cold winter morning.'},
+  5:{src:'public/art/huckleberry-finn-chapter-05.webp',alt:'Huck holding a candle in his bedroom and discovering his ragged father Pap seated beside the open window',caption:'Huck is startled to discover his ragged father, Pap, sitting in his bedroom.'}
  };
  const firstInSection=state.page===0||pages[state.page-1].section!==page.section;
  const art=firstInSection?chapterArt[page.section]:null;

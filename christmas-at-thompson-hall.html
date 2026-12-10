@@ -25,7 +25,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="Christmas at Thompson Hall reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Christmas at Thompson Hall</h1><p class="byline">Anthony Trollope · 1876</p><p class="edition-note">A late-night mistake in a Paris hotel threatens a couple’s plans for Christmas at an English country house.</p></div>
- <figure id="story-figure"><img src="public/art/christmas-at-thompson-hall-chapter-01.png" alt="Mr. and Mrs. Brown arrive at the Grand Hôtel in snowy Paris on a December night, Victorian-style watercolor illustration" loading="eager"></figure>
+ <figure id="story-figure"><img src="public/art/christmas-at-thompson-hall-chapter-01.webp" alt="Mr. and Mrs. Brown arrive at the Grand Hôtel in snowy Paris on a December night, Victorian-style watercolor illustration" loading="eager"></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Christmas at Thompson Hall · Complete text</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -293,11 +293,11 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
  $('poem-end').hidden=state.page!==pages.length-1;
  const chapterArt={
-  0:{src:'public/art/christmas-at-thompson-hall-chapter-01.png',alt:'Mr. and Mrs. Brown arrive at the Grand Hôtel in snowy Paris on a December night, Victorian-style watercolor illustration'},
-  1:{src:'public/art/christmas-at-thompson-hall-chapter-02.png',alt:'Mrs. Brown quietly enters a dark hotel bedroom carrying a candle and a folded handkerchief, Victorian-style watercolor illustration'},
-  2:{src:'public/art/christmas-at-thompson-hall-chapter-03.png',alt:'Mrs. Brown returns to find her husband shivering at a candlelit table beside a nearly extinguished fireplace, Victorian-style watercolor illustration'},
-  3:{src:'public/art/christmas-at-thompson-hall-chapter-04.png',alt:'An anxious Mrs. Brown watches the night porter appear with a soiled handkerchief while Mr. Brown arranges his scarves in the hotel lobby, Victorian-style watercolor illustration'},
-  4:{src:'public/art/christmas-at-thompson-hall-chapter-05.png',alt:'A servant leans into the carriage to ask for Mr. Jones while Mr. Jones approaches before the party leaves for Thompson Hall, Victorian-style watercolor illustration'}
+  0:{src:'public/art/christmas-at-thompson-hall-chapter-01.webp',alt:'Mr. and Mrs. Brown arrive at the Grand Hôtel in snowy Paris on a December night, Victorian-style watercolor illustration'},
+  1:{src:'public/art/christmas-at-thompson-hall-chapter-02.webp',alt:'Mrs. Brown quietly enters a dark hotel bedroom carrying a candle and a folded handkerchief, Victorian-style watercolor illustration'},
+  2:{src:'public/art/christmas-at-thompson-hall-chapter-03.webp',alt:'Mrs. Brown returns to find her husband shivering at a candlelit table beside a nearly extinguished fireplace, Victorian-style watercolor illustration'},
+  3:{src:'public/art/christmas-at-thompson-hall-chapter-04.webp',alt:'An anxious Mrs. Brown watches the night porter appear with a soiled handkerchief while Mr. Brown arranges his scarves in the hotel lobby, Victorian-style watercolor illustration'},
+  4:{src:'public/art/christmas-at-thompson-hall-chapter-05.webp',alt:'A servant leans into the carriage to ask for Mr. Jones while Mr. Jones approaches before the party leaves for Thompson Hall, Victorian-style watercolor illustration'}
  };
  const firstChapterPage=state.page===0||pages[state.page-1].section!==page.section;
  const art=firstChapterPage?chapterArt[page.section]:null;

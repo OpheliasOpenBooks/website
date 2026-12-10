@@ -1,5 +1,5 @@
 /* Ophelia's Open Book app shell; full books remain online-only by design. */
-const CACHE_NAME = 'ophelia-open-book-shell-2026-12-v9';
+const CACHE_NAME = 'ophelia-open-book-shell-2026-12-v9-webp-20261210';
 const SHELL = [
   './index.html',
   './catalog.html',

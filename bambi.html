@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Bambi · Felix Salten · Ophelia’s Open Book">
 <meta property="og:description" content="A young roe deer discovers friendship, beauty, fear and courage while growing up in the forest.">
-<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/bambi-cover.png">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/bambi-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--paper:#f8f5ed;--ink:#263e35;--green:#294b3e;--muted:#6c736b;--gold:#967039;--line:#dcded3;--white:#fffdf7}
@@ -26,7 +26,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="Bambi reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Bambi</h1><p class="byline">Felix Salten · First published 1923</p><p class="edition-note">Original German novel · 1923 · Complete 1928 English translation by Whittaker Chambers · 25 chapters.</p></div>
- <figure id="story-figure" class="chapter-watercolor" hidden><img id="opening-art" src="public/art/bambi-page-001.png" alt="Newborn Bambi, a spotted European roe deer fawn, resting beside his mother in a sheltered woodland thicket" loading="lazy" onerror="this.onerror=null;this.src='public/art/historical-cover-fallback.svg'"><figcaption>Bambi and his mother in the hidden forest glade.</figcaption></figure>
+ <figure id="story-figure" class="chapter-watercolor" hidden><img id="opening-art" src="public/art/bambi-page-001.webp" alt="Newborn Bambi, a spotted European roe deer fawn, resting beside his mother in a sheltered woodland thicket" loading="lazy" onerror="this.onerror=null;this.src='public/art/historical-cover-fallback.svg'"><figcaption>Bambi and his mother in the hidden forest glade.</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the complete novel…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Bambi · Complete 1923 edition</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -276,31 +276,31 @@ function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.m
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  const chapterArt={
-  0:{src:'public/art/bambi-page-001.png',alt:'Newborn Bambi, a spotted European roe deer fawn, resting beside his mother in a sheltered woodland thicket',caption:'Bambi and his mother in the hidden forest glade.'},
-  1:{src:'public/art/bambi-chapter-02.png',alt:'Young Bambi following his mother along a narrow woodland trail in early summer',caption:'Bambi follows his mother along a narrow forest path.'},
-  2:{src:'public/art/bambi-chapter-03.png',alt:'Young Bambi standing alert beside his resting mother in a sheltered woodland glade',caption:'Bambi awakens while his mother rests in their sheltered woodland glade.'},
-  3:{src:'public/art/bambi-chapter-04.png',alt:'Bambi and his mother encountering a brown hare in the evening meadow',caption:'Bambi and his mother meet the Hare in the evening meadow.'},
-  4:{src:'public/art/bambi-chapter-05.png',alt:'Bambi listening attentively to a pheasant partly concealed in the forest undergrowth',caption:'Bambi learns to recognize the gentle rustling of a pheasant in the undergrowth.'},
-  5:{src:'public/art/bambi-chapter-06.png',alt:'Young Bambi standing alone among trees and ferns in the twilight forest',caption:'Bambi wanders alone through the quiet forest at twilight.'},
-  6:{src:'public/art/bambi-chapter-07.png',alt:'Bambi beneath a great oak in a dewy sunrise meadow with a hare and pheasant nearby',caption:'Bambi walks beneath the great oak as the morning sun illuminates the dew-covered meadow.'},
-  7:{src:'public/art/bambi-chapter-08.png',alt:'Two autumn leaves clinging to the tip of a high oak branch overlooking the meadow',caption:'Two autumn leaves cling to the tip of a branch of the great oak overlooking the meadow.'},
-  8:{src:'public/art/bambi-chapter-09.png',alt:'Bambi looking across a frost-covered meadow at sunrise as mist rises beyond the autumn trees',caption:'Bambi gazes across the frost-covered meadow as the morning sun rises through the mist.'},
-  9:{src:'public/art/bambi-chapter-10.png',alt:'Bambi and his mother carefully stepping through deep snow and ice in a frozen woodland',caption:'Bambi and his mother struggle through the deep snow and frozen woodland as winter continues.'},
-  10:{src:'public/art/bambi-chapter-11.png',alt:'Young roe deer Bambi rubbing his newly grown antlers against a hazel bush in a spring woodland',caption:'With the arrival of spring, Bambi rubs his newly grown antlers against a hazel bush.'},
-  11:{src:'public/art/bambi-chapter-12.png',alt:'Bambi and Faline meeting face to face on a sunlit summer woodland path',caption:'Bambi unexpectedly reunites with Faline along a sunlit woodland path.'},
-  12:{src:'public/art/bambi-chapter-13.png',alt:'Bambi and Faline looking toward the old stag emerging from the bushes in a twilight forest clearing',caption:'Bambi and Faline encounter the old stag in a twilight forest clearing.'},
-  13:{src:'public/art/bambi-chapter-14.png',alt:'Bambi sleeping among juniper and leafy bushes in the summer woodland',caption:'Bambi sleeps in the shelter of the bushes during the scorching summer heat.'},
-  14:{src:'public/art/bambi-chapter-15.png',alt:'Bambi and Faline watching an unfamiliar deer grazing near a distant oak from the shelter of an oak thicket',caption:'Bambi and Faline peer from the oak thicket at an unfamiliar deer across the meadow.'},
-  15:{src:'public/art/bambi-chapter-16.png',alt:'Gobo addressing Bambi, Faline, a hare, pheasants, a squirrel, a magpie and a jay in a woodland clearing',caption:'Gobo recounts his extraordinary experiences to Bambi, Faline and the woodland animals gathered in a small clearing.'},
-  16:{src:'public/art/bambi-chapter-17.png',alt:'Marena approaching Gobo and his mother Aunt Ena, three roe deer in a sunlit woodland clearing',caption:'Marena returns to visit Gobo and his proud mother, Aunt Ena.'},
-  17:{src:'public/art/bambi-chapter-18.png',alt:'Bambi walking alone through a sunlit woodland at dawn, searching for the old stag',caption:'Bambi wanders alone along unfamiliar woodland trails at dawn, searching for the old stag.'},
-  18:{src:'public/art/bambi-chapter-19.png',alt:'Bambi watching from the shelter of the thicket while Gobo stands confidently in a sunny meadow',caption:'Bambi watches cautiously from the shelter of the thicket as Gobo stands confidently in the sunny meadow.'},
-  19:{src:'public/art/bambi-chapter-20.png',alt:'Bambi standing alone on the bank of a flowing woodland stream among reeds and willows',caption:'Bambi stands quietly beside the flowing stream, surrounded by reeds and willows.'},
-  20:{src:'public/art/bambi-chapter-21.png',alt:'Bambi standing beneath a great oak at dawn, looking over a mist-covered meadow',caption:'Bambi stands beneath the great oak, gazing across the mist-covered meadow at dawn.'},
-  21:{src:'public/art/bambi-chapter-22.png',alt:'Bambi looking up at a screech-owl perched on an oak branch in a moonlit autumn forest',caption:'Bambi looks up at the screech-owl among the autumn branches on a moonlit night.'},
-  22:{src:'public/art/bambi-chapter-23.png',alt:'Mature Bambi and the old stag sheltering beneath a fallen beech tree while a hound pursues a fox through the snow',caption:'Bambi and the old stag shelter beneath a fallen beech tree as a hound pursues a fox through the snowy forest.'},
-  23:{src:'public/art/bambi-chapter-24.png',alt:'Mature Bambi watching the aging Faline across a woodland hollow during a winter thaw',caption:'Bambi quietly watches the aging Faline across the hollow as the winter snow begins to melt.'},
-  24:{src:'public/art/bambi-chapter-25.png',alt:'Mature Bambi standing in a sunlit summer woodland glade',caption:'The aging Bambi stands in a secluded woodland glade as the golden summer sun rises.'}
+  0:{src:'public/art/bambi-page-001.webp',alt:'Newborn Bambi, a spotted European roe deer fawn, resting beside his mother in a sheltered woodland thicket',caption:'Bambi and his mother in the hidden forest glade.'},
+  1:{src:'public/art/bambi-chapter-02.webp',alt:'Young Bambi following his mother along a narrow woodland trail in early summer',caption:'Bambi follows his mother along a narrow forest path.'},
+  2:{src:'public/art/bambi-chapter-03.webp',alt:'Young Bambi standing alert beside his resting mother in a sheltered woodland glade',caption:'Bambi awakens while his mother rests in their sheltered woodland glade.'},
+  3:{src:'public/art/bambi-chapter-04.webp',alt:'Bambi and his mother encountering a brown hare in the evening meadow',caption:'Bambi and his mother meet the Hare in the evening meadow.'},
+  4:{src:'public/art/bambi-chapter-05.webp',alt:'Bambi listening attentively to a pheasant partly concealed in the forest undergrowth',caption:'Bambi learns to recognize the gentle rustling of a pheasant in the undergrowth.'},
+  5:{src:'public/art/bambi-chapter-06.webp',alt:'Young Bambi standing alone among trees and ferns in the twilight forest',caption:'Bambi wanders alone through the quiet forest at twilight.'},
+  6:{src:'public/art/bambi-chapter-07.webp',alt:'Bambi beneath a great oak in a dewy sunrise meadow with a hare and pheasant nearby',caption:'Bambi walks beneath the great oak as the morning sun illuminates the dew-covered meadow.'},
+  7:{src:'public/art/bambi-chapter-08.webp',alt:'Two autumn leaves clinging to the tip of a high oak branch overlooking the meadow',caption:'Two autumn leaves cling to the tip of a branch of the great oak overlooking the meadow.'},
+  8:{src:'public/art/bambi-chapter-09.webp',alt:'Bambi looking across a frost-covered meadow at sunrise as mist rises beyond the autumn trees',caption:'Bambi gazes across the frost-covered meadow as the morning sun rises through the mist.'},
+  9:{src:'public/art/bambi-chapter-10.webp',alt:'Bambi and his mother carefully stepping through deep snow and ice in a frozen woodland',caption:'Bambi and his mother struggle through the deep snow and frozen woodland as winter continues.'},
+  10:{src:'public/art/bambi-chapter-11.webp',alt:'Young roe deer Bambi rubbing his newly grown antlers against a hazel bush in a spring woodland',caption:'With the arrival of spring, Bambi rubs his newly grown antlers against a hazel bush.'},
+  11:{src:'public/art/bambi-chapter-12.webp',alt:'Bambi and Faline meeting face to face on a sunlit summer woodland path',caption:'Bambi unexpectedly reunites with Faline along a sunlit woodland path.'},
+  12:{src:'public/art/bambi-chapter-13.webp',alt:'Bambi and Faline looking toward the old stag emerging from the bushes in a twilight forest clearing',caption:'Bambi and Faline encounter the old stag in a twilight forest clearing.'},
+  13:{src:'public/art/bambi-chapter-14.webp',alt:'Bambi sleeping among juniper and leafy bushes in the summer woodland',caption:'Bambi sleeps in the shelter of the bushes during the scorching summer heat.'},
+  14:{src:'public/art/bambi-chapter-15.webp',alt:'Bambi and Faline watching an unfamiliar deer grazing near a distant oak from the shelter of an oak thicket',caption:'Bambi and Faline peer from the oak thicket at an unfamiliar deer across the meadow.'},
+  15:{src:'public/art/bambi-chapter-16.webp',alt:'Gobo addressing Bambi, Faline, a hare, pheasants, a squirrel, a magpie and a jay in a woodland clearing',caption:'Gobo recounts his extraordinary experiences to Bambi, Faline and the woodland animals gathered in a small clearing.'},
+  16:{src:'public/art/bambi-chapter-17.webp',alt:'Marena approaching Gobo and his mother Aunt Ena, three roe deer in a sunlit woodland clearing',caption:'Marena returns to visit Gobo and his proud mother, Aunt Ena.'},
+  17:{src:'public/art/bambi-chapter-18.webp',alt:'Bambi walking alone through a sunlit woodland at dawn, searching for the old stag',caption:'Bambi wanders alone along unfamiliar woodland trails at dawn, searching for the old stag.'},
+  18:{src:'public/art/bambi-chapter-19.webp',alt:'Bambi watching from the shelter of the thicket while Gobo stands confidently in a sunny meadow',caption:'Bambi watches cautiously from the shelter of the thicket as Gobo stands confidently in the sunny meadow.'},
+  19:{src:'public/art/bambi-chapter-20.webp',alt:'Bambi standing alone on the bank of a flowing woodland stream among reeds and willows',caption:'Bambi stands quietly beside the flowing stream, surrounded by reeds and willows.'},
+  20:{src:'public/art/bambi-chapter-21.webp',alt:'Bambi standing beneath a great oak at dawn, looking over a mist-covered meadow',caption:'Bambi stands beneath the great oak, gazing across the mist-covered meadow at dawn.'},
+  21:{src:'public/art/bambi-chapter-22.webp',alt:'Bambi looking up at a screech-owl perched on an oak branch in a moonlit autumn forest',caption:'Bambi looks up at the screech-owl among the autumn branches on a moonlit night.'},
+  22:{src:'public/art/bambi-chapter-23.webp',alt:'Mature Bambi and the old stag sheltering beneath a fallen beech tree while a hound pursues a fox through the snow',caption:'Bambi and the old stag shelter beneath a fallen beech tree as a hound pursues a fox through the snowy forest.'},
+  23:{src:'public/art/bambi-chapter-24.webp',alt:'Mature Bambi watching the aging Faline across a woodland hollow during a winter thaw',caption:'Bambi quietly watches the aging Faline across the hollow as the winter snow begins to melt.'},
+  24:{src:'public/art/bambi-chapter-25.webp',alt:'Mature Bambi standing in a sunlit summer woodland glade',caption:'The aging Bambi stands in a secluded woodland glade as the golden summer sun rises.'}
  };
  const firstInSection=state.page===0||pages[state.page-1].section!==page.section;
  const art=firstInSection?chapterArt[page.section]:null;
