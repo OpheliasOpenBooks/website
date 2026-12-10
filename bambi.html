@@ -40,7 +40,7 @@
  <button type="button" class="quiet" id="settings-toggle" aria-expanded="false" aria-controls="reader-options">Settings</button>
  <div id="reader-options" hidden>
   <label class="setting-label" for="page">Go to page</label><select id="page" aria-label="Choose reading page" disabled><option>—</option></select>
-  <label class="setting-label" for="voice">Narrator (device voice)</label><select id="voice"><option value="">Automatic English voice</option></select>
+  <label class="setting-label" for="voice">Narrator (device voice)</label><select id="voice"><option value="">Automatic English voice · prefers Sonia</option></select>
   <label class="setting-label" for="speed">Narration speed <output id="speedview">1×</output></label><input id="speed" type="range" min="0.5" max="2" value="1" step="0.05">
   <label class="setting-label" for="size">Text size <output id="sizeview">20 px</output></label><input id="size" type="range" min="16" max="28" value="20" step="1">
   <label class="check"><input id="dark" type="checkbox"> Evening theme</label>
@@ -116,14 +116,8 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
-function getText(){
- const pg=pages[state.page];
- if(!pg)return '';
- const firstInSection=state.page===0||pages[state.page-1].section!==pg.section;
- const text=pg.paragraphs.join(' ');
- return (firstInSection?pg.sectionName+'. ':'')+text;
-}
-function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
+function getText(){return pages[state.page]?.paragraphs.join(' ')||'';}
+function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice&&/^en(?:-|$)/i.test(v.lang))||window.OpheliaNarration?.preferredEnglishVoices?.(voiceList)?.[0]||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
 function speechChunks(text){
@@ -187,9 +181,47 @@ function finishPage(token){
  if(token!==speechToken)return;
  speaking=false;paused=false;pageSpeechDone=false;speechQueue=[];updatePlay();
  note('Finished page '+(state.page+1)+'.');
- if(state.autoTurn&&state.page<pages.length-1){state.page++;save();render();startSpeech(0);}
+ if(state.autoTurn&&state.page<pages.length-1){
+  const advance=()=>{if(token!==speechToken)return;state.page++;save();render();startSpeech(0);};
+  if(janePageEndPause)startTimer=setTimeout(advance,janePageEndPause);else advance();
+ }
  else if(state.page===pages.length-1)note('You have finished Bambi.');
 }
+// Keep consecutive same-language phrases together so the browser supplies
+// its own natural punctuation rhythm, without restarting at every clause.
+// Short batches stay safely below the shared engine's 340-character limit.
+function flowingJaneChunks(parts){
+ const result=[];
+ for(const part of parts){
+  const prev=result.at(-1);
+  if(prev&&prev.lang===part.lang&&!/[\uE000-\uF8FF]/.test(prev.text+part.text)&&prev.text.length+1+part.text.length<=300){
+   prev.text+=' '+part.text;
+  }else result.push({...part});
+ }
+ return result;
+}
+function janePauseAfter(part,next){
+ if(part.pauseMs!=null)return part.pauseMs;
+ if(!next)return 0;
+ const clean=part.text.trim().replace(/[”’"' )\]]+$/,'');
+ if(/[.!?]$/.test(clean))return 25;
+ if(/[;:—–,]$/.test(clean))return 15;
+ return 0;
+}
+// Preserve a brief breath where "etc." ends a sentence or paragraph.
+function janeNarrationChunks(paragraphs,prepare){
+ const boundary=/\b[eE][tT][cC]\.[”’"')\]]*(?=\s*$|\s+(?:[“‘"']\s*)?\p{Lu})/gu;
+ const marker='\uE221';
+ const source=paragraphs.map(p=>p.replace(boundary,m=>m+marker)).join(' ');
+ const sections=source.split(marker),out=[];
+ for(let i=0;i<sections.length;i++){
+  const parts=flowingJaneChunks(prepare(sections[i]));
+  if(i<sections.length-1&&parts.length)parts.at(-1).pauseMs=350;
+  out.push(...parts);
+ }
+ return out;
+}
+let janePageEndPause=0;
 function startSpeech(startAt=speechResumeAt){
  if(!soundOn){note('Sound is off. Select Sound on before starting narration.');return;}
  if(!pages.length)return;
@@ -198,17 +230,21 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
+ // Use Jane Eyre's English-only voice, punctuation and pace.
+ const allChunks=janeNarrationChunks(pages[state.page]?.paragraphs||[],text=>
+  speechChunks(text.replace(/\bMdlle\.(?=\s+\p{L})/giu,'Mademoiselle')).map(text=>({text,lang:'en'})));
+ janePageEndPause=allChunks.at(-1)?.pauseMs||0;
+ const chunks=allChunks.slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;
  let started=false,completed=0;
  const voice=pickVoice();
- // Queue all grammatical sentences for this page, as Alice does.
- speechQueue=chunks.map((t,i)=>{
-   const u=new SpeechSynthesisUtterance(t);let ended=false;
+ speechQueue=chunks.map((part,i)=>{
+   const u=new SpeechSynthesisUtterance(part.text);let ended=false;
+   u.__opheliaPauseMs=janePauseAfter(part,chunks[i+1]);
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
-   u.rate=state.speed;u.volume=1;
+   u.rate=state.speed;u.pitch=1;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
      started=true;utterance=u;speechCursor=startAt+i;clearTimeout(startTimer);
      note('Reading page '+(state.page+1)+' of '+pages.length+'…');updatePlay();};
@@ -216,13 +252,13 @@ function startSpeech(startAt=speechResumeAt){
      ended=true;completed++;
      if(completed===chunks.length){clearTimeout(startTimer);pageSpeechDone=true;if(!paused)finishPage(token);}
    };
-   u.onerror=e=>{if(token!==speechToken)return;stop();note('Narration stopped ('+(e.error||'speech error')+'). Choose another voice and try again.');};
+   u.onerror=e=>{if(token!==speechToken)return;stop();note('Narration stopped ('+(e.error||'speech error')+'). Press Read aloud to try again.');};
    return u;
  });
  note('Starting narration…');
  try{if(window.OpheliaNarration&&window.OpheliaNarration.speakWithPauses){window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused);}else{for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}}}
  catch{stop();note('Narration could not start in this browser.');return;}
- if(token===speechToken&&!started)startTimer=setTimeout(()=>{if(token===speechToken&&!started&&!paused){stop();note('No narration started. Choose another English voice in Settings.');}},10000);
+ if(token===speechToken&&!started)startTimer=setTimeout(()=>{if(token===speechToken&&!started&&!paused){stop();note('No narration started. Check that an English speech voice is available on your device, then try again.');}},10000);
  updatePlay();
 }
 function togglePlay(){
@@ -255,7 +291,13 @@ function setupBook(raw){
  state.page=Math.max(0,Math.min(state.page,pages.length-1));
  $('loadbox').classList.add('hidden');render();save();note('The complete book is ready. Press Read aloud to begin.');
 }
-function updateVoices(){if(!('speechSynthesis' in window))return;voiceList=speechSynthesis.getVoices();$('voice').replaceChildren(new Option('Automatic English voice',''),...voiceList.filter(v=>/^en/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));$('voice').value=state.voice;}
+function updateVoices(){
+ if(!('speechSynthesis' in window))return;
+ voiceList=speechSynthesis.getVoices();
+ const selected=state.voice;
+ $('voice').replaceChildren(new Option('Automatic English voice · prefers Sonia',''),...voiceList.filter(v=>/^en(?:[-_]|$)/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));
+ $('voice').value=selected;
+}
 function applySettings(){$('speed').value=state.speed;$('speedview').value=state.speed+'×';$('size').value=state.size;$('sizeview').value=state.size+' px';$('dark').checked=state.night;$('autoturn').checked=state.autoTurn;document.body.classList.toggle('night',state.night);document.documentElement.style.setProperty('--text-size',state.size+'px');}
 ['prev','prev2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page-1)));
 ['next','next2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page+1)));
