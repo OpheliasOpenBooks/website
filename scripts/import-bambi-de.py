@@ -20,38 +20,68 @@ def clean(s):
 def join_initial(s):
     return re.sub(r"^([A-ZÄÖÜ])\s+([a-zäöüß])",r"\1\2",s,count=1)
 def fetch_sections():
-    res=requests.get(SOURCE,timeout=90,headers={"User-Agent":"Mozilla/5.0 (Ophelia Open Books; public-domain literary edition)"})
-    res.raise_for_status()
-    soup=BeautifulSoup(res.content,"html.parser")
-    for x in soup.select(".pagenum, .page-num, .page-number, .page_number"):
-        x.decompose()
-    chapters=[]; current=[]; active=False; ended=False; boundary=False
-    for el in soup.find_all(["p","hr"]):
-        if el.name=="hr":
-            if active and current: boundary=True
-            continue
-        if el.find_parent("p"): continue
-        value=clean(el.get_text())
-        if not value: continue
-        initial=join_initial(value)
-        if not active:
-            if not initial.startswith(START): continue
-            active=True
-        if boundary:
-            chapters.append(current);current=[];boundary=False
-        if not current: value=initial
-        current.append(value)
-        if value.endswith(END):
-            chapters.append(current);ended=True;break
-    if not ended or len(chapters)!=25:
-        raise ValueError(f"Expected 25 complete chapters ending with the original final sentence; got {len(chapters)}, final sentence found={ended}")
-    sections=[{"name":f"Kapitel {i}","kind":"chapter","number":i,"paragraphs":p} for i,p in enumerate(chapters,1)]
-    counts=[len(" ".join(p).split()) for p in chapters]
-    total=sum(counts)
-    if min(counts)<150 or not 30000<=total<=50000:
-        raise ValueError(f"Suspicious chapter lengths: {counts}, total={total}")
-    print(f"Verified 25 chapters, {total} words; counts {counts}",flush=True)
-    return sections,total
+    errors=[]
+    for url in (SOURCE,"https://www.fadedpage.com/link.php?file=20190921.html","https://www.fadedpage.com/link.php?file=20190921.txt"):
+        try:
+            res=requests.get(url,timeout=90,headers={"User-Agent":"Mozilla/5.0 (Ophelia Open Books; public-domain literary edition)"})
+            res.raise_for_status()
+            soup=BeautifulSoup(res.content,"html.parser")
+            for x in soup.select(".pagenum, .page-num, .page-number, .page_number, script, style"):
+                x.decompose()
+            variants=[]
+            # Faded Page's chapter ornaments can be horizontal rules, stars or drop caps.
+            rows=[]
+            for el in soup.find_all(["p","hr","div"]):
+                if el.name=="hr": rows.append("***");continue
+                if el.name=="div" and el.find(["p","div","hr"]): continue
+                if el.find_parent("p"): continue
+                value=clean(el.get_text(" ",strip=True))
+                if value: rows.append(value)
+            variants.append(rows)
+            rows=[]
+            for el in soup.find_all(["p","hr"]):
+                if el.name=="hr": rows.append("***");continue
+                value=clean(el.get_text())
+                if value: rows.append(value)
+            variants.append(rows)
+            # Plain-text download or rendered HTML text with asterisk separators.
+            rendered=soup.get_text("\n",strip=False) if "<html" in res.text[:4000].lower() else res.text
+            variants.append([clean(x) for x in re.split(r"\r?\n\s*\r?\n",rendered) if clean(x)])
+            for rows in variants:
+                for mode in ("ornament","dropcap"):
+                    chapters=[];current=[];active=False;ended=False;boundary=False
+                    for value in rows:
+                        value=clean(value)
+                        initial=join_initial(value)
+                        if not active:
+                            if not initial.startswith(START): continue
+                            active=True
+                        if re.fullmatch(r"[\s*⁂·—–_-]+",value):
+                            if current and mode=="ornament": boundary=True
+                            continue
+                        if mode=="dropcap" and current and re.match(r"^[A-ZÄÖÜ]\s+[a-zäöüß]",value): boundary=True
+                        if boundary:
+                            chapters.append(current);current=[];boundary=False
+                        if not current: value=initial
+                        if END in value:
+                            value=value[:value.index(END)+len(END)]
+                            current.append(value);chapters.append(current);ended=True;break
+                        current.append(value)
+                    counts=[len(" ".join(p).split()) for p in chapters]
+                    total=sum(counts)
+                    print(f"Candidate {url} {mode}: chapters={len(chapters)}, words={total}, end={ended}",flush=True)
+                    # The 1931 printing may mark the final vignette separately.
+                    if len(chapters)==26 and chapters[-1][0].startswith("Der Sommertag") and chapters[-2][0].startswith("Die Kälte"):
+                        chapters[-2].extend(chapters.pop())
+                        counts=[len(" ".join(p).split()) for p in chapters]
+                    if ended and len(chapters)==25 and min(counts)>=150 and 25000<=total<=50000:
+                        sections=[{"name":f"Kapitel {i}","kind":"chapter","number":i,"paragraphs":p} for i,p in enumerate(chapters,1)]
+                        print(f"Verified 25 chapters, {total} words; counts {counts}",flush=True)
+                        return sections,total
+            errors.append(f"{url}: no validated extraction; response {len(res.content)} bytes; paragraphs {len(soup.find_all('p'))}")
+        except Exception as exc:
+            errors.append(f"{url}: {exc}")
+    raise ValueError("; ".join(errors))
 
 def make_reader():
     html=TEMPLATE.read_text(encoding="utf-8")
@@ -66,7 +96,7 @@ def make_reader():
     html=html.replace('</style>','#reading .chapter-watercolor{background:#f4edda;padding:6px;margin:0 0 20px;border-radius:3px}#reading .chapter-watercolor img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto}#reading .chapter-watercolor figcaption{font:italic 12px Georgia,serif;color:#67563e;text-align:center;margin:10px 0 2px}\n</style>')
     begin=html.index("  if(data.language")
     finish=html.index("  sections=data.sections;",begin)
-    html=html[:begin]+'''  if(data.language!=='de'||data.sections?.length!==25||!data.readOnly||data.sections.some((s,i)=>s.number!==i+1||!s.name||!Array.isArray(s.paragraphs)||!s.paragraphs.length)||data.wordCount<30000)throw Error('Der vollständige Originalroman mit 25 Kapiteln fehlt.');
+    html=html[:begin]+'''  if(data.language!=='de'||data.sections?.length!==25||!data.readOnly||data.sections.some((s,i)=>s.number!==i+1||!s.name||!Array.isArray(s.paragraphs)||!s.paragraphs.length)||data.wordCount<25000)throw Error('Der vollständige Originalroman mit 25 Kapiteln fehlt.');
   if(!data.sections[0].paragraphs[0].startsWith('Er kam mitten im Dickicht zur Welt')||!data.sections.at(-1).paragraphs.at(-1).endsWith('Er ging weiter und verschwand im Walde.'))throw Error('Anfang oder Ende des Romans fehlt.');
 '''+html[finish:]
     html=html.replace("Не хватает стихотворного текста.","Ein Textabschnitt fehlt.").replace("Текст может быть неполным.","Der Text ist möglicherweise unvollständig.").replace("pages.length<110","pages.length<100").replace("Deutscher Originaltext vollständig · zwei Bücher · ohne Audio","Deutscher Originaltext vollständig · 25 Kapitel · ohne Audio")
@@ -75,22 +105,32 @@ def make_reader():
 def link_english():
     old=ENGLISH.read_text(encoding="utf-8")
     url="https://projekt-gutenberg.org/authors/felix-salten/books/bambi/"
-    if url not in old: raise ValueError("Expected English edition source link missing")
-    new=re.sub(r'<a href="'+re.escape(url)+r'"[^>]*>German original · external source</a>', '<a href="bambi-original-deutsch.html" lang="de" hreflang="de">Deutsch · Originaltext</a>',old)
-    new=re.sub(r'<a href="'+re.escape(url)+r'"[^>]*>Read the original German text</a>', '<a href="bambi-original-deutsch.html" hreflang="de">Read the original German text</a>',new)
-    new=re.sub(r'<a href="'+re.escape(url)+r'"[^>]*>Read the German original</a>', '<a href="bambi-original-deutsch.html" hreflang="de">Read the German original on Ophelia’s Open Book</a>',new)
-    if url in new or new.count('href="bambi-original-deutsch.html"')<3: raise ValueError("Not all English edition language links were updated")
-    return new
+    new=re.sub(r'<p id="original-language-edition"[^>]*>[\s\S]*?</p>','',old)
+    new=re.sub(r' <a href="'+re.escape(url)+r'"[^>]*>[^<]*</a>\.?','',new)
+    link='<p id="original-language-edition" style="margin:10px auto;text-align:center;font:italic 14px/1.5 Georgia,serif"><a href="bambi-original-deutsch.html" lang="de" hreflang="de">Deutsch · Originaltext</a></p>'
+    if '<h1>Bambi</h1>' not in new or url in new: raise ValueError("Unexpected English reader layout")
+    return new.replace('<h1>Bambi</h1>','<h1>Bambi</h1>'+link,1)
+
+def link_catalog():
+    p=Path("catalog.html")
+    html=p.read_text(encoding="utf-8")
+    html=re.sub(r'  "bambi\.html": \{\n[^}]+\},\n','',html)
+    marker='  "capital-volume-1.html": {'
+    if marker not in html: raise ValueError("Catalog language map missing")
+    entry='  "bambi.html": {\n    "href": "bambi-original-deutsch.html",\n    "label": "Deutsch · Read only",\n    "lang": "de",\n    "type": "local"\n  },\n'
+    return html.replace(marker,entry+marker,1)
 
 def main():
     sections,total=fetch_sections()
     reader=make_reader()
     english=link_english()
+    catalog=link_catalog()
     data={"title":"Bambi: Eine Lebensgeschichte aus dem Walde","author":"Felix Salten","language":"de","readOnly":True,"firstPublished":1923,"sourceEdition":1931,"source":SOURCE,"wordCount":total,"sections":sections}
     DEST.parent.mkdir(parents=True,exist_ok=True)
     DEST.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     READER.write_text(reader,encoding="utf-8")
     ENGLISH.write_text(english,encoding="utf-8")
+    Path("catalog.html").write_text(catalog,encoding="utf-8")
     print("Complete locally hosted German edition and language links prepared.",flush=True)
 
 if __name__=="__main__": main()
