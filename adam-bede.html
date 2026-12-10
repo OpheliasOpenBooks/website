@@ -387,6 +387,9 @@ function chapterAnnouncementForSpeech(){
  function normalizeAdamBedeSpeech(value){
   const keepCase=(source,replacement)=>/^[A-Z]/.test(source)?replacement[0].toUpperCase()+replacement.slice(1):replacement;
   let text=value;
+  // Page 615: modernize the man's dialect; narration only.
+  text=text.replace(/Why\s+dooant\s+you\s+keep\s+where\s+there['’]s\s+a\s+finger-poasses\s+an['’]\s+folks\s+to\s+ax\s+the\s+way\s+on\?/g,"Why don’t you keep where there are signposts and folks to ask the way?");
+  text=text.replace(/Anybody\s+['’]ud\s+think\s+you\s+was\s+a\s+wild\s+woman,\s+an['’]\s+look\s+at\s+yer\./g,"Anybody would think you were a wild woman, to look at you.");
   // Page 613: tears of crying rhyme with fears; narration only.
   text=text.replace(/\bTears(?=\s+came\b)/g,"Teers");
   // Page 596: pronounce the dropped h in heart; narration only.
