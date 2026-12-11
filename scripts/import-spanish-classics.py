@@ -51,6 +51,7 @@ def reader(w,n):
  t=re.sub(r'<p class="byline">.*?</p>',f'<p class="byline">{esc(author)} · {esc(year)} · {esc(place)}</p>',t,count=1)
  t=re.sub(r'<div class="source">[\s\S]*?</div>',f'<div class="source">Origen cultural: {esc(origin)}. Publicación: {esc(place)}, {esc(year)}. Texto histórico de dominio público en Estados Unidos. Fuente: Project Gutenberg, libro {num}. <a href="international-literature.html">Volver a International Literature</a>.</div>',t,count=1)
  t=t.replace('const EXPECTED_SECTIONS=1;',f'const EXPECTED_SECTIONS={n};')
+ t=re.sub(r'function getNarrationParagraphs\(\)\{[\s\S]*?\n\}', 'function getNarrationParagraphs(){return pages[state.page]?.paragraphs||[];}',t,count=1)
  t=re.sub(r'function startupVoices\(synth\)\{[\s\S]*?\n\}',f"""function startupVoices(synth){{
  const spanish=synth.getVoices().filter(v=>/^es(?:[-_]|$)/i.test(v.lang));
  const selected=spanish.find(v=>v.voiceURI===state.voice);
