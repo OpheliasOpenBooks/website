@@ -105,3 +105,119 @@
   s.src='/website/public/js/ophelia-analytics.js?v=20261205-consent1';
   s.defer=true;s.dataset.opheliaAnalyticsLoader='yes';document.head.appendChild(s);
 })();
+
+/* Victorian Christmas card — public library chrome only, during December.
+   The reader, book artwork, bookshelf data and playback logic are not changed. */
+(function () {
+  'use strict';
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const publicPages = new Set(['index.html','catalog.html','childrens-library.html',
+    'magazines.html','music.html','my-bookshelf.html','support.html','get-the-app.html',
+    'correspondence.html','editor-desk.html','international-literature.html']);
+  if (!publicPages.has(page) || new Date().getMonth() !== 11) return;
+  if (document.getElementById('ophelia-victorian-christmas-style')) return;
+  document.documentElement.classList.add('ophelia-victorian-christmas');
+  const style = document.createElement('style');
+  style.id = 'ophelia-victorian-christmas-style';
+  style.textContent = `
+html.ophelia-victorian-christmas body {
+  --paper:#fbf5e9; --ink:#234136; --muted:#565d50;
+  --gold:#80571e; --line:#cfb786; --sage:#eee5d2; --white:#fffcf3;
+  --vc-cranberry:#762d3c; --vc-wine:#5c2030;
+  --vc-holly:#23513e; --vc-deep:#173e30;
+  --vc-gilt:#c8a565; --vc-ivory:#fffcf3;
+  background-color:var(--paper);
+  color:var(--ink);
+}
+html.ophelia-victorian-christmas body > header {
+  background:linear-gradient(115deg,#173e30,#23513e 65%,#173e30);
+  color:var(--vc-ivory);
+  border-top:4px solid var(--vc-cranberry);
+  border-bottom:4px double var(--vc-gilt);
+}
+html.ophelia-victorian-christmas body > header .ophelia-unified-seal,
+html.ophelia-victorian-christmas body > header .seal {
+  border-color:#e0c58a; color:#ffebbc;
+}
+html.ophelia-victorian-christmas body > header nav a,
+html.ophelia-victorian-christmas body > header .ophelia-unified-nav a {
+  color:var(--vc-ivory)!important;
+}
+html.ophelia-victorian-christmas body > header nav a:hover,
+html.ophelia-victorian-christmas body > header .ophelia-unified-nav a[aria-current="page"],
+html.ophelia-victorian-christmas body > header .ophelia-unified-nav .ophelia-support-link {
+  color:#f5d99e!important;
+}
+html.ophelia-victorian-christmas body > header a:focus-visible {
+  outline:3px solid #f4d99d!important; outline-offset:4px;
+}
+html.ophelia-victorian-christmas :is(.hero:not(.december-hero),.intro,.catalog-body,.section:not(.music),.letterhead) .eyebrow {
+  color:var(--vc-cranberry);
+}
+html.ophelia-victorian-christmas :is(.hero:not(.december-hero),.intro,.catalog-body,.letterhead) h1,
+html.ophelia-victorian-christmas :is(.shelf,.summary,.collection) > h2,
+html.ophelia-victorian-christmas .book-info h3,
+html.ophelia-victorian-christmas .book h3 {
+  color:var(--vc-cranberry);
+}
+html.ophelia-victorian-christmas .children-illustrated-hero .children-hero-copy h1 {
+  color:var(--vc-cranberry);
+}
+html.ophelia-victorian-christmas .children-illustrated-hero .shelf-links a {
+  color:var(--vc-wine); text-decoration-color:var(--vc-gilt);
+}
+html.ophelia-victorian-christmas .catalog-tools {
+  background:#efe5d0; border-color:var(--vc-gilt);
+}
+html.ophelia-victorian-christmas :is(.field input,.field select,.alphabet button,.reset,.tools select) {
+  border-color:#b79b68;
+}
+html.ophelia-victorian-christmas .alphabet button[aria-pressed="true"] {
+  background:var(--vc-cranberry); color:var(--vc-ivory);
+}
+html.ophelia-victorian-christmas :is(.book-card,.book,.resource,.periodical,.piece,.guide-grid section,.editorial-card) {
+  border-color:var(--vc-gilt); background-color:var(--vc-ivory);
+}
+html.ophelia-victorian-christmas .book-info {
+  background:var(--vc-ivory);
+}
+html.ophelia-victorian-christmas .book-info .genre {
+  color:#80571e;
+}
+html.ophelia-victorian-christmas :is(.cover,.children-cover) {
+  background-color:#efe4cd; border-bottom-color:#d2bb8b;
+}
+html.ophelia-victorian-christmas :is(.read-button,.book .button,.catalog-cta .button,.actions > .button:not(.support-button),.btn) {
+  background:var(--vc-cranberry); color:var(--vc-ivory);
+  border-color:var(--vc-gilt);
+  box-shadow:inset 0 0 0 1px #d8b879,0 2px 5px #5c20301a;
+}
+html.ophelia-victorian-christmas :is(.read-button,.book .button,.catalog-cta .button,.actions > .button:not(.support-button),.btn):hover {
+  background:var(--vc-wine); color:var(--vc-ivory);
+}
+html.ophelia-victorian-christmas :is(.hero a.support-link,.support-button,.donate-button) {
+  background:var(--vc-holly); color:var(--vc-ivory); border-color:var(--vc-gilt);
+}
+html.ophelia-victorian-christmas :is(.hero a.support-link,.support-button,.donate-button):hover {
+  background:var(--vc-deep); color:var(--vc-ivory);
+}
+html.ophelia-victorian-christmas :is(.card-share,.share-bookshelf,.original-language-link,.back-to-top) {
+  background:#fff8e8; color:var(--vc-deep); border-color:#b79b68;
+}
+html.ophelia-victorian-christmas :is(.card-share,.share-bookshelf,.original-language-link,.back-to-top):hover {
+  background:#eadcc1;
+}
+html.ophelia-victorian-christmas :is(.shelf,.international-shelf,.editorial-shelf) {border-color:var(--vc-gilt)}
+html.ophelia-victorian-christmas .wood-case .ribbon:not(.is-finished) {background:var(--vc-cranberry)}
+html.ophelia-victorian-christmas .wood-case .ribbon.is-finished {background:var(--vc-holly)}
+html.ophelia-victorian-christmas body > footer {
+  background:var(--vc-deep); color:var(--vc-ivory);
+  border-top:4px double var(--vc-gilt);
+}
+html.ophelia-victorian-christmas body > footer a {color:var(--vc-ivory)}
+html.ophelia-victorian-christmas body > footer a:focus-visible {outline:3px solid #f4d99d}
+`;
+  document.head.appendChild(style);
+  const theme = document.querySelector('meta[name="theme-color"]');
+  if (theme) theme.content = '#173e30';
+})();
