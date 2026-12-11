@@ -52,7 +52,7 @@
 </div>
 <div class="source">Origen cultural: España. Publicación: Madrid, España, 1911 (edición independiente). Texto histórico de dominio público en Estados Unidos. Fuente: Project Gutenberg, libro 36558. <a href="international-literature.html">Volver a International Literature</a>.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
+<script src="public/js/ophelia-narration.js?v=20261210-international2"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -179,7 +179,7 @@ function startSpeech(startAt=speechResumeAt){
  const synth=window.speechSynthesis;
  const paragraphs=getNarrationParagraphs();
  const narrator=window.OpheliaNarration;
- const segmenter=new Intl.Segmenter('es',{granularity:'sentence'}); const parts=paragraphs.flatMap(p=>[...segmenter.segment(p)].map(s=>({text:s.segment.trim()}))).filter(s=>s.text);
+ const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('es',{granularity:'sentence'}):null; const parts=paragraphs.flatMap(p=>(segmenter?[...segmenter.segment(p)].map(s=>s.segment):[p]).map(s=>({text:s.trim()}))).filter(s=>s.text);
  pageEndPause=parts.at(-1)?.pauseMs||0;
  const chunks=parts.slice(startAt);
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
@@ -228,7 +228,7 @@ function startSpeech(startAt=speechResumeAt){
   scheduleRetry(2600);
   try{
    if(synth.paused)synth.resume();
-   for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}
+   if(window.OpheliaNarration?.speakWithPauses){window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused,{sectionAnnouncement:false,voiceResolved:true,preserveLanguageText:true});}else{for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}}
   }catch{scheduleRetry(0);}
  }
  attempt(0);
@@ -289,4 +289,6 @@ applySettings();
 })();
 
 </script>
+<script defer src="public/js/ophelia-reading-shelf.js?v=2.4-bambi-cover" data-ophelia-reading-shelf="true"></script>
+<script defer src="public/js/ophelia-finished-shelf.js?v=2.0-separate-page" data-ophelia-finished-shelf="true"></script>
 <script defer src="public/js/ophelia-share.js"></script></body></html>
