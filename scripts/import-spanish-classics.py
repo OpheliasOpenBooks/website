@@ -70,6 +70,9 @@ def reader(w,n):
   t=t.replace(a,b)
  t=t.replace('>Settings<','>Configuración<').replace("'Page '","'Página '")
  t=t.replace('#prose p{margin:0 0 24px}', '#prose p{margin:0 0 24px;white-space:pre-line}')
+ t=t.replace("for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}","if(window.OpheliaNarration?.speakWithPauses){window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused,{sectionAnnouncement:false,voiceResolved:true,preserveLanguageText:true});}else{for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}}")
+ t=t.replace("public/js/ophelia-narration.js?v=1.4.31","public/js/ophelia-narration.js?v=20261210-international2")
+ t=t.replace('<script defer src="public/js/ophelia-share.js">','<script defer src="public/js/ophelia-reading-shelf.js?v=2.4-bambi-cover" data-ophelia-reading-shelf="true"></script>\n<script defer src="public/js/ophelia-finished-shelf.js?v=2.0-separate-page" data-ophelia-finished-shelf="true"></script>\n<script defer src="public/js/ophelia-share.js">')
  # Validate executable code and guard against English-only startup.
  if 'function startupVoices(synth)' not in t or "u.lang=voice?.lang||'"+locale+"';" not in t or "voiceList.filter(v=>/^es" not in t:raise ValueError('Spanish voice configuration missing')
  for js in re.findall(r'<script>([\s\S]*?)</script>',t):subprocess.run(['node','--check','-'],input=js,text=True,check=True,capture_output=True)
