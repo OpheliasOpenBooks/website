@@ -1,0 +1,37 @@
+{
+  "imported": [
+    "the-tale-of-peter-rabbit",
+    "the-tale-of-squirrel-nutkin",
+    "the-tailor-of-gloucester",
+    "the-tale-of-benjamin-bunny",
+    "the-tale-of-two-bad-mice",
+    "the-tale-of-mrs-tiggy-winkle",
+    "the-tale-of-mr-jeremy-fisher",
+    "the-tale-of-tom-kitten",
+    "the-tale-of-jemima-puddle-duck",
+    "the-tale-of-the-flopsy-bunnies",
+    "little-men",
+    "jos-boys",
+    "little-lord-fauntleroy",
+    "the-railway-children",
+    "pollyanna",
+    "pollyanna-grows-up",
+    "a-wonder-book",
+    "tanglewood-tales",
+    "the-water-babies",
+    "the-blue-fairy-book",
+    "the-red-fairy-book",
+    "the-green-fairy-book",
+    "the-yellow-fairy-book",
+    "the-story-of-doctor-dolittle",
+    "the-children-of-the-new-forest",
+    "hans-brinker",
+    "the-story-of-king-arthur-and-his-knights"
+  ],
+  "failed": [
+    "a-little-princess"
+  ],
+  "deferred": [
+    "the-swiss-family-robinson (original German edition and exact English translation require separate verification)"
+  ]
+}
