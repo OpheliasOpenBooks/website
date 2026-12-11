@@ -98,13 +98,110 @@ function open(info={}) {
  dialog.querySelector('.ob-close').focus();
 }
 window.OpheliaShare={open};
-/* Quiet way back to the catalogue on every reader: no floating overlays. */
+/* Children's reader destinations are derived from the Children's Library.
+ * Keep a verified snapshot for immediate navigation even offline; consult the
+ * live catalog for future additions not yet in the snapshot. */
+const childrenReaderPaths = new Set([
+  "the-aesop-for-children.html",
+  "millions-of-cats.html",
+  "the-velveteen-rabbit.html",
+  "winnie-the-pooh.html",
+  "the-house-at-pooh-corner.html",
+  "bambi.html",
+  "the-wind-in-the-willows.html",
+  "black-beauty.html",
+  "the-life-and-adventures-of-santa-claus.html",
+  "twas-the-night-before-christmas.html",
+  "the-tale-of-peter-rabbit.html",
+  "the-tale-of-squirrel-nutkin.html",
+  "the-tailor-of-gloucester.html",
+  "the-tale-of-benjamin-bunny.html",
+  "the-tale-of-two-bad-mice.html",
+  "the-tale-of-mrs-tiggy-winkle.html",
+  "the-tale-of-mr-jeremy-fisher.html",
+  "the-tale-of-tom-kitten.html",
+  "the-tale-of-jemima-puddle-duck.html",
+  "the-tale-of-the-flopsy-bunnies.html",
+  "reader.html",
+  "through-the-looking-glass.html",
+  "andersen-fairy-tales.html",
+  "grimms-fairy-tales.html",
+  "more-grimm-fairy-tales.html",
+  "tales-of-mother-goose.html",
+  "the-adventures-of-pinocchio.html",
+  "the-wonderful-wizard-of-oz.html",
+  "peter-pan.html",
+  "five-children-and-it.html",
+  "the-phoenix-and-the-carpet.html",
+  "the-enchanted-castle.html",
+  "the-book-of-dragons.html",
+  "the-princess-and-the-goblin.html",
+  "the-princess-and-curdie.html",
+  "a-wonder-book.html",
+  "tanglewood-tales.html",
+  "the-water-babies.html",
+  "the-blue-fairy-book.html",
+  "the-red-fairy-book.html",
+  "the-green-fairy-book.html",
+  "the-yellow-fairy-book.html",
+  "the-story-of-doctor-dolittle.html",
+  "the-secret-garden.html",
+  "anne-of-green-gables.html",
+  "heidi.html",
+  "little-women.html",
+  "penrod.html",
+  "little-men.html",
+  "jos-boys.html",
+  "little-lord-fauntleroy.html",
+  "the-railway-children.html",
+  "pollyanna.html",
+  "a-little-princess.html",
+  "pollyanna-grows-up.html",
+  "tom-sawyer.html",
+  "huckleberry-finn.html",
+  "the-swiss-family-robinson.html",
+  "treasure-island.html",
+  "the-jungle-book.html",
+  "the-second-jungle-book.html",
+  "swallows-and-amazons.html",
+  "the-secret-of-the-old-clock.html",
+  "the-hidden-staircase.html",
+  "the-bungalow-mystery.html",
+  "the-mystery-at-lilac-inn.html",
+  "the-children-of-the-new-forest.html",
+  "hans-brinker.html",
+  "the-story-of-king-arthur-and-his-knights.html",
+  "merry-adventures-of-robin-hood.html",
+  "raton-perez-es.html",
+  "fabulas-literarias-es.html",
+  "la-edad-de-oro-es.html"
+]);
+function readerLibraryPath(pathname){
+ return pathname.split('/').pop() || '';
+}
+function childrenCatalogContains(html, currentPath){
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ return Array.from(doc.querySelectorAll('a.read-button[href]')).some(a=>{
+   const href=a.getAttribute('href');
+   if(!href)return false;
+   try{const url=new URL(href,window.location.href);return url.origin===window.location.origin&&readerLibraryPath(url.pathname)===currentPath;}catch{return false;}
+ });
+}
+/* Quiet way back to the appropriate catalogue on every reader: no floating overlays. */
 function addLibraryNavigation(){
  // The bookshelf already has a simple top navigation; do not insert a second one.
  if(location.pathname.endsWith('/my-bookshelf.html'))return;
  const heading=document.querySelector('.book-heading')||document.querySelector('main .intro')||document.querySelector('main > .intro')||document.querySelector('main .book .intro');
  if(!heading||document.querySelector('.ob-library-navigation'))return;
  const controls=document.querySelector('.reader-controls');
+ const currentPath=readerLibraryPath(window.location.pathname);
+ const childLinks=[];
+ let isChildrenReader=childrenReaderPaths.has(currentPath);
+ function setLibraryDestination(link,children){
+   link.href=children?'childrens-library.html':'catalog.html';
+   link.textContent=children?'← Back to Children’s Library':'← Back to Library';
+   link.setAttribute('aria-label',children?'Back to the Children’s Library':'Back to the library catalog');
+ }
  const css=document.createElement('style');
  css.textContent=
  '.ob-library-navigation{display:flex;justify-content:center;align-items:center}' +
@@ -122,15 +219,26 @@ function addLibraryNavigation(){
   wrapper.className='ob-library-navigation ob-library-navigation-'+placement;
   wrapper.setAttribute('aria-label','Library navigation');
   const link=document.createElement('a');
-  link.href='catalog.html';
   link.className='ob-library-link';
-  link.textContent='← Back to Library';
-  link.setAttribute('aria-label','Back to the library catalog');
+  setLibraryDestination(link,isChildrenReader);
+  childLinks.push(link);
   wrapper.appendChild(link);
   return wrapper;
  }
  if(controls)controls.insertBefore(nav('side'),controls.firstChild);
  heading.appendChild(nav(controls?'inline':'inline-visible'));
+ // Unknown titles may be newer additions. Cache the catalog normally; a failure
+ // never prevents reading or leaves the reader without a working return link.
+ if(!isChildrenReader && currentPath.endsWith('.html')){
+   fetch('childrens-library.html',{credentials:'same-origin'})
+     .then(r=>r.ok?r.text():'')
+     .then(html=>{
+       if(html&&childrenCatalogContains(html,currentPath)){
+         isChildrenReader=true;
+         childLinks.forEach(link=>setLibraryDestination(link,true));
+       }
+     }).catch(()=>{});
+ }
 }
 function addPageButton(){
  if(document.querySelector('[data-ophelia-share]'))return;
