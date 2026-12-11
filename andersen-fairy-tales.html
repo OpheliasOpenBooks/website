@@ -8,76 +8,24 @@
 <link rel="icon" href="public/art/ophelia-app-icon-192.png" type="image/png">
 <title>Fairy Tales of Hans Christian Andersen · Read &amp; Listen · Ophelia's Open Book</title>
 <style>
-:root{--ink:#294539;--paper:#f7f3e9;--gold:#a0804f;--white:#fffdf7;--line:#d9d0bd;--muted:#646d63}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}a{color:inherit;text-underline-offset:3px}
-button,select,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
-button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-header{border-bottom:1px solid #d6ccb7;background:var(--white)}header .wrap{max-width:1120px;margin:auto;padding:22px 24px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;font:14px Arial,sans-serif}
-main{max-width:1120px;margin:30px auto 60px;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;align-items:start}
-.book{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:32px clamp(22px,4vw,44px);box-shadow:0 10px 26px #3c432014}
-.intro{text-align:center}.intro h1{font:normal clamp(29px,4vw,42px)/1.2 Georgia,serif;margin:11px 0}
-.intro small{font:700 11px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}.intro p{margin:5px 0}
-.art{max-width:260px;width:73%;height:auto;max-height:370px;object-fit:contain;display:block;margin:18px auto;border:1px solid #c2ab87;box-shadow:5px 8px 0 #eee5d3}
-.cover-caption{font:12px/1.55 Arial,sans-serif;color:var(--muted);max-width:480px;margin:12px auto 20px!important}
-#heading{font:normal 30px/1.3 Georgia,serif;margin:30px 0 19px}#prose{font:var(--reader-size,20px)/1.85 Georgia,serif}
-#prose p{margin:0 0 1.1em}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0}
-#page-info{font:13px Arial,sans-serif;color:var(--muted)}aside{position:sticky;top:20px;max-height:calc(100vh - 42px);overflow:auto;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:0 4px 18px #273e3510}
-aside label{display:block;font:13px/1.5 Arial,sans-serif;margin:14px 0 5px;color:var(--ink)}
-aside select,aside input[type=range]{display:block;width:100%;padding:9px;color:var(--ink);background:var(--white);border:1px solid #c8d0c3}
-button{background:var(--ink);color:white;border:0;border-radius:5px;padding:10px 13px;font:13px Arial,sans-serif}
-button.secondary{color:var(--ink);background:#ebeee3;border:1px solid var(--line)}
-#controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#controls button{flex:1}
-#settings-toggle,#bookmark{width:100%;margin:8px 0}#settings-toggle{background:transparent;border-block:1px solid var(--line);border-radius:0;color:var(--ink)}
-#settings[hidden]{display:none}#settings label{font-size:12px}
-.check{display:flex;gap:8px;align-items:center}.check input{accent-color:var(--ink)}
-#status,#bookmark-note{font:12px/1.7 Arial,sans-serif;color:var(--muted)}
-.reader-progress{height:4px;background:#dce1d2;margin:14px 0 5px;border-radius:3px;overflow:hidden}
-.reader-progress span{display:block;width:0;height:100%;background:#78947c}
-#progress-label{font:12px Arial,sans-serif;color:var(--muted)}
-.source{font:12px/1.8 Arial,sans-serif;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
-.night{--paper:#172520;--ink:#eeeade;--white:#283a31;--line:#566254;--muted:#c0c6bb;--gold:#d8b17c}
-.night button{background:#476a52}.night button.secondary{background:#3b4c3e}.night #settings-toggle{background:transparent}.night aside select,.night aside input{background:#2d4035;color:#fff}
-@media(max-width:770px){main{grid-template-columns:1fr;margin-top:14px;padding:0 12px}.book{padding:22px 20px}aside{grid-row:1;position:static;max-height:none}.intro h1{font-size:33px}}
+:root{--paper:#f8f5ed;--ink:#263e35;--green:#294b3e;--muted:#6c736b;--gold:#967039;--line:#dcded3;--white:#fffdf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b7782d;outline-offset:3px}a{color:var(--green)}.home{position:fixed;left:27px;top:170px;border-radius:30px;background:var(--green);color:#fff;text-decoration:none;padding:10px 19px;font:14px Arial,sans-serif;z-index:5;box-shadow:0 2px 7px #263e3514}.home:hover{background:#173b2f}.shell{max-width:1255px;margin:0 auto;padding:24px 25px 60px}.reading-layout{display:grid;grid-template-columns:minmax(0,1fr) 228px;gap:23px;align-items:start}.book{background:var(--white);border:1px solid #e4dac6;border-radius:8px;box-shadow:0 10px 26px #3c432014;overflow:hidden}.book-heading{text-align:center;padding:27px 22px 21px}.eyebrow{font:700 10px/1.5 Arial,sans-serif;letter-spacing:1.5px;color:var(--gold)}.book-heading h1{font:normal clamp(29px,3.6vw,38px)/1.2 Georgia,serif;max-width:700px;margin:10px auto 8px;color:var(--ink)}.byline{font:italic 13px Georgia,serif;margin:0;color:#6c7363}figure{margin:0 22px}figure[hidden]{display:none!important}figure img{display:block;width:100%;height:auto;border-radius:3px}figcaption{font:italic 12px Georgia,serif;text-align:center;color:#867456;margin:10px 0}.content{padding:28px 42px 23px;scroll-margin-top:15px}.chapter-row{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:0 0 18px}.chapter{font:700 10px Arial,sans-serif;letter-spacing:1.7px;color:var(--gold)}#prose{font:var(--text-size,20px)/1.8 Georgia,serif;color:var(--ink)}#prose p{margin:0 0 24px}#prose p.speaking{background:#e8edda;border-radius:4px}.endmark{text-align:center;font:19px Georgia,serif;color:#b09b73;margin:20px 0}.footer-nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #eee9df;padding:13px 27px;gap:10px}.footer-nav button{padding:7px 12px;background:#f1f3ed;border-radius:22px;color:var(--green);font-size:12px}.footer-nav span{font:12px Georgia,serif;color:var(--muted)}.reader-controls{position:sticky;top:72px;background:var(--white);border:1px solid var(--line);box-shadow:0 4px 18px #273e3510;border-radius:9px;padding:17px;max-height:calc(100dvh - 85px);overflow-y:auto}.reader-controls label{display:block;font:700 12px Arial,sans-serif;margin:0 0 8px}.reader-controls select{display:block;width:100%;padding:10px 12px;border:1px solid #d7ddcd;background:var(--white);border-radius:5px;color:var(--ink);font:12px Arial,sans-serif}.reader-controls input[type=range]{width:100%;accent-color:#2c5841}.reader-controls .setting-label{margin:14px 0 7px}.progress{height:3px;background:#dce1d2;border-radius:4px;overflow:hidden;margin:15px 0 9px}.progress div{width:0;height:100%;background:#7b957f}#progresslabel{font:11px/1.6 Arial,sans-serif;color:var(--muted);padding:0 0 14px;border-bottom:1px solid var(--line)}.pagecount{text-align:center;font:15px Georgia,serif;margin:17px 0 13px}.transport{display:flex;align-items:center;justify-content:center;gap:6px}.nav-arrow{border-radius:50%;background:#f1f3ed;color:#58735e;width:36px;height:36px;font-size:20px}.play{border-radius:30px;background:var(--green);color:#fff;font:12px Arial,sans-serif;padding:12px 14px;white-space:nowrap;min-width:106px}.quiet{display:block;border:0;background:none;text-align:center;color:var(--green);font:12px Arial,sans-serif;width:100%;padding:10px 4px}.reader-controls .check{display:flex;align-items:center;justify-content:center;gap:8px;font:12px Arial,sans-serif;margin:0 0 8px}.check input{accent-color:var(--green)}#settings-toggle{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 2px;margin:12px 0 12px}#reader-options{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:12px}#reader-options[hidden]{display:none}#reader-options .check{margin-top:16px}.bookmarker{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}.hint{font:11px/1.65 Arial,sans-serif;color:var(--muted);text-align:center}.status{font:11px/1.7 Arial,sans-serif;color:#59735a;text-align:center;min-height:20px;margin:12px 0 0}.load{padding:12px;background:#eaf0e6;border-radius:6px;margin:12px 0;font:11px/1.7 Arial,sans-serif}.load input{max-width:100%}.load label{margin-top:9px}.load a{font-size:11px}.hidden{display:none!important}.fine{font:11px/1.65 Arial,sans-serif;color:var(--muted);text-align:center;margin:15px 0 0}.fine a{font-size:11px}.source{max-width:750px;margin:20px auto;text-align:center;color:var(--muted);font:11px/1.6 Arial,sans-serif}.night{--paper:#15201d;--ink:#eeeade;--white:#27352e;--line:#526253;--green:#bdd2c0;--muted:#b4b9ae;--gold:#d4ad70}.night .home,.night .play{background:#346a4d;color:#fff}.night .reader-controls select{background:#27352e;color:#eeeade}.night .nav-arrow,.night .footer-nav button{background:#39473d;color:#f2ead4}.night #prose p.speaking{background:#405341}.night .book{border-color:#49544b}.night .reader-controls{box-shadow:none}.night figcaption{color:#dacaa7}
+@media(max-width:1130px){.home{position:static;display:inline-block;margin:12px 0 0 20px}.shell{padding-top:10px}}@media(max-width:780px){.shell{padding:14px 12px 40px}.reading-layout{grid-template-columns:1fr}.reader-controls{grid-row:2;position:static;max-height:none}.content{padding:24px 19px}.book-heading{padding:22px 12px}.book-heading h1{font-size:29px}figure{margin:0 12px}.pagecount{margin:10px 0}#prose{font-size:var(--text-size,20px)}.footer-nav{padding:12px}}
+#story-figure{background:#f4edda;border-radius:3px;padding:8px}#story-figure img{max-height:520px;width:100%;object-fit:contain}#story-figure figcaption{margin:10px 0 2px}
+#story-figure img{max-height:480px;width:100%;object-fit:contain;background:#f4edda}#story-figure{background:#f4edda;padding:6px;border-radius:3px}
+#story-figure{padding:6px;background:#f3eee2}#story-figure img{max-height:380px;width:100%;object-fit:contain}#story-figure figcaption{margin:10px 0 3px}
+
+#settings[hidden]{display:none}#settings{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:12px}#settings .check{margin-top:16px}#historic-cover{max-width:260px;margin:auto}#story-figure .cover-caption{font:12px/1.55 Arial,sans-serif;text-align:center;color:var(--muted)}
 </style>
 <script defer src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script defer src="public/js/ophelia-share.js"></script>
 </head>
-<body>
-<header><div class="wrap"><a href="catalog.html">← Ophelia’s Open Book · Library Catalog</a><a href="index.html">Visit the homepage</a></div></header>
-<main>
-<article class="book">
-  <div class="intro"><small>HANS CHRISTIAN ANDERSEN · HISTORICAL FAIRY TALES</small>
+<body><div class="shell"><div class="reading-layout"><main class="book" aria-label="Andersen fairy tales reader"><div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div>
     <h1>Fairy Tales of Hans Christian Andersen</h1><p id="original-language-edition" style="margin:10px auto;text-align:center;font:italic 14px/1.5 Georgia,serif"><a href="https://www.hcandersen-homepage.dk/?page_id=1162" lang="da" hreflang="da" target="_blank" rel="noopener noreferrer">Danish original tales · external archive</a></p><p>Hans Christian Andersen (1805–1875)</p>
-    <img class="art" id="historic-cover" src="public/art/hans-andersens-fairy-tales-1888-historical-cover.jpg" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/a/a3/Hans_Andersen%27s_Fairy_Tales_%281888%29_-_cover.jpg'" alt="Authentic decorated cover of the 1888 edition of Hans Andersen's Fairy Tales, with historical lettering and illustrations" width="260" loading="eager" referrerpolicy="no-referrer">
-    <p class="cover-caption">Authentic cover from <em>Hans Andersen’s Fairy Tales</em> (1888), preserved on Wikimedia Commons. The reading text below follows the separate public-domain English anthology in Project Gutenberg eBook 27200; this is not a facsimile of the 1888 text.</p>
+    
     <p id="edition-info" style="font:13px Arial,sans-serif;color:var(--muted)">Preparing the complete collection…</p>
-  </div>
-  <h2 id="heading">Preparing the stories…</h2>
-  <div id="prose" aria-live="polite"></div>
-  <div class="nav"><button type="button" id="prev" class="secondary" disabled>← Previous</button><span id="page-info">Page —</span><button type="button" id="next" class="secondary" disabled>Next →</button></div>
-  <p class="source"><strong>Editorial sources:</strong> Unabridged public-domain English anthology: <a href="https://www.gutenberg.org/ebooks/27200" target="_blank" rel="noopener noreferrer">Project Gutenberg #27200</a>. Genuine 1888 book cover: <a href="https://commons.wikimedia.org/wiki/File:Hans_Andersen%27s_Fairy_Tales_(1888)_-_cover.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons archival scan</a>. For the original language, see the <a href="https://www.hcandersen-homepage.dk/?page_id=1162" target="_blank" rel="noopener noreferrer">Danish fairy-tale texts (read-only, external)</a>. Translations and historical covers may come from different printed editions.</p>
-</article>
-<aside aria-label="Reading controls">
-  <label for="story">Choose a fairy tale</label>
-  <select id="story" disabled><option>Loading the complete collection…</option></select>
-  <label for="page">Reading page in this tale</label>
-  <select id="page" disabled><option>—</option></select>
-  <div class="reader-progress" aria-label="Reading progress"><span id="progress-fill"></span></div>
-  <p id="progress-label">—</p>
-  <div id="controls"><button type="button" id="play" disabled>▶ Read aloud</button><button type="button" id="sound" class="secondary" aria-pressed="false">Sound on</button></div>
-  <button type="button" id="settings-toggle" class="secondary" aria-expanded="false" aria-controls="settings">Settings</button>
-  <div id="settings" hidden>
-    <label for="voice">Narrator voice</label><select id="voice"><option value="">Automatic English voice</option></select>
-    <label for="speed">Reading speed · <output id="speed-value">1.00×</output></label><input id="speed" type="range" min="0.5" max="2" step="0.05" value="1">
-    <label for="size">Text size · <output id="size-value">20 px</output></label><input id="size" type="range" min="16" max="28" step="1" value="20">
-    <label class="check"><input type="checkbox" id="night"> Night reading mode</label>
-    <label class="check"><input type="checkbox" id="auto" checked> Continue to next page</label>
-  </div>
-  <button type="button" id="bookmark" class="secondary">♡ Bookmark this page</button>
-  <p id="bookmark-note">No bookmark yet.</p>
-  <p id="status" role="status">Loading the public-domain English anthology…</p>
-</aside>
-</main>
+  </div><figure id="story-figure"><img class="art" id="historic-cover" src="public/art/hans-andersens-fairy-tales-1888-historical-cover.jpg" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/a/a3/Hans_Andersen%27s_Fairy_Tales_%281888%29_-_cover.jpg'" alt="Authentic decorated cover of the 1888 edition of Hans Andersen's Fairy Tales, with historical lettering and illustrations" width="260" loading="eager" referrerpolicy="no-referrer">
+    <p class="cover-caption">Authentic cover from <em>Hans Andersen’s Fairy Tales</em> (1888), preserved on Wikimedia Commons. The reading text below follows the separate public-domain English anthology in Project Gutenberg eBook 27200; this is not a facsimile of the 1888 text.</p></figure><article class="content"><div class="chapter-row"><span class="chapter" id="heading">Preparing the stories…</span></div><div id="prose" aria-live="polite"></div><div class="endmark" aria-hidden="true">— ❧ —</div></article><div class="footer-nav"><button id="prev2" disabled>← Previous page</button><span id="page-info">Page —</span><button id="next2" disabled>Next page →</button></div></main><aside class="reader-controls" aria-label="Reading and listening controls"><label for="story">Fairy tales</label><select id="story" disabled><option>Preparing book…</option></select><div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div><p id="progresslabel">—</p><div id="pagecount" class="pagecount">Page 1</div><div class="transport"><button class="nav-arrow" id="prev" disabled aria-label="Previous page">←</button><button class="play" id="play" disabled>▶ Read aloud</button><button class="nav-arrow" id="next" disabled aria-label="Next page">→</button></div><button class="quiet" id="sound" aria-pressed="false">Sound on</button><label class="check"><input type="checkbox" id="auto" checked> Auto-turn</label><button class="quiet" id="settings-toggle" aria-expanded="false" aria-controls="settings">Settings</button><div id="settings" hidden><label class="setting-label" for="page">Go to page in this tale</label><select id="page" disabled><option>—</option></select><label class="setting-label" for="voice">Narrator (device voice)</label><select id="voice"><option value="">Automatic English voice · prefers Sonia</option></select><label class="setting-label" for="speed">Narration speed <output id="speed-value">1.00×</output></label><input id="speed" type="range" min="0.5" max="2" step="0.05" value="1"><label class="setting-label" for="size">Text size <output id="size-value">20 px</output></label><input id="size" type="range" min="16" max="28" step="1" value="20"><label class="check"><input type="checkbox" id="night"> Evening theme</label></div><div class="bookmarker"><button class="quiet" id="bookmark">♡ Bookmark this page</button><p class="hint" id="bookmark-note">No bookmark set</p></div><p class="status" id="status" role="status">Preparing the anthology…</p></aside></div><p class="source"><strong>Editorial sources:</strong> Unabridged public-domain English anthology: <a href="https://www.gutenberg.org/ebooks/27200" target="_blank" rel="noopener noreferrer">Project Gutenberg #27200</a>. Genuine 1888 book cover: <a href="https://commons.wikimedia.org/wiki/File:Hans_Andersen%27s_Fairy_Tales_(1888)_-_cover.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons archival scan</a>. For the original language, see the <a href="https://www.hcandersen-homepage.dk/?page_id=1162" target="_blank" rel="noopener noreferrer">Danish fairy-tale texts (read-only, external)</a>. Translations and historical covers may come from different printed editions.</p></div>
 <script>
 (function(){
 'use strict';
@@ -97,7 +45,7 @@ function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify({
 function showSettings(){
  $('speed-value').textContent=Number($('speed').value).toFixed(2)+'×';
  $('size-value').textContent=$('size').value+' px';
- document.documentElement.style.setProperty('--reader-size',$('size').value+'px');
+ document.documentElement.style.setProperty('--text-size',$('size').value+'px');
  document.body.classList.toggle('night',$('night').checked);
 }
 function stop(){
@@ -154,8 +102,8 @@ function render(){
  const total=index.stories.reduce((sum,t)=>sum+t.pages,0);
  const percent=(completedBefore+pageNo+1)/total*100;
  $('progress-fill').style.width=percent.toFixed(1)+'%';
- $('progress-label').textContent=entry.title+' · '+(pageNo+1)+' / '+activePages.length+' · '+Math.round(percent)+'% of anthology';
- status(entry.title+' · page '+(pageNo+1));
+ $('progresslabel').textContent=entry.title+' · '+(pageNo+1)+' / '+activePages.length+' · '+Math.round(percent)+'% of anthology';
+ $('pagecount').textContent='Page '+(completedBefore+pageNo+1)+' of '+total;document.querySelector('.progress').setAttribute('aria-valuenow',Math.round(percent));$('story-figure').hidden=storyNo!==0||pageNo!==0;$('prev2').disabled=$('prev').disabled;$('next2').disabled=$('next').disabled;status(entry.title+' · page '+(pageNo+1));
  const bookmark=readBookmark();
  $('bookmark').textContent=bookmark&&bookmark.story===storyNo&&bookmark.page===pageNo?'♥ Bookmarked':'♡ Bookmark this page';
  $('bookmark-note').textContent=bookmark?'Bookmark saved for '+index.stories[bookmark.story]?.title+', page '+(bookmark.page+1):'No bookmark yet.';
@@ -198,10 +146,10 @@ function readAloud(){
  synth.cancel();synth.resume();
  const label=pageNo===0?index.stories[storyNo].title+'. ':'';
  const content=label+(activePages[pageNo]||[]).join(' ');
- const chunks=speechChunks(content);
+ const chunks=[];for(const part of speechChunks(content)){if(chunks.length&&chunks.at(-1).length+part.length+1<=300)chunks[chunks.length-1]+=' '+part;else chunks.push(part);}
  if(!chunks.length){status('No text to narrate on this page.');return;}
  const token=++speechToken;
- const voice=voices.find(v=>v.voiceURI===$('voice').value)||voices.find(v=>v.lang==='en-GB')||voices[0];
+ const voice=voices.find(v=>v.voiceURI===$('voice').value)||window.OpheliaNarration?.preferredEnglishVoices?.(voices)?.[0]||voices.find(v=>v.lang==='en-GB')||voices[0];
  let completed=0;
  playing=true;paused=false;$('play').textContent='Ⅱ Pause';
  const speechQueue=chunks.map(chunk=>{
@@ -209,7 +157,7 @@ function readAloud(){
   utterance.lang=voice?.lang||'en-GB';
   if(voice)utterance.voice=voice;
   utterance.rate=Number($('speed').value);
-  utterance.volume=1;
+  utterance.volume=1;utterance.__opheliaPauseMs=/[.!?][”’"']?$/.test(chunk)?25:/[;:—–,]$/.test(chunk)?15:0;
   utterance.onstart=()=>{if(token===speechToken&&playing)$('play').textContent=paused?'▶ Resume':'Ⅱ Pause';};
   utterance.onend=()=>{
    if(token!==speechToken||!playing)return;
@@ -237,7 +185,7 @@ function loadVoices(){
  if(!('speechSynthesis' in window))return;
  voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
  const selected=$('voice').value||window.andersenPreferredVoice||'';
- $('voice').replaceChildren(new Option('Automatic English voice',''),...voices.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));
+ $('voice').replaceChildren(new Option('Automatic English voice · prefers Sonia',''),...voices.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));
  if(voices.some(v=>v.voiceURI===selected))$('voice').value=selected;
 }
 $('settings-toggle').addEventListener('click',function(){
@@ -250,8 +198,8 @@ for(const id of ['night','auto'])$(id).addEventListener('change',function(){show
 $('voice').addEventListener('change',function(){stop();saveSettings();});
 $('sound').addEventListener('click',function(){soundOn=!soundOn;if(!soundOn)stop();$('play').disabled=!soundOn;this.textContent=soundOn?'Sound on':'Sound off';this.setAttribute('aria-pressed',String(!soundOn));});
 $('play').addEventListener('click',readAloud);
-$('prev').addEventListener('click',function(){advance(-1);});
-$('next').addEventListener('click',function(){advance(1);});
+$('prev').addEventListener('click',function(){advance(-1);});$('prev2').addEventListener('click',function(){advance(-1);});
+$('next').addEventListener('click',function(){advance(1);});$('next2').addEventListener('click',function(){advance(1);});
 $('story').addEventListener('change',function(){go(Number(this.value),0);});
 $('page').addEventListener('change',function(){go(storyNo,Number(this.value));});
 $('bookmark').addEventListener('click',function(){
