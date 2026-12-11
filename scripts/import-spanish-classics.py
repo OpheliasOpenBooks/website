@@ -49,7 +49,7 @@ def reader(w,n):
  t=t.replace('Peter sneaks into Mr. McGregor’s garden, where a tempting feast becomes a perilous adventure.',desc)
  t=t.replace('<html lang="en">','<html lang="es">')
  t=re.sub(r'<p class="byline">.*?</p>',f'<p class="byline">{esc(author)} · {esc(year)} · {esc(place)}</p>',t,count=1)
- t=re.sub(r'<div class="source">[\s\S]*?</div>',f'<div class="source">Origen cultural: {esc(origin)}. Publicación: {esc(place)}, {esc(year)}. Texto histórico de dominio público en Estados Unidos. Fuente: Project Gutenberg, libro {num}. <a href="international-literature.html">Volver a International Literature</a>.</div>',t,count=1)
+ t=re.sub(r'<div class="source">[\s\S]*?</div>',f'<div class="source">Origen cultural: {esc(origin)}. Publicación: {esc(place)}, {esc(year)}. Texto histórico de dominio público en Estados Unidos. Fuente: Project Gutenberg, libro {num}. <a href="childrens-library.html#international-literature">Volver a International Literature</a>.</div>',t,count=1)
  t=t.replace('const EXPECTED_SECTIONS=1;',f'const EXPECTED_SECTIONS={n};')
  t=re.sub(r'function getNarrationParagraphs\(\)\{[\s\S]*?\n\}', 'function getNarrationParagraphs(){return pages[state.page]?.paragraphs||[];}',t,count=1)
  t=re.sub(r'function startupVoices\(synth\)\{[\s\S]*?\n\}',f"""function startupVoices(synth){{
@@ -81,7 +81,7 @@ def card(w):
  slug,title,author,num,year,place,origin,desc,minimum,locale=w
  return f'<article class="book-card"><div class="book-info"><span class="genre">{esc(origin)} · Español</span><h3>{esc(title)}</h3><p class="author">{esc(author)}</p><p class="publication">{esc(place)} · {esc(year)}</p><p class="blurb">{esc(desc)}</p><div class="book-actions"><a class="read-button" href="{slug}.html">Leer y escuchar →</a></div></div></article>'
 def main():
- page=(root/'international-literature.html').read_text();cat=(root/'catalog.html').read_text()
+ page=(root/'childrens-library.html').read_text();cat=(root/'catalog.html').read_text()
  completed=[];failed=[]
  with ThreadPoolExecutor(max_workers=3) as pool:
   futures=[pool.submit(fetch,w) for w in works]
@@ -103,7 +103,8 @@ def main():
     completed.append(slug);print('Imported',slug,count,flush=True)
    except Exception as e:failed.append(slug);print('FAILED',slug,str(e),flush=True)
  if completed:page=re.sub(r'<p id="spanish-empty">[\s\S]*?</p>','',page,count=1)
- write('international-literature.html',page);write('catalog.html',cat)
+ page=re.sub(r'(<p id="count" aria-live="polite">)\d+',lambda m:m.group(1)+str(page.count('class="book-card"')),page,count=1)
+ write('childrens-library.html',page);write('catalog.html',cat)
  write('editorial/international-import-results.json',json.dumps({'imported':completed,'failed':failed},indent=2))
  if not completed:raise SystemExit('No new Spanish titles imported')
 if __name__=='__main__':main()
