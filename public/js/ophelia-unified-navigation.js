@@ -7,6 +7,7 @@
     ['Browse all books', 'catalog.html'],
     ['Featured books', 'index.html#books'],
     ['Children’s Library', 'childrens-library.html'],
+    ['International Literature', 'international-literature.html'],
     ['Magazine Library', 'magazines.html'],
     ['Music Room', 'music.html'],
     ['Braille resources', 'index.html#braille'],
