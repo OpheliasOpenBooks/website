@@ -861,7 +861,7 @@
     if(!wordPositionControl){
       const wrap=document.createElement('div');
       wrap.id='ophelia-word-position';wrap.style.cssText='margin:12px 0;min-width:0;font:12px/1.4 Arial,sans-serif;color:inherit';
-      const label=document.createElement('label');label.htmlFor='ophelia-word-slider';label.textContent='Narration word position';
+      const label=document.createElement('label');label.htmlFor='ophelia-word-slider';label.textContent=document.documentElement.lang==='es'?'Posición de lectura':'Narration word position';
       const input=document.createElement('input');input.type='range';input.id='ophelia-word-slider';input.min='0';input.step='1';
       input.style.cssText='display:block;width:100%;accent-color:#58735e;margin:7px 0';
       const output=document.createElement('output');output.style.cssText='display:block;overflow-wrap:anywhere';
@@ -874,7 +874,7 @@
     const {wrap,input,output}=wordPositionControl;
     wrap.hidden=false;input.disabled=false;input.max=String(words.length-1);
     let dragging=false;
-    const display=(i)=>{i=Math.max(0,Math.min(words.length-1,i));output.textContent='Word '+(i+1)+' of '+words.length+' · '+words[i].word;input.setAttribute('aria-valuetext',output.textContent);};
+    const display=(i)=>{i=Math.max(0,Math.min(words.length-1,i));output.textContent=(document.documentElement.lang==='es'?'Palabra ':'Word ')+(i+1)+(document.documentElement.lang==='es'?' de ':' of ')+words.length+' · '+words[i].word;input.setAttribute('aria-valuetext',output.textContent);};
     input.oninput=()=>{dragging=true;display(Number(input.value));session.previewWord(Number(input.value));};
     input.onchange=()=>{dragging=false;session.seekWord(Number(input.value));};
     session.updateWordControl=i=>{if(dragging)return;input.value=String(i);display(i);};
@@ -1042,7 +1042,7 @@
       const tail=raw.slice(offset);
       const leading=tail.length-tail.trimStart().length;
       const start=offset+leading;
-      const spoken=raw===HISS_MARKER?'hiss':aliceVocabularyForSpeech(tail.trimStart().replace(/—\s*$/,'').trimEnd());
+      const spoken=options.preserveLanguageText?tail.trim():raw===HISS_MARKER?'hiss':aliceVocabularyForSpeech(tail.trimStart().replace(/—\s*$/,'').trimEnd());
       if(!spoken){complete(null);return;}
       const id=++serial,base=start;
       const VoiceUtterance=root.SpeechSynthesisUtterance;
@@ -1055,7 +1055,7 @@
       }
       u.rate=Number.isFinite(Number(source.rate))&&Number(source.rate)>0?Number(source.rate):libraryRate;
       // Preserve interrogative intonation on every chosen narrator voice.
-      if(/\?[”’"')\]]*\s*$/.test(spoken))
+      if(!options.preserveLanguageText&&/\?[”’"')\]]*\s*$/.test(spoken))
         u.pitch=Math.min(1.15,Math.max(1.11,u.pitch||1));
       // Preserve the original book's narration lifecycle and controls.
       u.onstart=e=>{if(id!==serial||disposed)return;session.updateWordControl?.(currentWord());notifyWord();source.onstart?.(e);};
@@ -1114,6 +1114,7 @@
   // Only bind controls actually present on a reading page. Never change the manuscript.
   (function synchronizeReaderPreferences(){
     const preferenceKey='ophelia-library-settings-v1';
+    const voicePreferenceKey=()=>{const lang=(document.documentElement?.lang||'en').split('-')[0].toLowerCase();return lang==='en'?'voice':'voice:'+lang;};
     const ids={size:['size','reader-size'],voice:['voice','reader-voice'],night:['dark','night'],auto:['autoturn','auto','auto-turn']};
     const element=(key)=>typeof document.getElementById==='function'?ids[key].map(id=>document.getElementById(id)).find(Boolean):null;
     const getStored=()=>{try{return JSON.parse(localStorage.getItem(preferenceKey)||'{}')||{};}catch{return {};}};
@@ -1154,8 +1155,9 @@
         const el=element(key);if(!el||el.dataset.opheliaLibraryBound)continue;
         el.dataset.opheliaLibraryBound='true';
         // Restore shared choices only after a book has initialized its own reader.
-        if(Object.prototype.hasOwnProperty.call(settings,key)){
-          const value=settings[key];
+        const storedKey=key==='voice'?voicePreferenceKey():key;
+        if(Object.prototype.hasOwnProperty.call(settings,storedKey)){
+          const value=settings[storedKey];
           if(key==='voice'){
             const selectVoice=()=>{if([...el.options].some(o=>o.value===value)&&el.value!==value){el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));}};
             selectVoice();
@@ -1172,7 +1174,7 @@
         el.addEventListener(event,()=>{
           if(key==='night'||key==='auto')commit(key,el.checked);
           else if(key==='size')commit(key,Number(el.value));
-          else commit(key,el.value);
+          else commit(storedKey,el.value);
         });
       }
     };
