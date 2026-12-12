@@ -48,7 +48,7 @@
     if(document.getElementById('ophelia-analytics-preferences')) return;
     const style=document.createElement('style');
     style.textContent=`
-      #ophelia-analytics-preferences{box-sizing:border-box;background:#f8f5ed;color:#263e35;border-bottom:1px solid #d4c8ae;padding:8px 16px;font:15px/1.5 Arial,sans-serif;position:relative;z-index:1;text-align:center}
+      #ophelia-analytics-preferences{box-sizing:border-box;background:#f8f5ed;color:#263e35;border-top:1px solid #d4c8ae;padding:12px 16px;font:15px/1.5 Arial,sans-serif;position:relative;text-align:center}
       #ophelia-analytics-preferences details{max-width:850px;margin:auto;text-align:left}
       #ophelia-analytics-preferences summary{cursor:pointer;text-align:center;text-decoration:underline;font:15px/1.5 Arial,sans-serif;color:#263e35}
       #ophelia-analytics-preferences p{margin:9px 0;color:#263e35;font:15px/1.5 Arial,sans-serif}
@@ -59,8 +59,8 @@
     `;
     document.head.appendChild(style);
     const box=document.createElement('section');box.id='ophelia-analytics-preferences';box.setAttribute('aria-label','Analytics privacy preferences');
-    const details=document.createElement('details');details.open=!choice;
-    const summary=document.createElement('summary');summary.textContent='Privacy & optional analytics';details.appendChild(summary);
+    const details=document.createElement('details');details.open=false;
+    const summary=document.createElement('summary');summary.textContent='Privacy & analytics preferences';details.appendChild(summary);
     const desc=document.createElement('p');desc.textContent='Our free library works whether or not you allow analytics. With your permission, Google Analytics measures visits, pages viewed, approximate region, device/browser information, referral sources and engagement. Google processes this data and uses analytics cookies to distinguish visits. We use these reports to improve the library, not for personalized advertising. Reading bookmarks and personal shelves are not intentionally sent to Analytics.';details.appendChild(desc);
     const more=document.createElement('p');more.append('Your preference is stored on this browser. You may change it here at any time; declining stops future Analytics collection on this browser. Learn more: ');
     const link=document.createElement('a');link.href='https://policies.google.com/technologies/partner-sites';link.textContent='How Google uses information from sites';link.target='_blank';link.rel='noopener noreferrer';more.appendChild(link);details.appendChild(more);
@@ -76,7 +76,7 @@
     [['Allow analytics','yes'],['Decline analytics','no']].forEach(([label,value])=>{
       const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=gpc&&value==='yes';b.addEventListener('click',()=>choose(value));buttons.appendChild(b);
     });
-    details.appendChild(buttons);box.appendChild(details);document.body.prepend(box);
+    details.appendChild(buttons);box.appendChild(details);document.body.appendChild(box);
     status.textContent=gpc?'Your browser’s Global Privacy Control is honored. Analytics is disabled.':choice==='yes'?'Optional analytics allowed.':choice==='no'?'Optional analytics declined.':'Analytics is off until you choose to allow it.';
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
