@@ -101,6 +101,8 @@ function getNarrationParagraphs(){
   let spoken=p.replace(/\bmagi\b/gi,'may-jai');
   // In this idiom, content means satisfaction: stress the second syllable.
   if(state.page===9 && page.sectionName==='The Kid And The Wolf') spoken=spoken.replace(/(\bheart['’]s\s+)content\b/gi,'$1kuhntent');
+  // Give the owl four distinct hoots in speech only, retaining the printed call.
+  if(state.page===25 && page.sectionName==='The Owl And The Grasshopper') spoken=spoken.replace(/\bhoo-hoo-hoo-oo-oo\b/gi,'who, who, who, who');
   return spoken;
  });
 }
