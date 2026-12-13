@@ -21,8 +21,8 @@
 #prose p{white-space:pre-line;margin:0 0 16px;line-height:1.65}
 /* Short illustrated pages preserve the original rhymes. */ #prose p{white-space:pre-line}#story-figure .picture-spread{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#story-figure .picture-spread a{flex:1 1 240px;min-width:0;display:block}#story-figure .picture-spread img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}
 #prose p.fable-moral{font-style:italic;text-align:center;margin-top:1.6em;color:var(--green)}
-#story-figure.wolf-and-kid{padding:0;overflow:hidden}
-#story-figure.wolf-and-kid .picture-spread img{max-height:none;height:auto;width:100%}
+#story-figure.full-width-art{padding:0;overflow:hidden}
+#story-figure.full-width-art .picture-spread img{max-height:none;height:auto;width:100%}
 </style>
 </head>
 <body>
@@ -257,10 +257,11 @@ function render(){if(!pages.length)return;const page=pages[state.page];
 
   $('poem-end').hidden=state.page!==pages.length-1;
  const figure=$('story-figure');
- const wolfAndKid=state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg');
- figure.classList.toggle('wolf-and-kid',!!wolfAndKid);
+ const fullWidthArt=(state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg')) ||
+   (state.page===1 && page.images?.[0]?.endsWith('/i002_th.jpg'));
+ figure.classList.toggle('full-width-art',!!fullWidthArt);
  figure.hidden=!page.images?.length;
- if(page.images?.length){const spread=document.createElement('div');spread.className='picture-spread';for(const src of page.images){const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener noreferrer';a.title='Enlarge original illustration';const im=document.createElement('img');if(wolfAndKid){
+ if(page.images?.length){const spread=document.createElement('div');spread.className='picture-spread';for(const src of page.images){const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener noreferrer';a.title='Enlarge original illustration';const im=document.createElement('img');if(fullWidthArt){
    im.onerror=()=>{im.onerror=null;a.href=im.src=src;};
    a.href=im.src=src.replace('_th.jpg','.jpg');
  }else im.src=src;
