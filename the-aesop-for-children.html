@@ -260,7 +260,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
 
   $('poem-end').hidden=state.page!==pages.length-1;
  const figure=$('story-figure');
- const fullWidthArt=state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg');
+ const fullWidthArt=(state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg')) || (state.page===5 && page.images?.[0]?.endsWith('/i006_th.jpg'));
  const tortoise=state.page===1 && page.images?.[0]?.endsWith('/i002_th.jpg');
  figure.classList.toggle('tortoise-art',!!tortoise);
  figure.classList.toggle('full-width-art',!!fullWidthArt);
