@@ -269,7 +269,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const wagonerArt=state.page===8 && page.images?.[0]==='public/art/aesop-page-009-hercules-and-the-wagoner.webp';
  const sticksArt=state.page===12 && page.images?.[0]==='public/art/aesop-page-013-the-bundle-of-sticks.webp';
  const oxenArt=state.page===15 && page.images?.[0]==='public/art/aesop-page-016-the-oxen-and-the-wheels.webp';
- const fullWidthArt=(state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg')) || (state.page===5 && page.images?.[0]?.endsWith('/i006_th.jpg')) || (state.page===16 && page.images?.[0]?.endsWith('/i014_th.jpg')) || filbertsArt || wagonerArt || sticksArt || oxenArt;
+ const fullWidthArt=(state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg')) || (state.page===5 && page.images?.[0]?.endsWith('/i006_th.jpg')) || (state.page===16 && page.images?.[0]?.endsWith('/i014_th.jpg')) || (state.page===20 && page.images?.[0]?.endsWith('/i018_th.jpg')) || filbertsArt || wagonerArt || sticksArt || oxenArt;
  const tortoise=state.page===1 && page.images?.[0]?.endsWith('/i002_th.jpg');
  figure.classList.toggle('tortoise-art',!!tortoise);
  figure.classList.toggle('full-width-art',!!fullWidthArt);
