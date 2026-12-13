@@ -23,6 +23,9 @@
 #prose p.fable-moral{font-style:italic;text-align:center;margin-top:1.6em;color:var(--green)}
 #story-figure.full-width-art{padding:0;overflow:hidden}
 #story-figure.full-width-art .picture-spread img{max-height:none;height:auto;width:100%}
+#story-figure.tortoise-art{padding:0;background:transparent}
+#story-figure.tortoise-art .picture-spread a{flex:0 1 auto;max-width:100%}
+#story-figure.tortoise-art .picture-spread img{width:100%;max-width:100%;height:auto;max-height:min(78vh,680px);max-height:min(78svh,680px);object-fit:contain;margin:auto;cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -257,13 +260,18 @@ function render(){if(!pages.length)return;const page=pages[state.page];
 
   $('poem-end').hidden=state.page!==pages.length-1;
  const figure=$('story-figure');
- const fullWidthArt=(state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg')) ||
-   (state.page===1 && page.images?.[0]?.endsWith('/i002_th.jpg'));
+ const fullWidthArt=state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg');
+ const tortoise=state.page===1 && page.images?.[0]?.endsWith('/i002_th.jpg');
+ figure.classList.toggle('tortoise-art',!!tortoise);
  figure.classList.toggle('full-width-art',!!fullWidthArt);
  figure.hidden=!page.images?.length;
  if(page.images?.length){const spread=document.createElement('div');spread.className='picture-spread';for(const src of page.images){const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener noreferrer';a.title='Enlarge original illustration';const im=document.createElement('img');if(fullWidthArt){
    im.onerror=()=>{im.onerror=null;a.href=im.src=src;};
    a.href=im.src=src.replace('_th.jpg','.jpg');
+ }else if(tortoise){
+   im.onload=()=>{const ratio=im.naturalWidth/im.naturalHeight;
+    a.style.width='min(100%, '+(78*ratio)+'vh, '+(680*ratio)+'px)';};
+   im.src=src;
  }else im.src=src;
  im.alt='Original Milo Winter illustration accompanying this fable';im.decoding='async';a.appendChild(im);spread.appendChild(a)}figure.replaceChildren(spread);}
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
