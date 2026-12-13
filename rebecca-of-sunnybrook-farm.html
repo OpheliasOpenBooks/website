@@ -25,7 +25,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="Rebecca of Sunnybrook Farm reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Rebecca of Sunnybrook Farm</h1><p class="byline">Kate Douglas Wiggin · First published 1903</p><p class="edition-note">The complete 1903 novel, with all 31 original chapters.</p></div>
- <aside style="text-align:center" id="dedication">TO MY MOTHER<br>  Her eyes as stars of Twilight fair;<br>  Like Twilight's, too, her dusky hair;<br>  But all things else about her drawn<br>  From May-time and the cheerful Dawn;<br>  A dancing Shape, an Image gay,<br>  To haunt, to startle, and way-lay.<br>                            Wordsworth.</aside><figure id="story-figure" hidden><img id="opening-art" src="public/art/rebecca-of-sunnybrook-farm.svg" alt="Rebecca of Sunnybrook Farm cover" loading="lazy"><figcaption>Rebecca of Sunnybrook Farm</figcaption></figure>
+ <aside style="text-align:center" id="dedication">TO MY MOTHER<br>  Her eyes as stars of Twilight fair;<br>  Like Twilight's, too, her dusky hair;<br>  But all things else about her drawn<br>  From May-time and the cheerful Dawn;<br>  A dancing Shape, an Image gay,<br>  To haunt, to startle, and way-lay.<br>                            Wordsworth.</aside><figure id="story-figure" hidden><img id="opening-art" src="public/art/rebecca-of-sunnybrook-farm.svg" alt="Rebecca of Sunnybrook Farm cover" loading="lazy"></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the complete Rebecca of Sunnybrook Farm…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Rebecca of Sunnybrook Farm · Complete 1903 edition</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -39,7 +39,7 @@
  <button type="button" class="quiet" id="settings-toggle" aria-expanded="false" aria-controls="reader-options">Settings</button>
  <div id="reader-options" hidden>
   <label class="setting-label" for="page">Go to page</label><select id="page" aria-label="Choose reading page" disabled><option>—</option></select>
-  <label class="setting-label" for="voice">Narrator (device voice)</label><select id="voice"><option value="">Automatic English voice</option></select>
+  <label class="setting-label" for="voice">Narrator (device voice)</label><select id="voice"><option value="">Automatic English voice · prefers Sonia</option></select>
   <label class="setting-label" for="speed">Narration speed <output id="speedview">1×</output></label><input id="speed" type="range" min="0.5" max="2" value="1" step="0.05">
   <label class="setting-label" for="size">Text size <output id="sizeview">20 px</output></label><input id="size" type="range" min="16" max="28" value="20" step="1">
   <label class="check"><input id="dark" type="checkbox"> Evening theme</label>
@@ -51,7 +51,7 @@
 </div>
 <div class="source">United States · 1903 · Kate Douglas Wiggin · Public-domain text from Project Gutenberg, ebook 498. Narration uses device voices.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.33"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -115,16 +115,14 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
-function getText(){
- const pg=pages[state.page];
- if(!pg)return '';
- const firstInSection=state.page===0||pages[state.page-1].section!==pg.section;
- const text=pg.paragraphs.join(' ');
- return (firstInSection?pg.sectionName+'. ':'')+text;
+// The shared narrator announces the heading once, only at the section opening.
+function readingParts(paragraphs){
+ const clean=paragraphs.map(p=>p.replaceAll('_','').replace(/,?--/g,'—').trim());
+ const engine=window.OpheliaNarration;
+ if(engine?.flowingProse)return engine.flowingProse(clean,speechChunks);
+ return speechChunks(clean.join(' ')).map(text=>({text}));
 }
-function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/Sonia/i.test(v.name))||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
-// This function is copied from the original Alice reader to preserve its exact
-// sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
+function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice&&/^en(?:-|$)/i.test(v.lang))||window.OpheliaNarration?.preferredEnglishVoices?.(voiceList)?.[0]||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
 function speechChunks(text){
  if(window.OpheliaNarration&&window.OpheliaNarration.speechChunks)return window.OpheliaNarration.speechChunks(text);
  const spokenText=window.OpheliaNarration ? window.OpheliaNarration.normalizeForSpeech(text) : text;
@@ -182,11 +180,15 @@ function speechChunks(text){
  return chunks;
 }
 
+let pageEndPause=0;
 function finishPage(token){
  if(token!==speechToken)return;
  speaking=false;paused=false;pageSpeechDone=false;speechQueue=[];updatePlay();
  note('Finished page '+(state.page+1)+'.');
- if(state.autoTurn&&state.page<pages.length-1){state.page++;save();render();startSpeech(0);}
+ if(state.autoTurn&&state.page<pages.length-1){
+  const advance=()=>{if(token!==speechToken)return;state.page++;save();render();startSpeech(0);};
+  if(pageEndPause)startTimer=setTimeout(advance,pageEndPause);else advance();
+ }
  else if(state.page===pages.length-1)note('You have finished Rebecca of Sunnybrook Farm.');
 }
 function startSpeech(startAt=speechResumeAt){
@@ -197,15 +199,18 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
+ const parts=readingParts(pages[state.page].paragraphs);
+ pageEndPause=parts.at(-1)?.pauseMs||0;
+ const chunks=parts.slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;
  let started=false,completed=0;
  const voice=pickVoice();
  // Queue all grammatical sentences for this page, as Alice does.
- speechQueue=chunks.map((t,i)=>{
-   const u=new SpeechSynthesisUtterance(t);let ended=false;
+ speechQueue=chunks.map((part,i)=>{
+   const u=new SpeechSynthesisUtterance(part.text);let ended=false;
+   u.__opheliaPauseMs=window.OpheliaNarration?.flowingPauseAfter?.(part,chunks[i+1]);
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
@@ -235,9 +240,12 @@ function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.m
 function render(){ $('dedication').hidden=state.page!==0;if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
- $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
- $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
+ $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read';$('chaptername').textContent=page.sectionName;
+ $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');p.replace(/,?--/g,'—').split('_').forEach((part,i)=>{
+   if(i%2){const em=document.createElement('em');em.textContent=part;el.append(em);}
+   else el.append(part);
+ });return el}));
+ $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=$('pagecount').textContent;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
  document.querySelector('.progress').setAttribute('aria-valuenow',Math.round((state.page+1)/pages.length*100));
@@ -254,7 +262,7 @@ function setupBook(raw){
  state.page=Math.max(0,Math.min(state.page,pages.length-1));
  $('loadbox').classList.add('hidden');render();save();note('The complete book is ready. Press Read aloud to begin.');
 }
-function updateVoices(){if(!('speechSynthesis' in window))return;voiceList=speechSynthesis.getVoices();$('voice').replaceChildren(new Option('Automatic English voice',''),...voiceList.filter(v=>/^en/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));$('voice').value=state.voice;}
+function updateVoices(){if(!('speechSynthesis' in window))return;voiceList=speechSynthesis.getVoices();$('voice').replaceChildren(new Option('Automatic English voice · prefers Sonia',''),...voiceList.filter(v=>/^en/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));$('voice').value=state.voice;}
 function applySettings(){$('speed').value=state.speed;$('speedview').value=state.speed+'×';$('size').value=state.size;$('sizeview').value=state.size+' px';$('dark').checked=state.night;$('autoturn').checked=state.autoTurn;document.body.classList.toggle('night',state.night);document.documentElement.style.setProperty('--text-size',state.size+'px');}
 ['prev','prev2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page-1)));
 ['next','next2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page+1)));
