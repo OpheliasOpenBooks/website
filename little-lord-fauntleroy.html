@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Little Lord Fauntleroy · Frances Hodgson Burnett · Ophelia’s Open Book">
 <meta property="og:description" content="A generous American boy discovers that he is heir to an English earldom.">
-<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/historical-cover-fallback.svg">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/little-lord-fauntleroy-cover.webp">
 <link rel="canonical" href="https://opheliasopenbooks.github.io/website/little-lord-fauntleroy.html">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -26,7 +26,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="Little Lord Fauntleroy reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Little Lord Fauntleroy</h1><p class="byline">Frances Hodgson Burnett · 1886 · United States</p><p class="edition-note">A generous American boy discovers that he is heir to an English earldom.</p></div>
- <figure id="story-figure" hidden><img src="public/art/historical-cover-fallback.svg" alt="" loading="lazy"></figure>
+ <figure id="story-figure" hidden><a href="public/art/little-lord-fauntleroy-cover.webp" target="_blank" rel="noopener noreferrer" title="Enlarge cover"><img src="public/art/little-lord-fauntleroy-cover.webp" alt="Watercolor cover for Little Lord Fauntleroy" loading="lazy"></a></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Little Lord Fauntleroy · Complete story</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -263,7 +263,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
 
   $('poem-end').hidden=state.page!==pages.length-1;
- $('story-figure').hidden=true;
+ $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
