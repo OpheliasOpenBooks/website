@@ -52,13 +52,13 @@
 </div>
 <div class="source">Origen cultural: Cuba. Publicación: Nueva York, Estados Unidos, 1889. Texto histórico de dominio público en Estados Unidos. Fuente: Project Gutenberg, libro 19898. <a href="childrens-library.html#international-literature">Volver a International Literature</a>.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=20261210-international2"></script>
+<script src="public/js/ophelia-narration.js?v=20261214-spanish"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
 const $=id=>document.getElementById(id);
 const STORAGE='ophelia-la-edad-de-oro-es-v1';
-const EXPECTED_SECTIONS=1;
+const EXPECTED_SECTIONS=28;
 let state={page:0, voice:'', speed:1, size:20, night:false, autoTurn:true, bookmark:-1};
 try{Object.assign(state,JSON.parse(localStorage.getItem(STORAGE)||'{}'));}catch{}
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}};
@@ -92,8 +92,24 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speechToken++;clearTimeout(startTimer);if('speechSynthesis' in window)window.speechSynthesis.cancel();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
-function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Leer en voz alta';}
-function getNarrationParagraphs(){return pages[state.page]?.paragraphs||[];}
+function updatePlay(){$('play').textContent=speaking?(paused?'▶ Continuar':'Ⅱ Pausar'):'▶ Leer en voz alta';}
+function getNarrationParagraphs(){
+ const page=pages[state.page];if(!page)return [];
+ const first=state.page===0||pages[state.page-1].section!==page.section;
+ const heading=page.sectionName.replace(/\b[IVXLCDM]+\b/g,m=>{if(!/^FÁBULAS? /i.test(page.sectionName))return m;let n=0,last=0;for(const ch of [...m].reverse()){const v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000}[ch];n+=v<last?-v:v;last=v;}return String(n);});
+ return first?[heading,...page.paragraphs]:page.paragraphs;
+}
+function spanishNarrationParts(paragraphs){
+ const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('es',{granularity:'sentence'}):null;
+ const out=[];
+ for(const p of paragraphs){
+  const text=p.replace(/^\s*—\s*/gm,'').replace(/\s*—\s*/g,', ').replace(/([?!.,;:])\s*,/g,'$1').replace(/[_*=]/g,'').replace(/\s+/g,' ').trim();
+  if(!text)continue;
+  const sentences=segmenter?[...segmenter.segment(text)].map(s=>s.segment.trim()):[text];
+  for(const sentence of sentences){if(!sentence)continue;let rest=sentence;while(rest.length>320){const cuts=[...rest.matchAll(/[,;:]\s+/g)].filter(m=>m.index>=90&&m.index<300);if(!cuts.length)break;const cut=cuts.at(-1).index+1;out.push({text:rest.slice(0,cut),pauseMs:15});rest=rest.slice(cut).trim();}if(rest)out.push({text:rest,pauseMs: /[.!?]$/.test(rest)?25:15});}
+ }
+ return out;
+}
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
 function speechChunks(text){
@@ -179,7 +195,7 @@ function startSpeech(startAt=speechResumeAt){
  const synth=window.speechSynthesis;
  const paragraphs=getNarrationParagraphs();
  const narrator=window.OpheliaNarration;
- const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('es',{granularity:'sentence'}):null; const parts=paragraphs.flatMap(p=>(segmenter?[...segmenter.segment(p)].map(s=>s.segment):[p]).map(s=>({text:s.trim()}))).filter(s=>s.text);
+ const parts=spanishNarrationParts(paragraphs);
  pageEndPause=parts.at(-1)?.pauseMs||0;
  const chunks=parts.slice(startAt);
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
@@ -204,7 +220,7 @@ function startSpeech(startAt=speechResumeAt){
   }
   speechQueue=chunks.map((part,i)=>{
    const u=new SpeechSynthesisUtterance(part.text);let ended=false;
-   u.__opheliaPauseMs=0;
+   u.__opheliaPauseMs=part.pauseMs||0;
    u.lang=voice?.lang||'es-US';if(voice)u.voice=voice;
    u.rate=state.speed;u.pitch=1;u.volume=1;
    u.onstart=()=>{
