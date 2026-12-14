@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Millions of Cats · Wanda Gág · Ophelia’s Open Book">
 <meta property="og:description" content="An elderly couple longs for one little cat, but a search for the prettiest kitten brings an astonishing crowd of cats to their doorstep.">
-<meta property="og:image" content="https://www.gutenberg.org/files/74181/74181-h/images/cover.jpg">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/millions-of-cats-cover.webp">
 <link rel="canonical" href="https://opheliasopenbooks.github.io/website/millions-of-cats.html">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -20,6 +20,7 @@
 #prose p.argument{font:700 13px/1.6 Georgia,serif;letter-spacing:1.8px;color:var(--gold);text-align:center}#story-figure img{max-height:340px;object-fit:contain}
 #prose p{white-space:pre-line;margin:0 0 16px;line-height:1.65}
 /* Short illustrated pages preserve the original rhymes. */ #prose p{white-space:pre-line}#story-figure .picture-spread{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#story-figure .picture-spread a{flex:1 1 240px;min-width:0;display:block}#story-figure .picture-spread img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}
+#book-cover{background:#f4edda;border-radius:3px;padding:8px;text-align:center}#book-cover img{display:block;width:auto;max-width:100%;height:auto;max-height:600px;margin:auto;object-fit:contain}#book-cover figcaption{margin:8px 0 2px}#book-cover[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -27,6 +28,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="Millions of Cats reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Millions of Cats</h1><p class="byline">Wanda Gág · 1928 · New York, United States · Coward-McCann, Inc.</p><p class="edition-note">An elderly couple longs for one little cat, but a search for the prettiest kitten brings an astonishing crowd of cats to their doorstep.</p></div>
+ <figure id="book-cover" hidden><a href="public/art/millions-of-cats-cover.webp" target="_blank" rel="noopener noreferrer" title="Enlarge cover"><img id="opening-art" src="public/art/millions-of-cats-cover.webp" alt="Original watercolor cover for Millions of Cats by Wanda Gág" loading="lazy" decoding="async"></a><figcaption>New cover illustration by Ophelia’s Open Book</figcaption></figure>
  <figure id="story-figure" hidden><img src="https://www.gutenberg.org/files/74181/74181-h/images/cover.jpg" alt="Original 1928 cover of Millions of Cats" loading="lazy"></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Millions of Cats · Complete story</span><button type="button" id="next2" disabled>Next page →</button></div>
@@ -253,6 +255,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
 
   $('poem-end').hidden=state.page!==pages.length-1;
+ $('book-cover').hidden=state.page!==0;
  const figure=$('story-figure');figure.hidden=!page.images?.length;
  if(page.images?.length){const spread=document.createElement('div');spread.className='picture-spread';for(const src of page.images){const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener noreferrer';a.title='Enlarge original illustration';const im=document.createElement('img');im.src=src;im.alt='Original Wanda Gág illustration accompanying this passage';im.decoding='async';a.appendChild(im);spread.appendChild(a)}figure.replaceChildren(spread);}
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
