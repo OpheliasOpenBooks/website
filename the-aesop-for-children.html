@@ -57,7 +57,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load the local text</strong><p>Please refresh this page to try again.</p></div>
  </aside>
 </div>
-<div class="source">Original illustrated edition: Chicago, United States · Rand McNally &amp; Company · 1919. Traditional fables attributed to Aesop of ancient Greece. Illustrated by Milo Winter. Includes all 147 fables and their original morals. Original artwork served by the source edition; pages 8, 9, 13, 16 and 24 include new illustrations by Ophelia’s Open Book. Source: <a href="https://www.gutenberg.org/ebooks/19994">Project Gutenberg ebook 19994</a>. Public domain in the United States. Text hosted by Ophelia’s Open Book. <a href="childrens-library.html">Return to Children’s Library</a>.</div>
+<div class="source">Original illustrated edition: Chicago, United States · Rand McNally &amp; Company · 1919. Traditional fables attributed to Aesop of ancient Greece. Illustrated by Milo Winter. Includes all 147 fables and their original morals. Original artwork served by the source edition; pages 8, 9, 13, 16, 24 and 29 include new illustrations by Ophelia’s Open Book. Source: <a href="https://www.gutenberg.org/ebooks/19994">Project Gutenberg ebook 19994</a>. Public domain in the United States. Text hosted by Ophelia’s Open Book. <a href="childrens-library.html">Return to Children’s Library</a>.</div>
 </div>
 <script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
@@ -272,12 +272,13 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const sticksArt=state.page===12 && page.images?.[0]==='public/art/aesop-page-013-the-bundle-of-sticks.webp';
  const oxenArt=state.page===15 && page.images?.[0]==='public/art/aesop-page-016-the-oxen-and-the-wheels.webp';
  const lionAssArt=state.page===23 && page.images?.[0]==='public/art/aesop-page-024-the-lion-and-the-ass.webp';
- const fullWidthArt=(state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg')) || (state.page===5 && page.images?.[0]?.endsWith('/i006_th.jpg')) || (state.page===16 && page.images?.[0]?.endsWith('/i014_th.jpg')) || (state.page===20 && page.images?.[0]?.endsWith('/i018_th.jpg')) || filbertsArt || wagonerArt || sticksArt || oxenArt || lionAssArt;
+ const ratElephantArt=state.page===28 && page.images?.[0]==='public/art/aesop-page-029-the-rat-and-the-elephant.webp';
+ const fullWidthArt=(state.page===0 && page.images?.[0]?.endsWith('/i001_th.jpg')) || (state.page===5 && page.images?.[0]?.endsWith('/i006_th.jpg')) || (state.page===16 && page.images?.[0]?.endsWith('/i014_th.jpg')) || (state.page===20 && page.images?.[0]?.endsWith('/i018_th.jpg')) || filbertsArt || wagonerArt || sticksArt || oxenArt || lionAssArt || ratElephantArt;
  const tortoise=state.page===1 && page.images?.[0]?.endsWith('/i002_th.jpg');
  figure.classList.toggle('tortoise-art',!!tortoise);
  figure.classList.toggle('full-width-art',!!fullWidthArt);
  figure.hidden=!page.images?.length;
- if(page.images?.length){const spread=document.createElement('div');spread.className='picture-spread';for(const src of page.images){const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener noreferrer';a.title=(filbertsArt||wagonerArt||sticksArt||oxenArt||lionAssArt)?'Enlarge illustration':'Enlarge original illustration';const im=document.createElement('img');if(fullWidthArt){
+ if(page.images?.length){const spread=document.createElement('div');spread.className='picture-spread';for(const src of page.images){const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener noreferrer';a.title=(filbertsArt||wagonerArt||sticksArt||oxenArt||lionAssArt||ratElephantArt)?'Enlarge illustration':'Enlarge original illustration';const im=document.createElement('img');if(fullWidthArt){
    im.onerror=()=>{im.onerror=null;a.href=im.src=src;};
    a.href=im.src=src.replace('_th.jpg','.jpg');
  }else if(tortoise){
@@ -285,7 +286,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
     a.style.width='min(100%, '+(78*ratio)+'vh, '+(680*ratio)+'px)';};
    im.src=src;
  }else im.src=src;
- im.alt=filbertsArt?'Watercolor illustration by Ophelia’s Open Book: a boy trying to free his hand from a pitcher of hazelnuts':wagonerArt?'Watercolor illustration by Ophelia’s Open Book: a farmer and his horses beside a wagon stuck in a muddy country road':sticksArt?'Watercolor illustration by Ophelia’s Open Book: a thoughtful father watches his three quarrelling sons outside a cottage':oxenArt?'Watercolor illustration by Ophelia’s Open Book: two oxen pull a heavily loaded wooden wagon along a country road':lionAssArt?'Watercolor illustration by Ophelia’s Open Book: a proud lion walks along a woodland path as a donkey brays at him':'Original Milo Winter illustration accompanying this fable';im.decoding='async';a.appendChild(im);spread.appendChild(a)}figure.replaceChildren(spread);}
+ im.alt=filbertsArt?'Watercolor illustration by Ophelia’s Open Book: a boy trying to free his hand from a pitcher of hazelnuts':wagonerArt?'Watercolor illustration by Ophelia’s Open Book: a farmer and his horses beside a wagon stuck in a muddy country road':sticksArt?'Watercolor illustration by Ophelia’s Open Book: a thoughtful father watches his three quarrelling sons outside a cottage':oxenArt?'Watercolor illustration by Ophelia’s Open Book: two oxen pull a heavily loaded wooden wagon along a country road':lionAssArt?'Watercolor illustration by Ophelia’s Open Book: a proud lion walks along a woodland path as a donkey brays at him':ratElephantArt?'Watercolor illustration by Ophelia’s Open Book: a proud rat watches a royal procession with a richly adorned elephant carrying the king, his dog and cat':'Original Milo Winter illustration accompanying this fable';im.decoding='async';a.appendChild(im);spread.appendChild(a)}figure.replaceChildren(spread);}
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
