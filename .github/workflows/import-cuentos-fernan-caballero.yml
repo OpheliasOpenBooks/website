@@ -1,0 +1,37 @@
+name: Import Fernán Caballero folklore
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-cuentos-fernan-caballero.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-cuentos-fernan-caballero
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install beautifulsoup4
+      - name: Import and validate all 64 indexed sections
+        run: python scripts/import-cuentos-fernan-caballero.py
+      - name: Commit validated reader
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cuentos-fernan-caballero-es.html childrens-library.html catalog.html public/books/cuentos-fernan-caballero-es.json sources/cuentos-fernan-caballero-es-wikisource.txt SOURCES-cuentos-fernan-caballero-es.md
+          git commit -m "Add Fernán Caballero Spanish folklore collection"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
