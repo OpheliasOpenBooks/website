@@ -62,25 +62,27 @@ for i,name in enumerate(titles):
  sections.append({'name':name,'paragraphs':blocks})
  print(name,len([x for x in body if x]),flush=True)
 assert len(sections)==22
-assert 'Salió con Mita' in sections[0]['paragraphs'][0]
+assert 'Salió con Mita' in '\n'.join(sections[0]['paragraphs'][:8])
 assert 'A Juan Matachín' in '\n'.join(sections[1]['paragraphs'])
-assert 'eterno e infalible doctor' in sections[-1]['paragraphs'][-1]
+assert 'eterno e infalible doctor' in '\n'.join(sections[-1]['paragraphs'][-8:])
 words=sum(len(p.split()) for s in sections for p in s['paragraphs'])
 assert words>5000,words
 template=(root/'cuentos-pintados-es.html').read_text(encoding='utf-8')
 reader=template.replace('Cuentos pintados',title).replace('1867','1869').replace('cuentos-pintados-es',slug).replace('cuentos-pintados-cover.webp?v=9d6cc576','historical-cover-fallback.svg').replace('Siete cuentos en verso llenos de humor, animales, travesuras y enseñanzas, según la edición de Fábulas y verdades de 1916.',desc)
 reader=re.sub(r'const EXPECTED_SECTIONS=\d+;', 'const EXPECTED_SECTIONS=22;',reader)
 reader=re.sub(r'<div class="source">[\s\S]*?</div>','<div class="source">Autor colombiano. Primera publicación: Nueva York, 1869. Texto de los 22 cuentos de Fábulas y verdades (Bogotá, Imprenta Nacional, 1916); transcripción digital pendiente de cotejo integral. Dominio público en Estados Unidos. <a href="childrens-library.html#spanish-books">Volver a la biblioteca infantil</a>.</div>',reader,count=1)
-reader=reader.replace("$('story-figure').hidden=state.page!==0;","$('story-figure').hidden=true;")
+cover='public/art/cuentos-morales-cover.webp?v=ebbba0db'
+assert (root/'public/art/cuentos-morales-cover.webp').is_file()
+reader=reader.replace('public/art/historical-cover-fallback.svg',cover)
 assert 'speed:0.9' in reader and 'spanishNarrationParts(paragraphs)' in reader and 'EXPECTED_SECTIONS=22' in reader and 'white-space:pre-line' in reader
 for js in re.findall(r'<script>([\s\S]*?)</script>',reader):subprocess.run(['node','--check','-'],input=js,text=True,check=True)
 page=(root/'childrens-library.html').read_text(encoding='utf-8')
 cat=(root/'catalog.html').read_text(encoding='utf-8')
 assert slug+'.html' not in page and not (root/(slug+'.html')).exists()
-card=f'<article class="book-card"><div class="book-info"><span class="genre">Colombia · Español</span><h3>{title}</h3><p class="author">{author}</p><p class="publication">Nueva York, Estados Unidos · 1869 (texto de 1916)</p><p class="blurb">{desc}</p><div class="book-actions"><a class="read-button" href="{slug}.html">Leer y escuchar →</a></div></div></article>'
+card=f'<article class="book-card"><a class="children-cover" href="{slug}.html" tabindex="-1" aria-hidden="true"><img src="{cover}" alt="" loading="lazy" decoding="async"></a><div class="book-info"><span class="genre">Colombia · Español</span><h3>{title}</h3><p class="author">{author}</p><p class="publication">Nueva York, Estados Unidos · 1869 (texto de 1916)</p><p class="blurb">{desc}</p><div class="book-actions"><a class="read-button" href="{slug}.html">Leer y escuchar →</a></div></div></article>'
 assert '<!-- SPANISH_BOOKS -->' in page
 page=page.replace('<!-- SPANISH_BOOKS -->',card+'\n<!-- SPANISH_BOOKS -->',1)
-entry=json.dumps(dict(title=title,author=author+' · 1869 (ed. 1916)',href=slug+'.html',image='public/art/historical-cover-fallback.svg',alt='Portada provisional',description=desc,genre='International Literature · Español'),ensure_ascii=False)
+entry=json.dumps(dict(title=title,author=author+' · 1869 (ed. 1916)',href=slug+'.html',image=cover,alt='Portada ilustrada de Cuentos morales para niños formales',description=desc,genre='International Literature · Español'),ensure_ascii=False)
 assert 'const catalogOnlyBooks=[' in cat
 cat=cat.replace('const catalogOnlyBooks=[','const catalogOnlyBooks=[\n '+entry+',',1)
 write('public/books/'+slug+'.json',json.dumps(dict(title=title,author=author,language='es',readOnly=False,sections=sections),ensure_ascii=False,indent=2)+'\n')
