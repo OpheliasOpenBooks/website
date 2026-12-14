@@ -1,0 +1,54 @@
+name: Extract Leyendas argentinas historical text
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/extract-leyendas-argentinas.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-leyendas-argentinas-source
+  cancel-in-progress: false
+jobs:
+  extract:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve verified public-domain 1909 facsimile
+        run: |
+          curl --fail --location --retry 3 --max-time 150 --user-agent 'OpheliasOpenBooks/1.0 (https://github.com/OpheliasOpenBooks/website; historical literature)' 'https://upload.wikimedia.org/wikipedia/commons/6/6c/Leyendas_argentinas_-_Ada_M._Eflein.pdf' -o /tmp/leyendas-argentinas.pdf
+          echo '950da53d31cbe9cd71e452d77b01a02e2d2175d9  /tmp/leyendas-argentinas.pdf' | sha1sum --check
+          pdfinfo /tmp/leyendas-argentinas.pdf
+      - name: Extract existing text layer and stage source for editorial review
+        run: |
+          mkdir -p sources editorial
+          pdftotext -enc UTF-8 -layout /tmp/leyendas-argentinas.pdf sources/leyendas-argentinas-es-1909-raw.txt
+          python - <<'PY'
+          import json, pathlib, re, hashlib
+          p=pathlib.Path('sources/leyendas-argentinas-es-1909-raw.txt')
+          s=p.read_text()
+          pages=s.split('\f')
+          if pages[-1].strip()=='' and len(pages)==286: pages.pop()
+          assert len(pages)==285, len(pages)
+          words=len(s.split())
+          assert words>20000, 'Scan text layer missing or too short; do not publish incomplete transcription.'
+          report={'edition':'Buenos Aires, Librería del Colegio, 1909','first_publication':1906,'source':'https://commons.wikimedia.org/wiki/File:Leyendas_argentinas_-_Ada_M._Eflein.pdf','pages':len(pages),'word_count':words,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'status':'unreviewed text layer; not published','page_index':[{'scan_page':i+1,'words':len(t.split()),'first_lines':[l.strip() for l in t.splitlines() if l.strip()][:8]} for i,t in enumerate(pages)]}
+          pathlib.Path('editorial/leyendas-argentinas-source-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print('Extracted',len(pages),'pages;',words,'words.')
+          print('Title and index samples:')
+          for i in list(range(8))+list(range(len(pages)-10,len(pages))):
+              print('SCAN PAGE',i+1);print(pages[i][:3500])
+          PY
+      - name: Preserve source without publishing unreviewed book
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/leyendas-argentinas-es-1909-raw.txt editorial/leyendas-argentinas-source-report.json SOURCES-leyendas-argentinas-es.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Stage historical Elflein text for editorial review"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
