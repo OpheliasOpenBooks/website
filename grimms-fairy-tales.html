@@ -30,7 +30,8 @@ function speak(){
  if(!window.OpheliaNarration?.speechChunks||!window.OpheliaNarration?.speakWithPauses){
   $('status').textContent='The narrator is unavailable; please refresh.';return;
  }
- const p=pages[current],narration=p.name+'. '+p.paragraphs.join(' ');
+ const p=pages[current],firstInStory=current===0||pages[current-1].story!==p.story;
+ const narration=(firstInStory?p.name+'. ':'')+p.paragraphs.join(' ');
  const chunks=window.OpheliaNarration.speechChunks(narration);
  if(!chunks.length)return;
  window.OpheliaNarration.clearReading();
