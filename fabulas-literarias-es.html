@@ -41,7 +41,7 @@
  <div id="reader-options" hidden>
   <label class="setting-label" for="page">Ir a la página</label><select id="page" aria-label="Choose reading page" disabled><option>—</option></select>
   <label class="setting-label" for="voice">Narrador (voz del dispositivo)</label><select id="voice"><option value="">Voz automática en español</option></select>
-  <label class="setting-label" for="speed">Velocidad de lectura <output id="speedview">1×</output></label><input id="speed" type="range" min="0.5" max="2" value="1" step="0.05">
+  <label class="setting-label" for="speed">Velocidad de lectura <output id="speedview">0.9×</output></label><input id="speed" type="range" min="0.5" max="2" value="0.9" step="0.05">
   <label class="setting-label" for="size">Tamaño del texto <output id="sizeview">20 px</output></label><input id="size" type="range" min="16" max="28" value="20" step="1">
   <label class="check"><input id="dark" type="checkbox"> Modo nocturno</label>
  </div>
@@ -59,8 +59,8 @@
 const $=id=>document.getElementById(id);
 const STORAGE='ophelia-fabulas-literarias-es-v1';
 const EXPECTED_SECTIONS=75;
-let state={page:0, voice:'', speed:1, size:20, night:false, autoTurn:true, bookmark:-1};
-try{Object.assign(state,JSON.parse(localStorage.getItem(STORAGE)||'{}'));}catch{}
+let state={page:0, voice:'', speed:0.9, size:20, night:false, autoTurn:true, bookmark:-1};
+try{Object.assign(state,JSON.parse(localStorage.getItem(STORAGE)||'{}'));if(state.spanishTempoVersion!==1&&Number(state.speed)===1)state.speed=0.9;state.spanishTempoVersion=1;localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}};
 let soundOn=true;
 let initialRender=true;
