@@ -1,0 +1,37 @@
+name: Import Luis Coloma children's tales
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-cuentos-para-ninos-coloma.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-coloma-childrens-tales
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install beautifulsoup4
+      - name: Import and validate six historical stories
+        run: python scripts/import-cuentos-para-ninos-coloma.py
+      - name: Commit validated book
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cuentos-para-ninos-coloma-es.html childrens-library.html catalog.html public/books/cuentos-para-ninos-coloma-es.json sources/cuentos-para-ninos-coloma-es-transcription.txt SOURCES-cuentos-para-ninos-coloma-es.md
+          git commit -m "Add Luis Coloma Spanish children's stories"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
