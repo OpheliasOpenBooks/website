@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Import and validate nine books of 157 fables
+      - name: Import and validate nine books of 157 fables including indented headings
         run: python scripts/import-fabulas-samaniego.py
       - name: Commit validated reader
         run: |
