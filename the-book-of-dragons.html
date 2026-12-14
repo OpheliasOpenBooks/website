@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Book of Dragons · E. Nesbit">
 <meta property="og:description" content="Eight magical stories of dragons, heroes, daring children and unexpected enchantment, presented in full in Ophelia’s own narrated reader.">
-<meta property="og:image" content="https://raw.githubusercontent.com/GITenberg/The-Book-of-Dragons_23661/master/23661-h/images/gs01.jpg">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/the-book-of-dragons-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 .book-heading{border-bottom:1px solid #e7dec9}.eyebrow{color:#985c3d}#story-figure img{display:block;max-width:100%;margin:auto} .source{padding-bottom:18px}
@@ -34,7 +34,7 @@
  <p class="edition-note" style="font:16px/1.7 Georgia,serif;max-width:760px;margin:15px auto 0">From a young king who opens a magical book of beasts to an ice dragon, a mysterious purple stranger, and the very last adventures of a brave young explorer, discover all eight of E. Nesbit’s witty, enchanting dragon tales. This complete collection includes the dedication to Rosamund and illustrations from an early edition.</p>
  <p style="font:13px Georgia,serif;margin-top:13px"><a href="catalog.html">← Back to the Library Catalog</a></p></div>
  <figure id="story-figure" hidden>
- <img id="opening-art" src="https://raw.githubusercontent.com/GITenberg/The-Book-of-Dragons_23661/master/23661-h/images/gs01.jpg" alt="Historic frontispiece illustration of The Book of Dragons by H. R. Millar" loading="eager" style="max-height:510px;width:auto;max-width:100%;margin:0 auto;object-fit:contain" onerror="this.onerror=null;this.src='public/art/historical-cover-fallback.svg'">
+ <img id="opening-art" src="public/art/the-book-of-dragons-cover.webp" alt="Photographic cover for The Book of Dragons" loading="eager" style="max-height:510px;width:auto;max-width:100%;margin:0 auto;object-fit:contain" onerror="this.onerror=null;this.src='public/art/historical-cover-fallback.svg'">
  <figcaption>Original early-edition illustration · H. R. Millar · Public domain · <a href="https://www.gutenberg.org/ebooks/23661" target="_blank" rel="noopener noreferrer">Historical illustrated transcription</a></figcaption>
  </figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the complete novel…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
@@ -262,14 +262,15 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const plates=[[0,1,2],[3,4],[5,6],[7,8]];
  const plateNames=["gs01.jpg","gs02.jpg","gs05.jpg","gs08.jpg","gs11.jpg","gs14.jpg","gs17.jpg","gs20.jpg","gs23.jpg"];
  const artIndex=plates[state.book-1]?.[page.section];
- const showArt=Number.isInteger(artIndex)&&(state.page===0||pages[state.page-1]?.section!==page.section);
+ const showCover=state.book===1&&state.page===0;
+ const showArt=showCover||Number.isInteger(artIndex)&&(state.page===0||pages[state.page-1]?.section!==page.section);
  $('story-figure').hidden=!showArt;
  if(showArt){
-   const image=$('opening-art'),src='https://raw.githubusercontent.com/GITenberg/The-Book-of-Dragons_23661/master/23661-h/images/'+plateNames[artIndex];
+   const image=$('opening-art'),src=showCover?'public/art/the-book-of-dragons-cover.webp':'https://raw.githubusercontent.com/GITenberg/The-Book-of-Dragons_23661/master/23661-h/images/'+plateNames[artIndex];
    if(image.getAttribute('src')!==src)image.setAttribute('src',src);
-   image.alt=artIndex===0?'Historic title illustration for The Book of Dragons':'Original H. R. Millar illustration opening '+page.sectionName;
+   image.alt=showCover?'Photographic cover for The Book of Dragons':artIndex===0?'Historic title illustration for The Book of Dragons':'Original H. R. Millar illustration opening '+page.sectionName;
    const figcaption=$('story-figure').querySelector('figcaption');
-   figcaption.textContent='Historic H. R. Millar illustration · '+page.sectionName+' · Public domain';
+   figcaption.textContent=showCover?'Cover illustration by Ophelia’s Open Book':'Historic H. R. Millar illustration · '+page.sectionName+' · Public domain';
  }
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(p.includes('\n'))el.classList.add('original-lines');return el}));
