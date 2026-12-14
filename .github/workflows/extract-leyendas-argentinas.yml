@@ -17,6 +17,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Install PDF extraction utilities
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          command -v pdfinfo
+          command -v pdftotext
       - name: Retrieve verified public-domain 1909 facsimile
         run: |
           curl --fail --location --retry 3 --max-time 150 --user-agent 'OpheliasOpenBooks/1.0 (https://github.com/OpheliasOpenBooks/website; historical literature)' 'https://upload.wikimedia.org/wikipedia/commons/6/6c/Leyendas_argentinas_-_Ada_M._Eflein.pdf' -o /tmp/leyendas-argentinas.pdf
