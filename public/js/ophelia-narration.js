@@ -1,5 +1,5 @@
 /* Ophelia's Open Book — shared spoken-text preparation.
- * Version 1.4.33. Load before each reader's inline narration code.
+ * Version 1.4.34. Load before each reader's inline narration code.
  *
  * Normalize only the words sent to speech synthesis: the printed book,
  * headings, pagination, bookmarks and original manuscripts are unchanged.
@@ -808,6 +808,24 @@
   // Browser-native pause/resume can restart unpredictably in some OS voices.
   // Announce section headings without inserting them into the manuscript or
   // the reader's paragraph pagination. All standard readers share this queue.
+  // Children’s readers with their own complete opening announcements must not
+  // get a second heading from the common speech queue. Keep their local wording.
+  const childrenReaderHeadings=new Set(["winnie-the-pooh.html","the-wind-in-the-willows.html","black-beauty.html","through-the-looking-glass.html","the-adventures-of-pinocchio.html","the-wonderful-wizard-of-oz.html","peter-pan.html","five-children-and-it.html","the-enchanted-castle.html","the-book-of-dragons.html","the-princess-and-the-goblin.html","the-princess-and-curdie.html","the-secret-garden.html","anne-of-green-gables.html","heidi.html","penrod.html","the-jungle-book.html","the-second-jungle-book.html","the-secret-of-the-old-clock.html","the-hidden-staircase.html","merry-adventures-of-robin-hood.html","andersen-fairy-tales.html","grimms-fairy-tales.html","more-grimm-fairy-tales.html","tales-of-mother-goose.html"]);
+  const childrenReaderPaths=new Set(["the-aesop-for-children.html","millions-of-cats.html","the-velveteen-rabbit.html","winnie-the-pooh.html","the-house-at-pooh-corner.html","bambi.html","the-wind-in-the-willows.html","black-beauty.html","the-life-and-adventures-of-santa-claus.html","twas-the-night-before-christmas.html","the-tale-of-peter-rabbit.html","the-tale-of-squirrel-nutkin.html","the-tailor-of-gloucester.html","the-tale-of-benjamin-bunny.html","the-tale-of-two-bad-mice.html","the-tale-of-mrs-tiggy-winkle.html","the-tale-of-mr-jeremy-fisher.html","the-tale-of-tom-kitten.html","the-tale-of-jemima-puddle-duck.html","the-tale-of-the-flopsy-bunnies.html","reader.html","through-the-looking-glass.html","andersen-fairy-tales.html","grimms-fairy-tales.html","more-grimm-fairy-tales.html","tales-of-mother-goose.html","the-adventures-of-pinocchio.html","the-wonderful-wizard-of-oz.html","peter-pan.html","five-children-and-it.html","the-phoenix-and-the-carpet.html","the-enchanted-castle.html","the-book-of-dragons.html","the-princess-and-the-goblin.html","the-princess-and-curdie.html","a-wonder-book.html","tanglewood-tales.html","the-water-babies.html","the-blue-fairy-book.html","the-red-fairy-book.html","the-green-fairy-book.html","the-yellow-fairy-book.html","the-story-of-doctor-dolittle.html","the-secret-garden.html","anne-of-green-gables.html","rebecca-of-sunnybrook-farm.html","heidi.html","little-women.html","penrod.html","little-men.html","jos-boys.html","little-lord-fauntleroy.html","the-railway-children.html","pollyanna.html","a-little-princess.html","pollyanna-grows-up.html","tom-sawyer.html","huckleberry-finn.html","the-swiss-family-robinson.html","treasure-island.html","the-jungle-book.html","the-second-jungle-book.html","swallows-and-amazons.html","the-secret-of-the-old-clock.html","the-hidden-staircase.html","the-bungalow-mystery.html","the-mystery-at-lilac-inn.html","the-children-of-the-new-forest.html","hans-brinker.html","the-story-of-king-arthur-and-his-knights.html","merry-adventures-of-robin-hood.html","raton-perez-es.html","fabulas-literarias-es.html","la-edad-de-oro-es.html"]);
+  function childrenQueueHasHeading(utterances,heading,rawHeading){
+    // Match a complete heading even if sentence grouping joins it to prose,
+    // or splits a title and subtitle into different utterances.
+    const tokens=value=>Array.from(String(value||'').matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu),m=>({word:m[0].normalize('NFKC').toLowerCase().replace(/’/g,"'"),end:m.index+m[0].length}));
+    const queue=utterances.slice(0,5).map(u=>String(u.text||'')).join(' ');
+    const actual=tokens(queue);
+    const candidates=[heading,rawHeading,normalizeForSpeech(heading),normalizeForSpeech(rawHeading)];
+    return candidates.some(candidate=>{
+      const expected=tokens(candidate);
+      if(!expected.length||expected.length>actual.length||!expected.every((w,i)=>w.word===actual[i].word))return false;
+      const rest=queue.slice(actual[expected.length-1].end);
+      return !rest.trim()||/^\s*[.!?;:·•—–]/u.test(rest);
+    });
+  }
   function openingSectionAnnouncement(utterances){
     if(!utterances?.length||typeof state==='undefined'||
        !Number.isInteger(state?.page))return '';
@@ -829,6 +847,9 @@
     let name=String(page.sectionName||studioHeading||
       document.getElementById('chaptername')?.textContent||'').trim();
     if(!name)return '';
+    const readerPath=(root.location?.pathname||'').split('/').pop();
+    if(childrenReaderHeadings.has(readerPath))return '';
+    const rawHeading=name;
     if(/^explanatory$/i.test(name))name='Explanatory Note';
     if(/^chapter\s+the\s+last$/i.test(name))
       name='Chapter '+page.section+'. The Last';
@@ -844,6 +865,7 @@
     if(name===name.toUpperCase()&&/[A-Z]/.test(name))
       name=name.toLowerCase().replace(/(^|[.!?]\s+)[a-z]/g,m=>m.toUpperCase());
     const announcement=name+'.';
+    if(childrenReaderPaths.has(readerPath)&&childrenQueueHasHeading(utterances,announcement,rawHeading))return '';
     // Existing per-book chapter intros (e.g. Franklin and Huck) are authoritative.
     if(String(utterances[0].text||'').trim().toLocaleLowerCase()===announcement.toLocaleLowerCase())
       return '';
@@ -1211,5 +1233,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.33',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.34',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
