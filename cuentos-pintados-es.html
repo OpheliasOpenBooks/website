@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cuentos pintados · Rafael Pombo · Ophelia’s Open Book">
 <meta property="og:description" content="Siete cuentos en verso llenos de humor, animales, travesuras y enseñanzas, según la edición de Fábulas y verdades de 1916.">
-<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/historical-cover-fallback.svg">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/cuentos-pintados-cover.webp?v=9d6cc576">
 <link rel="canonical" href="https://opheliasopenbooks.github.io/website/cuentos-pintados-es.html">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -26,7 +26,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="Cuentos pintados reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Cuentos pintados</h1><p class="byline">Rafael Pombo · 1867 · Nueva York, Estados Unidos</p><p class="edition-note">Siete cuentos en verso llenos de humor, animales, travesuras y enseñanzas, según la edición de Fábulas y verdades de 1916.</p></div>
- <figure id="story-figure" hidden><a href="public/art/historical-cover-fallback.svg" target="_blank" rel="noopener noreferrer" title="Ampliar portada"><img src="public/art/historical-cover-fallback.svg" alt="Portada ilustrada de Cuentos pintados" loading="lazy"></a></figure>
+ <figure id="story-figure" hidden><a href="public/art/cuentos-pintados-cover.webp?v=9d6cc576" target="_blank" rel="noopener noreferrer" title="Ampliar portada"><img src="public/art/cuentos-pintados-cover.webp?v=9d6cc576" alt="Portada ilustrada de Cuentos pintados" loading="lazy"></a></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparando el texto…</p></div><div id="poem-end" class="endmark" hidden>Fin</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Página anterior</button><span id="footcount">Cuentos pintados · Complete story</span><button type="button" id="next2" disabled>Página siguiente →</button></div>
 </main>
@@ -263,7 +263,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
 
   $('poem-end').hidden=state.page!==pages.length-1;
- $('story-figure').hidden=true;
+ $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Página '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
