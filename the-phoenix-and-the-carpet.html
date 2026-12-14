@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Phoenix and the Carpet · E. Nesbit · Ophelia’s Open Book">
 <meta property="og:description" content="Five children discover a magical carpet and a golden Phoenix, leading to a series of extraordinary adventures.">
-<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/historical-cover-fallback.svg">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/the-phoenix-and-the-carpet-cover.webp">
 <link rel="canonical" href="https://opheliasopenbooks.github.io/website/the-phoenix-and-the-carpet.html">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -27,7 +27,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="The Phoenix and the Carpet reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Phoenix and the Carpet</h1><p class="byline">E. Nesbit · 1904 · London, United Kingdom · George Newnes Ltd.</p><p class="edition-note">Five children discover a magical carpet and a golden Phoenix, leading to a series of extraordinary adventures.</p></div>
- <figure id="story-figure" hidden><img src="public/art/historical-cover-fallback.svg" alt="" loading="lazy"></figure>
+ <figure id="story-figure" hidden><a href="public/art/the-phoenix-and-the-carpet-cover.webp" target="_blank" rel="noopener noreferrer" title="Enlarge cover"><img src="public/art/the-phoenix-and-the-carpet-cover.webp" alt="Watercolor cover for The Phoenix and the Carpet" loading="lazy"></a></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">The Phoenix and the Carpet · Complete story</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -264,7 +264,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
 
   $('poem-end').hidden=state.page!==pages.length-1;
- $('story-figure').hidden=true;
+ $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
