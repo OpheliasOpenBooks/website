@@ -1,0 +1,37 @@
+name: Import Cuentos de la selva
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-cuentos-de-la-selva.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-cuentos-de-la-selva
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install beautifulsoup4
+      - name: Import and validate the eight original stories
+        run: python scripts/import-cuentos-de-la-selva.py
+      - name: Publish validated reader
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cuentos-de-la-selva-es.html childrens-library.html catalog.html public/books/cuentos-de-la-selva-es.json sources/cuentos-de-la-selva-es-wikisource.txt SOURCES-cuentos-de-la-selva-es.md
+          git commit -m "Add original Spanish Cuentos de la selva reader"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
