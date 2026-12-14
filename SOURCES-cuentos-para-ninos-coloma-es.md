@@ -1,0 +1,5 @@
+# Cuentos para niños
+
+Luis Coloma (1851–1915). Historical Spanish collection; the six titles match the sixth Bilbao edition, but the precise print edition underlying this alternative transcription is unspecified. Underlying historical text is public domain in the United States. Digital source: textos.info, Edu Robsy, 10 January 2019, https://www.textos.info/luis-coloma/cuentos-para-ninos/ebook. Bibliographic comparison: Biblioteca Virtual Miguel de Cervantes, https://www.cervantesvirtual.com/obra/cuentos-para-ninos--0/. The Cervantes server returned HTTP 403, so its transcription was not imported. Only original historical text is reused, not modern editorial annotations or site design. SHA256 of retrieved HTML: ebbcba2e5bf8876f9964d881b4a3345d9273bb948729963ab7671ba685c4067b.
+
+Six stories: Historia de un cuento, Las dos madres, Periquillo sin miedo, La camisa del hombre feliz, Las tres perlas, ¡Porrita componte!.... Word counts: [5321, 1071, 3645, 1815, 3261, 1910]. Dialogue spelling and original dialect retained; honorific abbreviations expanded; footnotes and print furniture excluded. Full narration review pending.
