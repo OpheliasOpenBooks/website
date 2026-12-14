@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Aesop for Children · Aesop · Ophelia’s Open Book">
 <meta property="og:description" content="A collection of 147 timeless fables with their original morals and delightful illustrations by Milo Winter.">
-<meta property="og:image" content="https://www.gutenberg.org/files/19994/19994-h/images/frontis_th.jpg">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/the-aesop-for-children-cover.webp">
 <link rel="canonical" href="https://opheliasopenbooks.github.io/website/the-aesop-for-children.html">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -26,6 +26,7 @@
 #story-figure.tortoise-art{padding:0;background:transparent}
 #story-figure.tortoise-art .picture-spread a{flex:0 1 auto;max-width:100%}
 #story-figure.tortoise-art .picture-spread img{width:100%;max-width:100%;height:auto;max-height:min(78vh,680px);max-height:min(78svh,680px);object-fit:contain;margin:auto;cursor:zoom-in}
+#book-cover{background:#f4edda;border-radius:3px;padding:8px;text-align:center}#book-cover img{display:block;width:auto;max-width:100%;height:auto;max-height:600px;margin:auto;object-fit:contain}#book-cover figcaption{margin:8px 0 2px}#book-cover[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -33,6 +34,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="The Aesop for Children reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Aesop for Children</h1><p class="byline">Aesop · 1919 · Chicago, United States · Rand McNally &amp; Company</p><p class="edition-note">A collection of 147 timeless fables with their original morals and delightful illustrations by Milo Winter.</p></div>
+ <figure id="book-cover" hidden><a href="public/art/the-aesop-for-children-cover.webp" target="_blank" rel="noopener noreferrer" title="Enlarge cover"><img id="opening-art" src="public/art/the-aesop-for-children-cover.webp" alt="Original watercolor cover for The Aesop for Children, with animals from the fables" loading="lazy" decoding="async"></a><figcaption>New cover illustration by Ophelia’s Open Book</figcaption></figure>
  <figure id="story-figure" hidden><img src="https://www.gutenberg.org/files/19994/19994-h/images/frontis_th.jpg" alt="Original Milo Winter frontispiece" loading="lazy"></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">The Aesop for Children · Complete story</span><button type="button" id="next2" disabled>Next page →</button></div>
@@ -57,7 +59,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load the local text</strong><p>Please refresh this page to try again.</p></div>
  </aside>
 </div>
-<div class="source">Original illustrated edition: Chicago, United States · Rand McNally &amp; Company · 1919. Traditional fables attributed to Aesop of ancient Greece. Illustrated by Milo Winter. Includes all 147 fables and their original morals. Original artwork served by the source edition; pages 8, 9, 13, 16, 24, 29 and 33 include new illustrations by Ophelia’s Open Book. Source: <a href="https://www.gutenberg.org/ebooks/19994">Project Gutenberg ebook 19994</a>. Public domain in the United States. Text hosted by Ophelia’s Open Book. <a href="childrens-library.html">Return to Children’s Library</a>.</div>
+<div class="source">Original illustrated edition: Chicago, United States · Rand McNally &amp; Company · 1919. Traditional fables attributed to Aesop of ancient Greece. Illustrated by Milo Winter. Includes all 147 fables and their original morals. New cover illustration by Ophelia’s Open Book. Original artwork served by the source edition; pages 8, 9, 13, 16, 24, 29 and 33 include new illustrations by Ophelia’s Open Book. Source: <a href="https://www.gutenberg.org/ebooks/19994">Project Gutenberg ebook 19994</a>. Public domain in the United States. Text hosted by Ophelia’s Open Book. <a href="childrens-library.html">Return to Children’s Library</a>.</div>
 </div>
 <script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
@@ -266,6 +268,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(page.morals?.includes(p))el.classList.add('fable-moral'); return el}));
 
   $('poem-end').hidden=state.page!==pages.length-1;
+ $('book-cover').hidden=state.page!==0;
  const figure=$('story-figure');
  const filbertsArt=state.page===7 && page.images?.[0]==='public/art/aesop-page-008-the-boy-and-the-filberts.webp';
  const wagonerArt=state.page===8 && page.images?.[0]==='public/art/aesop-page-009-hercules-and-the-wagoner.webp';
