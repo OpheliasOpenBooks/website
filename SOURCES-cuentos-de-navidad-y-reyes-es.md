@@ -1,0 +1,3 @@
+# Cuentos de Navidad y Reyes
+
+Emilia Pardo Bazán (1851–1921). First published 1902, Spain. Public-domain historical text from Project Gutenberg ebook 55812, proofread by the Online Distributed Proofreading Team. Source: https://www.gutenberg.org/files/55812/55812-h/55812-h.htm. SHA256: 69c9c8672814a87de31c1dde1a07e0342061789d09f62d39121707850126d4dd. Only the first collection, 18 complete stories, is included. Print page numbers and note markers removed, common honorifics expanded, and original spelling retained. Narration review pending. Story word counts: [1085, 1230, 1283, 1487, 2067, 1768, 2150, 1746, 1520, 2095, 1879, 1225, 1761, 1852, 1017, 1221, 1891, 2167].
