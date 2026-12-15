@@ -29,7 +29,7 @@ for i,name in enumerate(names):
  ps=[]
  for e in content.find_all(['p','h1','h2','h3','h4','h5','h6']):
   if e.find_parent(['p','table','figure']):continue
-  t=clean(e.get_text()).replace('M. (Monsieur)', 'Monsieur').replace('Mme (Madame)', 'Madame').replace('Mlle (Mademoiselle)', 'Mademoiselle')
+  t=clean(e.get_text()).replace('M. (Monsieur)', 'Monsieur').replace('Mme (Madame)', 'Madame').replace('Mlle (Mademoiselle)', 'Mademoiselle').replace('dejouer comme auparavant','de jouer comme auparavant')
   t=re.sub(r'\[\s*\d+\s*\]','',t).strip()
   if not t or key(t)==key(name) or re.fullmatch(r'[\s*·—._-]+',t):continue
   if key(t).startswith('findelhistoireduncassenoisette'):continue
@@ -42,8 +42,14 @@ for i,name in enumerate(names):
   if i==0:ps=['Où il est expliqué comment l’auteur fut contraint de raconter l’histoire du Casse-Noisette de Nuremberg.']+ps[start:]
   else:ps=ps[start:]
  if i==12:
-  end=next(j for j,p in enumerate(ps) if p.startswith('Si bien qu’à l’heure qu’il est'))
-  ps=ps[:end+1]
+  # Match the verified final words even when the source joins paragraphs.
+  ends=[j for j,p in enumerate(ps) if 'yeuxpourlesvoir' in key(p)]
+  if not ends:
+   print('Final chapter tail:',repr(ps[-6:]),flush=True)
+   raise ValueError('Confirmed final sentence not found')
+  ps=ps[:ends[-1]+1]
+  ps[-1]=re.split(r"\bFIN\s+DE\s+L[’']\s*HISTOIRE\b",ps[-1],maxsplit=1,flags=re.I)[0].strip()
+  assert key(ps[-1]).endswith('yeuxpourlesvoir'),repr(ps[-1][-400:])
  assert len(ps)>5 and sum(len(p.split()) for p in ps)>250,(name,len(ps))
  assert not any('\ufffd' in p or 'Wikisource' in p or 'Récupérée de' in p for p in ps),name
  sections.append(dict(name=name,paragraphs=ps))
@@ -51,7 +57,7 @@ for i,name in enumerate(names):
 counts=[sum(len(p.split()) for p in x['paragraphs']) for x in sections]
 assert len(sections)==13 and sum(counts)>22000,counts
 assert 'Nuremberg' in sections[1]['paragraphs'][0]
-assert 'miraculeuses' in sections[-1]['paragraphs'][-1]
+assert 'miraculeuses' in ' '.join(sections[-1]['paragraphs'][-3:])
 def write(path,s):
  p=root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s,encoding='utf-8')
 reader=(root/'piccoli-eroi-it.html').read_text(encoding='utf-8')
