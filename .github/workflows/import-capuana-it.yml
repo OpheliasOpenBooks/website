@@ -1,0 +1,37 @@
+name: Import Capuana original Italian fairy tales
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-capuana-it.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-capuana-italian
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install beautifulsoup4
+      - name: Import and validate all 19 fairy tales and front matter
+        run: python scripts/import-capuana-it.py
+      - name: Commit validated book
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cera-una-volta-capuana-it.html childrens-library.html catalog.html public/books/cera-una-volta-capuana-it.json sources/cera-una-volta-capuana-it-credits.txt SOURCES-cera-una-volta-capuana-it.md
+          git commit -m "Add Capuana original Italian fairy tales to children's library"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
