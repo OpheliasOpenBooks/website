@@ -239,6 +239,9 @@ function render(){if(!pages.length)return;const page=pages[state.page];
 function setupBook(parsed){
  if(parsed.length!==2)throw Error('Sleepy Hollow requires both the original tale and its postscript.');
  const paged=paginate(parsed);
+ // The reader already displays the title and announces the opening section.
+ // Remove only the duplicate printed title after pagination to preserve saved pages.
+ if(paged[0]?.paragraphs[0]==='THE LEGEND OF SLEEPY HOLLOW')paged[0].paragraphs.shift();
  if(paged.length<2)throw Error('Unable to prepare the complete book.');
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((part,i)=>new Option(part.name,i)));
