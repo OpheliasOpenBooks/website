@@ -14,30 +14,36 @@ def parse(data):
  for el in list(soup.select('script,style,nav,figure,figcaption,.figcenter,.figleft,.figright,.caption,.pagenum,.pageNum,.footnote,.fnanchor,.footnotes')):
   if el.parent:el.decompose()
  sections=[];pref=[]
- for el in soup.find_all(['h1','h2','h3','h4','h5','h6','p','div']):
-  if el.name=='div' and (el.find(['p','div','h1','h2','h3','h4','h5','h6']) or 'poem' not in el.get('class',[])):continue
-  if el.find_parent(['p','table','figure']):continue
+ for el in soup.find_all(['h1','h2','h3','h4','h5','h6','p','div','pre','blockquote']):
+  if el.name in ('div','blockquote') and el.find(['p','div','pre','blockquote','h1','h2','h3','h4','h5','h6']):continue
+  if el.find_parent(['p','pre','table','figure']):continue
   txt=clean(el.get_text())
-  txt=re.sub(r'\[\s*\d+\s*\]','',txt).strip()
+  txt=re.sub(r'\[\s*\d+\s*\]','',txt).replace('_','').strip()
   if not txt:continue
-  if not sections and ('Questo libro è la semplice storia' in txt or txt.startswith('Le allegre scampagnate') or txt.startswith('Questo libro è dedicato')):pref.append(txt);continue
-  if el.name.startswith('h'):
-   if sections and key(txt) in ('fine','indice'):break
-   if len(sections)<len(names) and key(txt)==key(names[len(sections)]):
-    sections.append({'name':names[len(sections)],'paragraphs':[]})
-   elif sections:
-    # Preserve internal subheadings instead of silently deleting them.
-    sections[-1]['paragraphs'].append(txt)
-   continue
+  k=key(txt)
+  if not sections and (txt.startswith('Questo libro è la semplice storia') or txt.startswith('Le allegre scampagnate') or txt.startswith('Questo libro è dedicato')):pref.append(txt);continue
+  if sections and k in ('fine','indice') and (el.name.startswith('h') or len(sections)==len(names)):break
+  if len(sections)<len(names):
+   expected=names[len(sections)]
+   valid={key(expected)}
+   if expected=='Ricordi della fiera':valid.add(key('Ricordi della fiera (dal taccuino di Vittorio)'))
+   if k in valid:
+    label=expected+(' (dal taccuino di Vittorio)' if expected=='Ricordi della fiera' else '')
+    sections.append({'name':label,'paragraphs':[]})
+    continue
   if not sections:continue
-  if len(sections)==len(names) and key(txt)=='fine':break
   if re.fullmatch(r'[\s*·—._-]+',txt):continue
-  if el.name=='div':
-   txt='\n'.join(clean(x) for x in el.get_text('\n').splitlines() if clean(x))
-  sections[-1]['paragraphs'].append(txt)
+  if el.name=='pre':
+   sections[-1]['paragraphs'].extend(re.sub(r'\s+',' ',p).replace('_','').strip() for p in re.split(r'\n\s*\n',el.get_text()) if p.strip())
+  elif 'poem' in el.get('class',[]):
+   sections[-1]['paragraphs'].append('\n'.join(clean(x) for x in el.get_text('\n').splitlines() if clean(x)))
+  else:sections[-1]['paragraphs'].append(txt)
  assert len(sections)==len(names),(len(sections),[x['name'] for x in sections])
  counts=[sum(len(p.split()) for p in x['paragraphs']) for x in sections]
  assert min(counts)>100 and sum(counts)>30000,counts
+ assert [key(x['name'].split(' (dal taccuino')[0]) for x in sections]==[key(n) for n in names]
+ assert 'Il ciarlatano' in ' '.join(sections[13]['paragraphs'][:3]).title().replace('Il Ciarlatano','Il ciarlatano')
+ assert 'Prima di spedirti la lettera' in ' '.join(sections[12]['paragraphs'])
  assert 'Appena il signor Morandi' in sections[0]['paragraphs'][0]
  assert 'sono tanto felice' in sections[-1]['paragraphs'][-1]
  assert len(pref)>=2 and 'nove ai quattordici' in ' '.join(pref)
