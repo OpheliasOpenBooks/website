@@ -1,0 +1,37 @@
+name: Import Spanish Christmas stories
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-cuentos-de-navidad-y-reyes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-christmas-spanish
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install beautifulsoup4
+      - name: Import and validate 18 complete stories
+        run: python scripts/import-cuentos-de-navidad-y-reyes.py
+      - name: Commit validated book
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cuentos-de-navidad-y-reyes-es.html childrens-library.html catalog.html public/books/cuentos-de-navidad-y-reyes-es.json sources/cuentos-de-navidad-y-reyes-es-transcription.txt SOURCES-cuentos-de-navidad-y-reyes-es.md
+          git commit -m "Add Emilia Pardo Bazán Spanish Christmas stories"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
