@@ -8,7 +8,7 @@ desc='Dieciocho relatos de Navidad, Reyes y Semana Santa sobre la compasión, la
 urls=['https://www.gutenberg.org/files/55812/55812-h/55812-h.htm','https://www.gutenberg.org/cache/epub/55812/pg55812-images.html']
 names=['La Nochebuena del Papa','La tentación de Sor María','La Navidad del Peludo','Jesusa','Nochebuena de jugador','De Navidad','Jesús en la tierra','El Belén','Página suelta','Dos cenas','La Nochebuena del carpintero','El ciego','Los Magos','Sueños regios','La visión de los Reyes Magos','El rompecabezas','En Semana Santa','La oración de Semana Santa']
 def key(s):
- return re.sub(r'[^\w]+','',unicodedata.normalize('NFC',s).casefold())
+ return re.sub(r'[^\w]+','',''.join(c for c in unicodedata.normalize('NFD',s.casefold()) if not unicodedata.combining(c)))
 def clean(s):
  return re.sub(r'\s+',' ',unicodedata.normalize('NFC',s)).strip()
 def parse(data):
