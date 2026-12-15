@@ -1,0 +1,3 @@
+# Piccoli eroi
+
+Virginia Treves (Cordelia), Milano, Fratelli Treves, 1892 edition. Public-domain text from Project Gutenberg ebook 22503, produced by Carlo Traverso, Claudio Paganelli and the Online Distributed Proofreading Team from Biblioteca Nazionale Braidense scans. Source: https://www.gutenberg.org/cache/epub/22503/pg22503-images.html; SHA256: 28618e71fe86b2227bb195707e3dad80602af7885c9edb677df899c8dec721e1. Preface and all 31 entries in the historical index; advertising, page furniture and illustrations excluded. Original prose preserved. Narration review pending. Section counts: [1260, 675, 550, 936, 1478, 542, 150, 3595, 1855, 1800, 2813, 1048, 1432, 989, 2902, 1402, 908, 873, 1395, 1608, 377, 3026, 1512, 1489, 765, 1357, 1473, 2185, 749, 1939, 1269].
