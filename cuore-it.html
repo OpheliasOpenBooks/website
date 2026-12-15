@@ -5,9 +5,10 @@
 <title>Cuore · Edmondo De Amicis, 1886 · Ophelia’s Open Book</title>
 <meta name="description" content="Il diario di Enrico Bottini, un ragazzo di Torino, tra scuola, amicizia, famiglia e racconti mensili.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://opheliasopenbooks.github.io/website/cuore-it.html">
 <meta property="og:title" content="Cuore · Edmondo De Amicis · Ophelia’s Open Book">
 <meta property="og:description" content="Il diario di Enrico Bottini, un ragazzo di Torino, tra scuola, amicizia, famiglia e racconti mensili.">
-<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/historical-cover-fallback.svg">
+<meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/cuore-it-cover.webp?v=dc3d890e">
 <link rel="canonical" href="https://opheliasopenbooks.github.io/website/cuore-it.html">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -26,7 +27,7 @@
 <div class="reading-layout">
 <main class="book" aria-label="Cuore reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Cuore</h1><p class="byline">Edmondo De Amicis · 1886 · Italia</p><p class="edition-note">Il diario di Enrico Bottini, un ragazzo di Torino, tra scuola, amicizia, famiglia e racconti mensili.</p></div>
- <figure id="story-figure" hidden><a href="public/art/historical-cover-fallback.svg" target="_blank" rel="noopener noreferrer" title="Ingrandisci copertina"><img src="public/art/historical-cover-fallback.svg" alt="Copertina illustrata di Cuore" loading="lazy"></a></figure>
+ <figure id="story-figure" hidden><a href="public/art/cuore-it-cover.webp?v=dc3d890e" target="_blank" rel="noopener noreferrer" title="Ingrandisci copertina"><img src="public/art/cuore-it-cover.webp?v=dc3d890e" alt="Copertina illustrata di Cuore" loading="lazy"></a></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparazione del testo…</p></div><div id="poem-end" class="endmark" hidden>Fine</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Pagina precedente</button><span id="footcount">Cuore · Complete story</span><button type="button" id="next2" disabled>Pagina successiva →</button></div>
 </main>
@@ -263,7 +264,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p; return el}));
 
   $('poem-end').hidden=state.page!==pages.length-1;
- $('story-figure').hidden=true;
+ $('story-figure').hidden=state.page!==0;
  $('pagecount').textContent='Pagina '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
