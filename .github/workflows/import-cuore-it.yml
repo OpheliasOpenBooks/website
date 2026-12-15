@@ -1,0 +1,37 @@
+name: Import Cuore original Italian edition
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-cuore-it.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-cuore-italian
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install beautifulsoup4
+      - name: Import and validate Italian preface and 100 chapters
+        run: python scripts/import-cuore-it.py
+      - name: Commit validated book
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cuore-it.html childrens-library.html catalog.html public/books/cuore-it.json sources/cuore-it-credits.txt SOURCES-cuore-it.md
+          git commit -m "Add original Italian Cuore and Italian children's library section"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
