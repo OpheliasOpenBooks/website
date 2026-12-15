@@ -46,7 +46,7 @@ def extract(data,name):
   result.append(txt)
  # Some editions place the dedication in a centered div instead of a paragraph.
  if name=='Dedica':
-  assert 'miei cari nipotini' in body.get_text(' ',strip=True).casefold() or 'miei cari nipotini' in body.get_text(' ',strip=True).replace('Μ','M').casefold(), 'Dedication missing'
+  assert 'miei cari nipotini' in body.get_text(' ',strip=True).casefold() or 'miei cari nipotini' in body.get_text(' ',strip=True).translate(str.maketrans('ΑΙΜΕ','AIME')).casefold(), 'Dedication missing'
   return ['Ai miei cari nipotini.']
  if name not in ['Prefazione'] and result:
   result[0]=re.sub(r"(?i)^era una volta\b","C’era una volta",result[0])
