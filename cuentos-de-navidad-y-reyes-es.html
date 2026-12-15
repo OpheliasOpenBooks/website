@@ -300,7 +300,7 @@ window.addEventListener('pagehide',stop);if('speechSynthesis' in window){updateV
 applySettings();
 (async()=>{
  // The entire original published book is served from this website. Speech uses device voices.
- try{const r=await fetch('public/books/cuentos-de-navidad-y-reyes-es.json',{cache:'no-store'});if(!r.ok)throw Error('Local text file not found');setupBook(await r.text());}
+ try{const r=await fetch('public/books/cuentos-de-navidad-y-reyes-es.json?v=cc74d16c',{cache:'no-store'});if(!r.ok)throw Error('Local text file not found');setupBook(await r.text());}
  catch(e){$('loadbox').classList.remove('hidden');note('No se pudo cargar el libro. Actualiza la página para volver a intentarlo.');console.error(e);}
 })();
 
