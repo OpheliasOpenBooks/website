@@ -20,9 +20,9 @@ def get(url):
 sections=[];sources=[]
 for i,name in enumerate(names,1):
  url='https://en.wikisource.org/wiki/Nutcracker_and_Mouse-King/Chapter_'+str(i)
- data=get(url);soup=BeautifulSoup(data,'html.parser')
- content=soup.select_one('.prp-pages-output')
- if content is None:content=soup.select_one('.mw-parser-output')
+ data=get(url);soup=BeautifulSoup(data,'html5lib')
+ content=soup.select_one('.mw-parser-output')
+ if content is None:content=soup.select_one('.prp-pages-output')
  assert content is not None,url
  for e in list(content.select('script,style,table,figure,figcaption,.ws-noexport,.noprint,.pagenum,.page-number,.pagenumber,.mw-editsection,.reference,.references,.ws-pagenum,.prp-pagequality,.header,.footer,.thumb,.pagequality,.ws-header,.ws-footer')):
   if e.parent:e.decompose()
@@ -31,18 +31,25 @@ for i,name in enumerate(names,1):
   if e.find_parent(['p','table','figure']):continue
   t=clean(e.get_text())
   t=re.sub(r'\[\s*\d+\s*\]','',t).strip()
-  if not t or key(t) in {key(name),key(title),'nutcrackerandmouseking','thenutcracker','theend','end','chapter'+str(i)} or re.fullmatch(r'[\s*·—._-]+',t):continue
+  if not t or key(t) in {key(name),key(title),'nutcrackerandmouseking','thenutcracker','theend','end','chapter'+str(i),'storyofthehardnut','thestoryofthehardnut'} or re.fullmatch(r'[\s*·—._-]+',t):continue
   if e.name!='p':continue
   ps.append(t)
  if i==1:
   start=next(j for j,p in enumerate(ps) if p.startswith('During the long, long day'))
   ps=ps[start:]
+ if i==7:
+  starts=[j for j,p in enumerate(ps) if key(p).startswith('pirlipatsmotherwasthewifeofaking')]
+  ends=[j for j,p in enumerate(ps) if 'notabletoinventamousetrap' in key(p)]
+  assert starts and ends, (i,'Chapter 7 boundaries missing',len(ps),[p[:100] for p in ps[:5]], [p[-100:] for p in ps[-3:]])
+  ps=ps[starts[0]:ends[-1]+1]
+  assert 'It happened that once upon a time' in ' '.join(ps) and sum(len(p.split()) for p in ps)>1400, (i,'Incomplete chapter 7')
  if i==14:
   start=next(j for j,p in enumerate(ps) if key(p).startswith('prrpuffitwent'))
   ps=ps[start:]
   end=next(j for j,p in enumerate(ps) if 'thosewhowillonlyhaveeyesforthem' in key(p))
   ps=ps[:end+1]
   assert key(ps[-1]).endswith('thosewhowillonlyhaveeyesforthem'),repr(ps[-1][-300:])
+ print('Chapter',i,'paragraphs',len(ps),'words',sum(len(p.split()) for p in ps),flush=True)
  assert len(ps)>=5 and sum(len(p.split()) for p in ps)>300,(i,name,len(ps))
  assert not any('\ufffd' in p or 'Retrieved from' in p or 'Wikisource' in p for p in ps),name
  sections.append(dict(name=name,paragraphs=ps));sources.append((url,hashlib.sha256(data).hexdigest()))
