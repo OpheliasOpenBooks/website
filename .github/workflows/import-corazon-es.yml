@@ -1,0 +1,36 @@
+name: Import Corazón Spanish edition
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-corazon-es.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-corazon-spanish
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Import and validate ten months and author warning
+        run: python scripts/import-corazon-es.py
+      - name: Commit validated book
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add corazon-diario-de-un-nino-es.html childrens-library.html catalog.html public/books/corazon-diario-de-un-nino-es.json sources/corazon-diario-de-un-nino-es-transcription.txt SOURCES-corazon-diario-de-un-nino-es.md
+          git commit -m "Add Corazón Spanish children's classic"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
