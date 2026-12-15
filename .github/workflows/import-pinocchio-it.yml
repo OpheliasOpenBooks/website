@@ -1,0 +1,37 @@
+name: Import Pinocchio original Italian edition
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-pinocchio-it.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ophelia-pinocchio-italian
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'OpheliasOpenBooks/website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install beautifulsoup4
+      - name: Import and validate all 36 Italian chapters
+        run: python scripts/import-pinocchio-it.py
+      - name: Commit validated book
+        run: |
+          git config user.name "Ophelia Library Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pinocchio-it.html childrens-library.html catalog.html public/books/pinocchio-it.json sources/pinocchio-it-transcription.txt SOURCES-pinocchio-it.md
+          git commit -m "Add original Italian Pinocchio to children's library"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
