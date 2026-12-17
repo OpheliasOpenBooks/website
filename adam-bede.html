@@ -1515,7 +1515,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  if(isChapterEighteenOpening()){
    chapterEighteenImg.onload=()=>{chapterEighteenArt.hidden=!isChapterEighteenOpening();};
    chapterEighteenImg.onerror=()=>{chapterEighteenArt.hidden=true;};
-   if(!chapterEighteenImg.getAttribute('src'))chapterEighteenImg.src='public/art/adam-bede-chapter-18.jpg';
+   if(!chapterEighteenImg.getAttribute('src'))chapterEighteenImg.src='public/art/adam-bede-page-293.webp';
    else if(chapterEighteenImg.complete&&chapterEighteenImg.naturalWidth>0)chapterEighteenArt.hidden=false;
  }
  const chapterNineteenArt=$('chapter-nineteen-watercolor'), chapterNineteenImg=$('chapter-nineteen-watercolor-image');
