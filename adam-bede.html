@@ -1540,7 +1540,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  if(isChapterTwentyOpening()){
    chapterTwentyImg.onload=()=>{chapterTwentyArt.hidden=!isChapterTwentyOpening();};
    chapterTwentyImg.onerror=()=>{chapterTwentyArt.hidden=true;};
-   if(!chapterTwentyImg.getAttribute('src'))chapterTwentyImg.src='public/art/adam-bede-chapter-20.jpg';
+   if(!chapterTwentyImg.getAttribute('src'))chapterTwentyImg.src='public/art/adam-bede-page-341.webp';
    else if(chapterTwentyImg.complete&&chapterTwentyImg.naturalWidth>0)chapterTwentyArt.hidden=false;
  }
  const chapterTwentyOneArt=$('chapter-twenty-one-watercolor'), chapterTwentyOneImg=$('chapter-twenty-one-watercolor-image');
