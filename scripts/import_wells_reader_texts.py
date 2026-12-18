@@ -19,6 +19,7 @@ BOOKS = [
  {"slug":"the-history-of-mr-polly","title":"The History of Mr. Polly","author":"H. G. Wells","year":"1910","url":"https://www.gutenberg.org/cache/epub/7308/pg7308-images.html"},
  {"slug":"the-new-machiavelli","title":"The New Machiavelli","author":"H. G. Wells","year":"1911","url":"https://www.gutenberg.org/cache/epub/1047/pg1047-images.html"},
  {"slug":"marriage","title":"Marriage","author":"H. G. Wells","year":"1912","url":"https://www.gutenberg.org/cache/epub/35338/pg35338-images.html"},
+ {"slug":"the-passionate-friends","title":"The Passionate Friends","author":"H. G. Wells","year":"1913","url":"https://www.gutenberg.org/files/30340/30340-h/30340-h.htm","min_words":30000},
  {"slug":"the-wife-of-sir-isaac-harman","title":"The Wife of Sir Isaac Harman","author":"H. G. Wells","year":"1914","url":"https://www.gutenberg.org/cache/epub/30855/pg30855-images.html"},
  {"slug":"the-world-set-free","title":"The World Set Free","author":"H. G. Wells","year":"1914","url":"https://www.gutenberg.org/cache/epub/1059/pg1059-images.html"},
  {"slug":"bealby-a-holiday","title":"Bealby: A Holiday","author":"H. G. Wells","year":"1915","url":"https://www.gutenberg.org/cache/epub/59769/pg59769-images.html"},
