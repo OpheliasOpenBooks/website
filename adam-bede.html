@@ -1659,7 +1659,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  if(isChapterThirtyOpening()){
    chapterThirtyImg.onload=()=>{chapterThirtyArt.hidden=!isChapterThirtyOpening();};
    chapterThirtyImg.onerror=()=>{chapterThirtyArt.hidden=true;};
-   if(!chapterThirtyImg.getAttribute('src'))chapterThirtyImg.src='public/art/adam-bede-chapter-30.jpg';
+   if(!chapterThirtyImg.getAttribute('src'))chapterThirtyImg.src='public/art/adam-bede-page-503.webp?v=ef63c95e';
    else if(chapterThirtyImg.complete&&chapterThirtyImg.naturalWidth>0)chapterThirtyArt.hidden=false;
  }
  $('adam-bede-editorial-note').hidden=!(state.page===1&&page.section===1);
