@@ -74,7 +74,16 @@ function parseText(raw){
     sections.some(part=>!part.name||!Array.isArray(part.paragraphs)||!part.paragraphs.length)){
   throw Error('The complete reading text is required.');
  }
- return sections;
+ // Exclude distributor metadata from reading pages, not from source attribution.
+ const metadataHeading=/^the project gutenberg (?:e-?book|electronic book)\b/i;
+ const metadataLine=/^(?:title|author|release date|most recently updated|language|other information and formats|credits|character set encoding|ebook no\.?|e-?book #)\s*:/i;
+ const cleaned=sections.map((part,index)=>{
+  if(index>3&&!metadataHeading.test(part.name))return part;
+  const paragraphs=part.paragraphs.filter(p=>!/^\s*\*{3}\s*(?:START|END) OF (?:THE|THIS) PROJECT GUTENBERG/i.test(p)&&!(metadataHeading.test(part.name)&&(metadataLine.test(p)||/^\s*(?:www\.)?gutenberg\.org\b/i.test(p))));
+  return {...part,name:metadataHeading.test(part.name)?'Opening':part.name,paragraphs};
+ }).filter(part=>part.paragraphs.length);
+ if(!cleaned.length)throw Error('No reading text remains after metadata cleanup.');
+ return cleaned;
 }
 function paginate(sections){
  const result=[];
