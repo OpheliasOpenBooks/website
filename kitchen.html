@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e30">
+<title>Ophelia’s Kitchen · Ophelia’s Open Book</title>
+<meta name="description" content="Seasonal recipes in the making, stories from the library and a handy kitchen measure guide from Ophelia’s Open Book.">
+<script defer src="public/js/ophelia-unified-navigation.js?v=kitchen1"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f2e4;color:#193e30;font:18px/1.55 Georgia,serif}
+header{background:#fffcf4;border-bottom:1px solid #bb9a61}
+.wrap{max-width:1160px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;padding:20px 5%;gap:18px 38px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:#922f43}
+:focus-visible{outline:3px solid #bf8336;outline-offset:4px}
+main{width:min(94%,1000px);margin:32px auto 48px}
+.intro{text-align:center;padding:12px 0 32px}
+h1,h2,p{margin:0}h1,h2{font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.55rem,7vw,5.6rem);letter-spacing:-.045em}
+.intro p{margin:14px auto 0;font-style:italic;color:#7b3040}
+small,label{display:block;font:bold 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:2px}
+.feature{padding:clamp(28px,5vw,58px) 6%;text-align:center;background:radial-gradient(ellipse at top,#8a3446,#5e1b2b);color:#fff8e6;border:1px solid #6a2231;outline:4px double #d6b779;outline-offset:-10px}
+.feature small{color:#f6d699}
+.feature h2{font-size:clamp(2rem,5vw,3.6rem);margin:15px auto}
+.feature p{max-width:555px;margin:0 auto 12px}
+.feature em{font-size:1rem;color:#ffebc7}
+.rule{display:flex;justify-content:center;align-items:center;gap:15px;color:#edce90;font-size:26px;margin:6px 0}
+.rule:before,.rule:after{content:"";width:64px;height:1px;background:currentColor}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+article,aside{background:#fffcf4;padding:clamp(22px,3vw,36px);border:1px solid #c7ac7a}
+.columns small{color:#7b3040}
+.columns h2{font-size:2rem;margin:10px 0 20px}
+img{width:32%;float:left;margin:5px 20px 12px 0;box-shadow:2px 5px 10px #33150030}
+article a{display:inline-block;margin-top:18px;font-weight:bold;color:#782a3a}
+select{padding:10px;width:100%;background:#faf5ea;color:inherit;font:inherit;border:1px solid #947546;margin:6px 0 12px}
+output{display:block;background:#e5eddf;padding:14px;font-size:1.18rem}
+aside p{font-size:1rem;margin-top:12px}
+footer{text-align:center;padding:24px;background:#173e30;color:#fff8e6}
+footer a:hover{color:#edce90}
+@media(max-width:740px){.columns{grid-template-columns:1fr}main{margin-top:12px}.intro{padding-bottom:22px}.wrap{padding:14px 5%}.feature{padding:30px 23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Ophelia’s Open Book</a><nav><a href="catalog.html">Browse all books</a></nav></div></header>
+<main>
+<div class="intro"><h1>Ophelia’s Kitchen</h1><p>Seasonal cooking, old cookbooks and stories from the table</p></div>
+<section class="feature">
+<small>Christmas edition · In the works</small>
+<h2>Christmas Cranberry Salad</h2>
+<div class="rule" aria-hidden="true">❦</div>
+<p>I want something crisp beside the Christmas roast. I’m starting with tart dried cranberries and a good, crunchy apple. The question is whether a sharp white Cheddar or a crumble of feta belongs in that first forkful.</p>
+<p><em>I’ll share the recipe here once I’ve tried it. &nbsp; — Ophelia</em></p>
+</section>
+<div class="columns">
+<article>
+<small>From page to plate</small>
+<h2>The Cratchits’ Christmas</h2>
+<img src="public/art/a-christmas-carol-ophelia-cover.webp" alt="A Christmas Carol by Charles Dickens">
+<p>There’s a moment in Stave Three when the whole family waits to see if Mrs. Cratchit’s pudding will turn out of its cloth in one piece. Anyone who’s ever turned out a cake for company knows that feeling.</p>
+<a href="a-christmas-carol.html">Read or listen to A Christmas Carol →</a>
+</article>
+<aside>
+<small>Kitchen companion</small>
+<h2>From cups to spoonfuls</h2>
+<label for="amount">Choose a US measure</label>
+<select id="amount">
+<option value="3">1/16 cup</option>
+<option value="6">⅛ cup</option>
+<option value="12">¼ cup</option>
+<option value="16">⅓ cup</option>
+<option value="24">½ cup</option>
+<option value="32">⅔ cup</option>
+<option value="36" selected>¾ cup</option>
+<option value="48">1 cup</option>
+</select>
+<output for="amount" id="result" aria-live="polite"></output>
+<p>Halving a recipe? The second line gives you the smaller amount in measuring spoons.</p>
+</aside>
+</div>
+</main>
+<footer><a href="index.html">Return to Ophelia’s Open Book</a></footer>
+<script>
+const amount=document.getElementById('amount');
+function spoons(n){
+  const tbsp=Math.floor(n/3), tsp=n%3;
+  const words=[];
+  if(tbsp)words.push(tbsp+' tablespoon'+(tbsp===1?'':'s'));
+  if(tsp)words.push((tsp===1.5?'1½':tsp)+' teaspoon'+(tsp===1?'':'s'));
+  return words.join(' + ');
+}
+function convert(){
+  const n=Number(amount.value);
+  document.getElementById('result').replaceChildren(spoons(n),document.createElement('br'),'Half of that is '+spoons(n/2)+'.');
+}
+amount.addEventListener('change',convert);
+convert();
+</script>
+</body></html>
