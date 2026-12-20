@@ -151,9 +151,22 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- // A single English voice reads the complete dialogue, including French.
+ // The cookbook owns its opening heading, including when it flows into the first sentence.
  const here=pages[state.page],first=pages[state.page-1]?.section!==here.section;
- const allChunks=janeNarrationChunks(first?[here.sectionName,...here.paragraphs]:here.paragraphs,text=>
+ const words=s=>s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+ const heading=words(here.sectionName);
+ const beginsWithHeading=line=>{
+   const opening=words(line);
+   return heading.length>0 && heading.every((word,i)=>word===opening[i]);
+ };
+ let lines=here.paragraphs;
+ if(first){
+   // A scan may contain both a standalone heading and a sentence beginning with it.
+   while(lines.length>1 && words(lines[0]).length===heading.length &&
+         beginsWithHeading(lines[0]) && beginsWithHeading(lines[1]))lines=lines.slice(1);
+   if(!beginsWithHeading(lines[0]))lines=[here.sectionName,...lines];
+ }
+ const allChunks=janeNarrationChunks(lines,text=>
   speechChunks(text.replace(/\bMdlle\.(?=\s+\p{L})/giu,'Mademoiselle')).map(text=>({text,lang:'en'})));
  janePageEndPause=allChunks.at(-1)?.pauseMs||0;
  const chunks=allChunks.slice(startAt);
@@ -178,7 +191,7 @@ function startSpeech(startAt=speechResumeAt){
    return u;
  });
  note('Starting narration…');
- try{if(window.OpheliaNarration&&window.OpheliaNarration.speakWithPauses){window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused);}else{for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}}}
+ try{if(window.OpheliaNarration&&window.OpheliaNarration.speakWithPauses){window.OpheliaNarration.speakWithPauses(synth,speechQueue,()=>token===speechToken,()=>paused,{sectionAnnouncement:false});}else{for(const u of speechQueue){if(token!==speechToken)break;synth.speak(u);}}}
  catch{stop();note('Narration could not start in this browser.');return;}
  if(token===speechToken&&!started)startTimer=setTimeout(()=>{if(token===speechToken&&!started&&!paused){stop();note('No narration started. Check that an English speech voice is available on your device, then try again.');}},10000);
  updatePlay();
