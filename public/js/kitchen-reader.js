@@ -165,6 +165,12 @@ function startSpeech(startAt=speechResumeAt){
    while(lines.length>1 && words(lines[0]).length===heading.length &&
          beginsWithHeading(lines[0]) && beginsWithHeading(lines[1]))lines=lines.slice(1);
    if(!beginsWithHeading(lines[0]))lines=[here.sectionName,...lines];
+   // A repeated opening can also occur within one imported paragraph.
+   const prefix=words(lines[0]);
+   if(heading.length && heading.every((w,i)=>prefix[i]===w && prefix[i+heading.length]===w)){
+     const second=[...lines[0].matchAll(/[\p{L}\p{N}]+/gu)][heading.length];
+     if(second)lines=[lines[0].slice(second.index),...lines.slice(1)];
+   }
  }
  const allChunks=janeNarrationChunks(lines,text=>
   speechChunks(text.replace(/\bMdlle\.(?=\s+\p{L})/giu,'Mademoiselle')).map(text=>({text,lang:'en'})));
@@ -214,7 +220,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
    $('credit').textContent='Illustration from '+plate[1];
  }
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');if(edition.slug==='settlement' && p.endsWith('· original table')){
+ $('prose').replaceChildren(...page.paragraphs.map((p,i)=>{const el=document.createElement('p');if(edition.slug==='settlement' && p.endsWith('· original table')){
  const scan={'Food classification':23,'Relative value of food':24,'Canning fruit':440}[p.split(' ·')[0]];
  const a=document.createElement('a');a.href='public/art/kitchen/settlement-'+scan+'.webp';
  a.textContent='View '+p;a.target='_blank';a.rel='noopener';a.style.color='inherit';el.append(a);return el;
@@ -223,6 +229,10 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const query=$('findbook').value.trim(),at=query?p.toLowerCase().indexOf(query.toLowerCase()):-1;
  if(at<0)el.textContent=p;
  else{const m=document.createElement('mark');m.textContent=p.slice(at,at+query.length);el.append(p.slice(0,at),m,p.slice(at+query.length))}
+ if(page.names && i%2===0){
+   el.className='receipt';
+   if(page.names[i/2])el.dataset.original=page.names[i/2];
+ }
  return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
@@ -231,11 +241,78 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('bookmark').textContent=state.bookmark===state.page?'♥ Bookmarked':'♡ Bookmark this page';$('bookmarkhint').textContent=state.bookmark>=0?'Saved bookmark: page '+(state.bookmark+1):'No bookmark set';
  if(!isFirstRender)document.querySelector('.book').scrollIntoView({behavior:'instant',block:'start'});
 }
-function setupBook(raw){
+// Paginate the historical text once so bookmarks and art stay in place.
+const medieval=edition.slug==='forme-of-cury';
+let originals,modernPages,originalSections;
+function adaptText(data){
+ const early=edition.slug==='english-huswife';
+ const glasse=edition.slug==='art-of-cookery';
+ const dict={...data.common,...(early?data.markham:glasse?data.glasse:{})};
+ if(edition.slug==='household-management'){delete dict.receipt;delete dict.receipts}
+ const convert=(word,value)=>{
+   if(!value)return word;
+   if(word===word.toUpperCase())return value.toUpperCase();
+   return /^[A-Z]/.test(word)?value[0].toUpperCase()+value.slice(1):value;
+ };
+ return s=>{
+   if(s.endsWith('· original table'))return s;
+   if(early && s.startsWith('HAuing already in a summary'))return 'We have briefly covered the outdoor work of the husbandman, the father and head of the household, whose duties mostly take him out to the fields and yard. Now let us turn to the English housewife, the mother and mistress of the family. Most of her work takes place indoors. Through her example and practical knowledge, the household learns to serve God and provide for one another.'+s.slice(s.indexOf('.')+1);
+   if(glasse)s=s.replace(/\bflow fire\b/gi,'slow fire').replace(/\bcrawfifl\)/gi,'crayfish').replace(/\bfoies(?=,)/gi,'soles').replace(/\bfiring (round|around)\b/gi,'string '+ '$1');
+   let line=s.replace(/\b(?:tea|table)[ -]spoon(s|fuls?)?\b|\bsauce[ -]pan(s)?\b|\bpan[ -]cake(s)?\b|\bcorn[ -]meal\b/gi,m=>m.replace(/[ -]/,''))
+     .replace(/\b(?:indian meal|indian corn meal|indian corn|sweet milk|spring onions|egg plant|egg plants|loaf sugar|powdered loaf sugar|fair water|a slow fire|a quick fire|a gentle fire|a brisk fire|a clear fire|set it by|send it to table|serve it up|send it up|hous-wife|a little while after|by degrees|in like manner|in the same manner|as much as will suffice|as much as is sufficient|as soon as ever|put thereto|add thereto|therewith|thereunto|therein|thereon|till it be|until it be|when it is done|when done)\b/gi,m=>convert(m,{
+     'indian meal':'cornmeal','indian corn meal':'cornmeal','indian corn':'corn','sweet milk':'fresh milk','spring onions':'green onions','egg plant':'eggplant','egg plants':'eggplants','loaf sugar':'sugar from a block','powdered loaf sugar':'finely ground block sugar','fair water':'clean water','a slow fire':'low heat','a quick fire':'high heat','a gentle fire':'gentle heat','a brisk fire':'high heat','a clear fire':'a smokeless fire','set it by':'set it aside','send it to table':'serve it','serve it up':'serve it','send it up':'serve it','hous-wife':'housewife','a little while after':'a little later','by degrees':'gradually','in like manner':'in the same way','in the same manner':'in the same way','as much as will suffice':'enough','as much as is sufficient':'enough','as soon as ever':'as soon as','put thereto':'add to it','add thereto':'add to it','therewith':'with it','thereunto':'to it','therein':'in it','thereon':'on it','till it be':'until it is','until it be':'until it is','when it is done':'when it is ready','when done':'when ready'}[m.toLowerCase()]))
+     .replace(/&c\./gi,'etc.').replace(/ & /g,' and ').replace(/\b[a-zœæ]+(?:['’]d)?\b/gi,(w,i,t)=>{
+       const key=w.toLowerCase().replace("'","’");
+       if(!Object.prototype.hasOwnProperty.call(dict,key)||(/^receipts?$/.test(key)&&/(?:on |upon |acknowledge |money |cash |daily |annual |total |from )$/i.test(t.slice(0,i))))return w;
+       return convert(w,dict[key]);
+     });
+   if(early)line=line.replace(/\bfair water\b/gi,'clean water').replace(/\b(?:a|the|your) coffin(s?)\b/gi,m=>m.replace(/coffin/i,'pastry shell')).replace(/\b(?:then you shall|you shall|you must) (take|boil|put|mix|lay|set|add|stir|make|wash|cut|strain|beat|pound|fry|pour|bake|cover|keep|serve|roast|remove)\b/gi,(m,v)=>convert(m,(m.toLowerCase().startsWith('then')?'then ':'')+v.toLowerCase()))
+    .replace(/\bwhen it is thus\b/gi,m=>convert(m,'once it is'));
+   return line.replace(/\b(?:till|until) (it|they) be\b/gi,(m,n)=>convert(m,n.toLowerCase()==='it'?'until it is':'until they are'))
+    .replace(/\b(?:over|on|upon) (high|low|gentle) heat/gi,(m,h)=>convert(m,'over '+h.toLowerCase()+' heat'));
+ };
+}
+function prepareEdition(data){
+ if(!data)throw Error('Missing edition');
+ if(!medieval){
+   const adapt=adaptText(data);
+   return originals.map(p=>({...p,sectionName:adapt(p.sectionName),paragraphs:p.paragraphs.map(adapt)}));
+ }
+ let index=0,total=0;
+ const result=originals.map(p=>{
+   const recipes=[];
+   for(const text of p.paragraphs){
+     const item=data[index++];
+     if(item){recipes.push(item);total++}
+   }
+   return {...p,sectionName:p.sectionName.replace('Receipts from the roll','Recipes from the scroll').replace('Receipts','Recipes'),recipes};
+ });
+ if(total!==291||index!==591)throw Error('Unexpected scroll edition');
+ return result.map((p,i)=>{
+   // Two final pages contain only the continuation of a recipe.
+   if(!p.recipes.length)p.recipes.push(result[i-1].recipes.pop());
+   return p;
+ }).map(p=>({...p,paragraphs:p.recipes.flatMap(([name,body])=>[name,body]),names:p.recipes.map(r=>r[2])}));
+}
+function chooseEdition(){
+ pages=state.original||!modernPages?originals:modernPages;
+ segments=originalSections.map((s,i)=>({name:pages.find(p=>p.section===i).sectionName}));
+ $('editionChoice').value=pages===originals?'original':'modern';
+ $('editionNote').textContent=pages===originals?'Original transcription and measures. ':medieval?'Modern English interpretation. Historical names appear below the titles. Some readings are uncertain. ':'Selected spellings and kitchen terms updated. Historical measures retained. ';
+ $('section').replaceChildren(...segments.map((part,i)=>new Option(part.name,i)));
+}
+$('editionChoice').onchange=()=>{
+ stop();speechResumeAt=speechCursor=0;
+ state.original=$('editionChoice').value==='original';
+ $('findbook').value='';searchBook();chooseEdition();render();save();
+ note('Edition changed. Press Read aloud to begin this page.');
+};
+function setupBook(raw,data){
  const parsed=raw,paged=paginate(parsed);
  if(!paged.length)throw Error('Empty cookbook');
- segments=parsed;pages=paged;
- $('section').replaceChildren(...segments.map((part,i)=>new Option(part.name,i)));
+ originals=paged;originalSections=parsed;
+ try{modernPages=prepareEdition(data);$('editionChoice').disabled=false}catch(e){console.error(e)}
+ chooseEdition();
  $('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
  $('section').disabled=$('page').disabled=$('play').disabled=false;
  state.page=Math.max(0,Math.min(state.page,pages.length-1));
@@ -280,7 +357,7 @@ function searchBook(){
  if(!q){document.querySelectorAll('#prose mark').forEach(m=>m.replaceWith(m.textContent));return;}
  let count=0;
  for(const [i,p] of pages.entries()){
-  const text=p.sectionName+' · '+p.paragraphs.join(' '),at=text.toLowerCase().indexOf(q);
+  const text=p.sectionName+' · '+p.paragraphs.join(' ')+' '+(p.names||[]).join(' '),at=text.toLowerCase().indexOf(q);
   if(at<0)continue;
   const btn=document.createElement('button');
   btn.textContent='p. '+(i+1)+' · '+text.slice(Math.max(0,at-16),at+45);
@@ -292,8 +369,15 @@ function searchBook(){
 $('findbook').oninput=searchBook;
 $('findbook').onfocus=searchBook;
 $('findbook').disabled=true;
-fetch('public/books/kitchen/'+edition.slug+'.json').then(r=>{
- if(!r.ok)throw Error(r.status);return r.json()
-}).then(data=>{setupBook(data);$('findbook').disabled=false}).catch(err=>{
+async function getCookbook(name){
+ const r=await fetch('public/books/kitchen/'+name+'.json');
+ if(!r.ok)throw Error(r.status);
+ return r.json();
+}
+Promise.all([getCookbook(edition.slug),getCookbook(medieval?'forme-of-cury-modern':'spelling').catch(()=>null)])
+.then(([raw,data])=>{
+ setupBook(raw,data);$('findbook').disabled=false;
+ if(!modernPages)note('Only the original text is available. Reload to try the modern edition again.');
+}).catch(err=>{
  console.error(err);$('loadbox').classList.remove('hidden');note('The cookbook could not be opened.')
 });
