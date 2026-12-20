@@ -45,12 +45,25 @@ details{border-bottom:1px solid #c7ac7a;background:#fffcf4;padding:0 6% 0}
 summary{cursor:pointer;color:#752538;font-size:1.25rem;padding:18px 0}
 details small{margin-bottom:10px}details p{max-width:66ch;margin-bottom:12px}
 details a{display:inline-block;padding-bottom:20px}
+
+#cookbooks{margin:38px 0;border-block:4px double #b49461;padding:28px 0}
+#cookbooks h2{text-align:center;font-size:clamp(2rem,5vw,3rem)}
+#cookbooks>p{text-align:center;margin:12px auto 26px;max-width:64ch}
+.volumes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.volume{display:flex;flex-direction:column;text-decoration:none;background:#fffcf4;border:1px solid #c7ac7a;box-shadow:0 3px 8px #38200c0a}
+.volume:hover,.volume:focus-visible{outline:2px solid #7b3040;outline-offset:2px}
+.volume .plate{display:grid;place-items:center;background:#ece3ce;padding:10px;border-bottom:3px double #b49461}
+.volume img{mix-blend-mode:multiply;margin:0;width:100%;height:164px;object-fit:contain;box-shadow:none;float:none}
+.volume-info{display:flex;flex:1;flex-direction:column;padding:18px;gap:6px;font-size:16px}
+.volume-info small{letter-spacing:1px;color:#7b3040}
+.volume-info strong{font:normal 24px/1.12 Georgia,serif}
+.volume-info em{margin-top:auto;padding-top:10px;color:#7b3040}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">Ophelia’s Open Book</a><nav><a href="catalog.html">Browse all books</a></nav></div></header>
 <main>
-<div class="intro"><h1>Ophelia’s Kitchen</h1><p><a href="#literary">From Page to Plate</a> · <a href="#amount">Kitchen measures</a></p></div>
+<div class="intro"><h1>Ophelia’s Kitchen</h1><p><a href="#cookbooks">Historical cookbooks</a> · <a href="#literary">From Page to Plate</a> · <a href="#amount">Kitchen measures</a></p></div>
 <section class="feature">
 <small>Christmas edition · In the works</small>
 <h2>Christmas Cranberry Salad</h2>
@@ -84,7 +97,25 @@ details a{display:inline-block;padding-bottom:20px}
 <p>Halving a recipe? The second line gives you the smaller amount in measuring spoons.</p>
 </aside>
 </div>
-<section id="literary">
+<section id="cookbooks">
+<h2>The Historical Cookbook Library</h2>
+<p>Fourteen books, from the kitchens of Richard II to the tables of California. Open a volume to search its pages, listen or save your place.</p>
+<p>These are historical reading editions. Scanned text may misread quantities. Consult current guidance for safe cooking and preserving.</p>
+<div class="volumes"><a class="volume" href="cookbook-forme-of-cury.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/72482-120.webp"></span><span class="volume-info"><small>c. 1390 · Middle English</small><strong>The Forme of Cury</strong><span>Cooks of Richard II</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-english-huswife.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/72482-72.webp"></span><span class="volume-info"><small>1623 edition</small><strong>The English Huswife</strong><span>Gervase Markham</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-art-of-cookery.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/72482-66.webp"></span><span class="volume-info"><small>1803 edition · Scan transcription</small><strong>The Art of Cookery Made Plain and Easy</strong><span>Hannah Glasse</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-american-cookery.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/65061-96.webp"></span><span class="volume-info"><small>1796</small><strong>American Cookery</strong><span>Amelia Simmons</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-virginia-housewife.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/72482-36.webp"></span><span class="volume-info"><small>1860 edition</small><strong>The Virginia Housewife</strong><span>Mary Randolph</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-frugal-housewife.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/65061-18.webp"></span><span class="volume-info"><small>1832 edition</small><strong>The American Frugal Housewife</strong><span>Lydia Maria Child</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-modern-cookery.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/72482-0.webp"></span><span class="volume-info"><small>1882 edition</small><strong>Modern Cookery for Private Families</strong><span>Eliza Acton</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-household-management.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/65061-0.webp"></span><span class="volume-info"><small>1861</small><strong>The Book of Household Management</strong><span>Isabella Beeton</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-mrs-fisher.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/65061-120.webp"></span><span class="volume-info"><small>1881 · Scan transcription</small><strong>What Mrs. Fisher Knows About Old Southern Cooking</strong><span>Abby Fisher</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-white-house.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/13923-42.webp"></span><span class="volume-info"><small>1887 title page</small><strong>The White House Cook Book</strong><span>F. L. Gillette and Hugo Ziemann</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-boston-cooking-school.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/65061-72.webp"></span><span class="volume-info"><small>1910 edition</small><strong>The Boston Cooking-School Cook Book</strong><span>Fannie Merritt Farmer</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-picayune.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/65061-42.webp"></span><span class="volume-info"><small>1916 · fifth edition · Scan transcription</small><strong>The Picayune Creole Cook Book</strong><span>The Times-Picayune</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-settlement.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/65061-84.webp"></span><span class="volume-info"><small>1910 · fourth edition · Scan transcription</small><strong>The Settlement Cook Book</strong><span>Lizzie Black Kander</span><em>Read &amp; listen →</em></span></a>
+<a class="volume" href="cookbook-california-mexican.html"><span class="plate"><img loading="lazy" alt="" src="public/art/kitchen/39586-0.webp"></span><span class="volume-info"><small>1914</small><strong>California Mexican-Spanish Cook Book</strong><span>Bertha Haffner-Ginger</span><em>Read &amp; listen →</em></span></a>
+</div></section>\n<section id="literary">
 <h2>From Page to Plate</h2>
 <details open>
 <summary>Kneaded bread · Walden</summary>
