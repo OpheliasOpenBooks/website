@@ -95,7 +95,11 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
-function getText(){return pages[state.page]?.paragraphs.join(' ')||'';}
+// Narration-only editorial modernization of Jim's dialogue on page 7.
+function getText(){
+ const text=pages[state.page]?.paragraphs.join(' ')||'';
+ return text.replace("Say, who is you? Whar is you? Dog my cats ef I didn' hear sumf'n. Well, I know what I's gwyne to do: I's gwyne to set down here and listen tell I hears it agin.", "Say, who are you? Where are you? I could swear I heard something. Well, I know what I’m going to do. I’m going to sit down here and listen until I hear it again.");
+}
 // Announce a section only on its first reading page, never on subsequent pages.
 function openingAnnouncementForSpeech(){
  const page=pages[state.page];
