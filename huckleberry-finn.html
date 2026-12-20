@@ -58,6 +58,7 @@ try{Object.assign(state,JSON.parse(localStorage.getItem(STORAGE)||'{}'));}catch{
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}};
 let soundOn=true;
 let initialRender=true;
+let reviewedEdition=null,reviewedPageNumbers=new Set(),reviewedChapterCount=0;
 let segments=[],pages=[],modernPages=[],voiceList=[],speechToken=0, speaking=false,paused=false, speechQueue=[],speechCursor=0,speechResumeAt=0,pageSpeechDone=false,startTimer=null,utterance=null;
 const note=text=>{$('message').textContent=text};
 const roman=s=>s.toUpperCase();
@@ -304,11 +305,24 @@ function modernizeHuckParagraph(input, approved) {
     .replace(/\bservants?\b/gi,m=>keepCase(m,/s$/i.test(m)?"domestic workers":"domestic worker"));
   return text;
 }
+function reviewedSourceChecksum(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(16).padStart(8,'0');}
+function applyReviewedEdition(raw,paged,adapted){
+ reviewedPageNumbers=new Set();reviewedChapterCount=0;
+ const d=reviewedEdition;
+ if(!d||d.schema!==1||d.pageCount!==paged.length||d.sourceChecksum!==reviewedSourceChecksum(raw)||!d.pages||typeof d.pages!=='object')return;
+ for(const [pageNumber,paragraphs] of Object.entries(d.pages)){
+  const n=Number(pageNumber),original=paged[n-1];
+  if(!Number.isInteger(n)||!original||!Array.isArray(paragraphs)||paragraphs.length!==original.paragraphs.length||paragraphs.some(p=>typeof p!=='string'||!p.trim()||/\b(?:niggers?|servants?|di['’]monds)\b/i.test(p)))continue;
+  adapted[n-1]=paragraphs.slice();reviewedPageNumbers.add(n);
+ }
+ reviewedChapterCount=new Set(paged.filter(p=>p.section>0).map(p=>p.section).filter(section=>paged.every((p,i)=>p.section!==section||reviewedPageNumbers.has(i+1)))).size;
+}
 function selectedParagraphs(){return (state.edition==='original'?pages[state.page]?.paragraphs:modernPages[state.page])||[];}
 function getText(){return selectedParagraphs().join(' ');}
 function updateEditionNotice(){
  $('edition').value=state.edition==='original'?'original':'modern';
- $('edition-note').textContent=state.edition==='original'?'Historical 1885 wording, including period racial slurs and stereotypes. Read aloud follows the original text.':'Modern English editorial draft: simplified dialect and respectful vocabulary, with historical context preserved. Some passages still need literary review.';
+ $('edition').options[0].textContent=reviewedChapterCount===43?'Modern English':'Modern English (editorial draft)';
+ $('edition-note').textContent=state.edition==='original'?'Historical 1885 wording, including period racial slurs and stereotypes. Read aloud follows the original text.':reviewedPageNumbers.has(state.page+1)?'Literary adaptation reviewed. '+reviewedChapterCount+' of 43 chapters fully reviewed.':'Modern English draft. '+reviewedChapterCount+' of 43 chapters fully reviewed; this page is awaiting full literary review.';
 }
 // Announce a section only on its first reading page, never on subsequent pages.
 function openingAnnouncementForSpeech(){
@@ -466,6 +480,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  if(!isFirstRender)document.querySelector('.book').scrollIntoView({behavior:'instant',block:'start'});
 }
 function setupBook(raw){let parsed=parseText(raw);let paged=paginate(parsed);if(paged.length<60)throw Error('This book text seems too short. Please use the complete original edition.');const adapted=paged.map(p=>p.paragraphs.map(par=>modernizeHuckParagraph(par,HUCK_APPROVED)));
+ applyReviewedEdition(raw,paged,adapted);
  if(adapted.some(p=>p.some(par=>/\b(?:niggers?|servants?|di['’]monds)\b/i.test(par))))throw Error('Modern English vocabulary check failed.');
  segments=parsed;pages=paged;modernPages=adapted;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));$('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
@@ -493,7 +508,7 @@ window.addEventListener('pagehide',stop);if('speechSynthesis' in window){updateV
 applySettings();
 (async()=>{
  // The novel TXT is served from this website. Narration uses the local browser speech system; no audio file is loaded.
- try{const r=await fetch('public/books/huckleberry-finn-1885.txt');if(!r.ok)throw Error('Local text file not found');setupBook(await r.text());}
+ try{const [r,review]=await Promise.all([fetch('public/books/huckleberry-finn-1885.txt'),fetch('public/books/huckleberry-finn-modern-reviewed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);if(!r.ok)throw Error('Local text file not found');reviewedEdition=review;setupBook(await r.text());}
  catch{$('loadbox').classList.remove('hidden');note('The Huckleberry Finn text has not been uploaded. The site owner must add public/books/huckleberry-finn-1885.txt.');}
 })();
 
