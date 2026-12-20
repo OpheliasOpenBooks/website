@@ -9,6 +9,7 @@
     ['Children’s Library', 'childrens-library.html'],
     ['Magazine Library', 'magazines.html'],
     ['Music Room', 'music.html'],
+    ['Ophelia’s Kitchen', 'kitchen.html'],
     ['Braille resources', 'index.html#braille'],
     ['Our story', 'index.html#about'],
     ['Support the library ❦', 'support.html'],
