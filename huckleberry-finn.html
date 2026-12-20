@@ -24,6 +24,8 @@
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Mark Twain · 1885</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
 <aside class="reader-controls" aria-label="Reading and listening controls">
+ <label for="edition">Read and listen in</label><select id="edition" aria-describedby="edition-note"><option value="modern">Modern English (editorial draft)</option><option value="original">Original text (1885)</option></select>
+ <p id="edition-note" class="hint" role="status">Modern English is a work-in-progress adaptation with simplified language and respectful terminology. The original edition remains available.</p>
  <label for="section">Chapters</label><select id="section" aria-label="Select chapter" disabled><option>Preparing book…</option></select>
  <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressbar"></div></div><p id="progresslabel">0% read · Explanatory</p>
  <div id="pagecount" class="pagecount">Page 1</div>
@@ -43,7 +45,7 @@
  <div class="load hidden" id="loadbox"><strong>Load the 1885 book text</strong><p>The full book should be included on this website. If it cannot load, you may import a TXT file manually.</p><a href="https://www.gutenberg.org/cache/epub/76/pg76.txt">Huckleberry Finn book text</a><label for="upload">Choose TXT file</label><input id="upload" type="file" accept=".txt,text/plain"></div>
  </aside>
 </div>
-<div class="source">The complete 1885 text · Original website reading system · Narration uses your browser’s speech voices (not LibriVox). <a href="https://www.gutenberg.org/ebooks/76" target="_blank" rel="noopener">Text source &amp; license information</a>. Historical note: this unabridged text retains the author’s period language, including racial slurs and stereotypes.</div>
+<div class="source">The complete 1885 text · Original website reading system · Narration uses your browser’s speech voices (not LibriVox). <a href="https://www.gutenberg.org/ebooks/76" target="_blank" rel="noopener">Text source &amp; license information</a>. Historical note: the original edition retains period language, including racial slurs and stereotypes. Modern English is a separate editorial draft, not an original Mark Twain edition.</div>
 </div>
 <script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
@@ -51,12 +53,12 @@
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
 const $=id=>document.getElementById(id);
 const STORAGE='ophelia-huckleberry-finn-1885-alice-voice-v1';
-let state={page:0, voice:'', speed:1, size:20, night:false, autoTurn:true, bookmark:-1};
+let state={page:0, voice:'', speed:1, size:20, night:false, autoTurn:true, bookmark:-1, edition:'modern'};
 try{Object.assign(state,JSON.parse(localStorage.getItem(STORAGE)||'{}'));}catch{}
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}};
 let soundOn=true;
 let initialRender=true;
-let segments=[],pages=[],voiceList=[],speechToken=0, speaking=false,paused=false, speechQueue=[],speechCursor=0,speechResumeAt=0,pageSpeechDone=false,startTimer=null,utterance=null;
+let segments=[],pages=[],modernPages=[],voiceList=[],speechToken=0, speaking=false,paused=false, speechQueue=[],speechCursor=0,speechResumeAt=0,pageSpeechDone=false,startTimer=null,utterance=null;
 const note=text=>{$('message').textContent=text};
 const roman=s=>s.toUpperCase();
 function parseText(raw){
@@ -95,16 +97,214 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
-// Narration-only editorial modernization of Jim's dialogue on page 7.
-function getText(){
- const text=pages[state.page]?.paragraphs.join(' ')||'';
- return text.replace("Say, who is you? Whar is you? Dog my cats ef I didn' hear sumf'n. Well, I know what I's gwyne to do: I's gwyne to set down here and listen tell I hears it agin.", "Say, who are you? Where are you? I could swear I heard something. Well, I know what I’m going to do. I’m going to sit down here and listen until I hear it again.")
-  .replace("So Tom got out a sheet of paper that he had wrote the oath on, and read it. It swore every boy to stick to the band, and never tell any of the secrets; and if anybody done anything to any boy in the band, whichever boy was ordered to kill that person and his family must do it, and he mustn't eat and he mustn't sleep till he had killed them and hacked a cross in their breasts, which was the sign of the band.", "So Tom took out a sheet of paper on which he had written the oath and read it aloud. The oath bound every boy to remain loyal to the gang and never reveal any of its secrets. If anyone harmed a boy in the gang, whichever boy was ordered to kill that person and his family had to do it. He was not to eat or sleep until he had killed them and carved a cross into their chests, which was the sign of the gang.")
-  .replace("“Well, I don't know. But per'aps if we keep them till they're ransomed, it means that we keep them till they're dead.” “Now, that's something like. That'll answer. Why couldn't you said that before? We'll keep them till they're ransomed to death; and a bothersome lot they'll be, too--eating up everything, and always trying to get loose.” “How you talk, Ben Rogers. How can they get loose when there's a guard over them, ready to shoot them down if they move a peg?” “A guard! Well, that is good. So somebody's got to set up all night and never get any sleep, just so as to watch them. I think that's foolishness. Why can't a body take a club and ransom them as soon as they get here?” “Because it ain't in the books so--that's why. Now, Ben Rogers, do you want to do things regular, or don't you?--that's the idea. Don't you reckon that the people that made the books knows what's the correct thing to do? Do you reckon you can learn 'em anything? Not by a good deal. No, sir, we'll just go on and ransom them in the regular way.” “All right. I don't mind; but I say it's a fool way, anyhow. Say, do we kill the women, too?” “Well, Ben Rogers, if I was as ignorant as you I wouldn't let on. Kill the women? No; nobody ever saw anything in the books like that. You fetch them to the cave, and you're always as polite as pie to them; and by and by they fall in love with you, and never want to go home any more.” “Well, if that's the way I'm agreed, but I don't take no stock in it. Mighty soon we'll have the cave so cluttered up with women, and fellows waiting to be ransomed, that there won't be no place for the robbers. But go ahead, I ain't got nothing to say.”", "“Well, I don't know. But perhaps if we keep them until they're ransomed, it means we keep them until they're dead.” “Now, that makes sense. That will do. Why couldn't you have said that before? We'll keep them until they're ransomed to death. And they'll be a troublesome bunch, too, eating everything and always trying to escape.” “What are you talking about, Ben Rogers? How can they escape when there's a guard watching them, ready to shoot them down if they move an inch?” “A guard! Well, that's just great. So someone has to stay up all night without getting any sleep, just to watch them. I think that's foolishness. Why can't someone take a club and ransom them as soon as they get here?” “Because that's not how it's done in the books. That's why. Now, Ben Rogers, do you want to do things properly or not? That's the point. Don't you think the people who wrote the books know the correct way to do things? Do you think you can teach them anything? Not a chance. No, sir, we'll just go on and ransom them in the usual way.” “All right. I don't mind, but I still think it's a foolish way to do things. Say, do we kill the women, too?” “Well, Ben Rogers, if I were as ignorant as you, I wouldn't let anyone know. Kill the women? No. Nobody ever saw anything like that in the books. You bring them to the cave and are always very polite to them. Before long, they fall in love with you and never want to go home again.” “Well, if that's how we're going to do it, I agree, but I don't think much of it. Pretty soon, the cave will be so crowded with women and men waiting to be ransomed that there won't be any room for the robbers. But go ahead. I have nothing more to say.”")
-  .replace("make a body's mouth water", "make your mouth water")
-  .replace(/\bdi['’]monds\b/gi, word=>word[0]==='D'?'Diamonds':'diamonds')
-  .replace("I went down to the front garden and clumb over the stile where you go through the high board fence.", "I went down to the front garden and climbed over the stile that lets you pass through the high wooden fence.")
-  .replace("“Yo' ole father doan' know yit what he's a-gwyne to do. Sometimes he spec he'll go 'way, en den agin he spec he'll stay. De bes' way is to res' easy en let de ole man take his own way. Dey's two angels hoverin' roun' 'bout him. One uv 'em is white en shiny, en t'other one is black. De white one gits him to go right a little while, den de black one sail in en bust it all up. A body can't tell yit which one gwyne to fetch him at de las'. But you is all right. You gwyne to have considable trouble in yo' life, en considable joy. Sometimes you gwyne to git hurt, en sometimes you gwyne to git sick; but every time you's gwyne to git well agin. Dey's two gals flyin' 'bout you in yo' life. One uv 'em's light en t'other one is dark. One is rich en t'other is po'. You's gwyne to marry de po' one fust en de rich one by en by. You wants to keep 'way fum de water as much as you kin, en don't run no resk, 'kase it's down in de bills dat you's gwyne to git hung.”", "“Your old father doesn't know yet what he's going to do. Sometimes he thinks he'll go away, and other times he thinks he'll stay. The best thing to do is not to worry and to let the old man go his own way. There are two angels hovering around him. One is white and shining, and the other is black. The white one gets him to do the right thing for a little while, but then the black one swoops in and ruins everything. No one can tell yet which one will claim him in the end. But you're going to be all right. You're going to have considerable trouble in your life, and considerable joy. Sometimes you'll get hurt, and sometimes you'll get sick, but you'll recover every time. There are two girls who will come into your life. One is light, and the other is dark. One is rich, and the other is poor. You'll marry the poor one first and the rich one later. You should stay away from the water as much as you can and avoid taking risks, because it is foretold that you're going to be hanged.”");
+// Approved Ophelia editorial passages, retained for the Modern English edition only.
+const HUCK_APPROVED=[
+  [
+    "Say, who is you? Whar is you? Dog my cats ef I didn' hear sumf'n. Well, I know what I's gwyne to do: I's gwyne to set down here and listen tell I hears it agin.",
+    "Say, who are you? Where are you? I could swear I heard something. Well, I know what I’m going to do. I’m going to sit down here and listen until I hear it again."
+  ],
+  [
+    "So Tom got out a sheet of paper that he had wrote the oath on, and read it. It swore every boy to stick to the band, and never tell any of the secrets; and if anybody done anything to any boy in the band, whichever boy was ordered to kill that person and his family must do it, and he mustn't eat and he mustn't sleep till he had killed them and hacked a cross in their breasts, which was the sign of the band.",
+    "So Tom took out a sheet of paper on which he had written the oath and read it aloud. The oath bound every boy to remain loyal to the gang and never reveal any of its secrets. If anyone harmed a boy in the gang, whichever boy was ordered to kill that person and his family had to do it. He was not to eat or sleep until he had killed them and carved a cross into their chests, which was the sign of the gang."
+  ],
+  [
+    "“Well, I don't know. But per'aps if we keep them till they're ransomed, it means that we keep them till they're dead.”",
+    "“Well, I don't know. But perhaps if we keep them until they're ransomed, it means we keep them until they're dead.”"
+  ],
+  [
+    "“Now, that's something like. That'll answer. Why couldn't you said that before? We'll keep them till they're ransomed to death; and a bothersome lot they'll be, too--eating up everything, and always trying to get loose.”",
+    "“Now, that makes sense. That will do. Why couldn't you have said that before? We'll keep them until they're ransomed to death. And they'll be a troublesome bunch, too, eating everything and always trying to escape.”"
+  ],
+  [
+    "“How you talk, Ben Rogers. How can they get loose when there's a guard over them, ready to shoot them down if they move a peg?”",
+    "“What are you talking about, Ben Rogers? How can they escape when there's a guard watching them, ready to shoot them down if they move an inch?”"
+  ],
+  [
+    "“A guard! Well, that is good. So somebody's got to set up all night and never get any sleep, just so as to watch them. I think that's foolishness. Why can't a body take a club and ransom them as soon as they get here?”",
+    "“A guard! Well, that's just great. So someone has to stay up all night without getting any sleep, just to watch them. I think that's foolishness. Why can't someone take a club and ransom them as soon as they get here?”"
+  ],
+  [
+    "“Because it ain't in the books so--that's why. Now, Ben Rogers, do you want to do things regular, or don't you?--that's the idea. Don't you reckon that the people that made the books knows what's the correct thing to do? Do you reckon you can learn 'em anything? Not by a good deal. No, sir, we'll just go on and ransom them in the regular way.”",
+    "“Because that's not how it's done in the books. That's why. Now, Ben Rogers, do you want to do things properly or not? That's the point. Don't you think the people who wrote the books know the correct way to do things? Do you think you can teach them anything? Not a chance. No, sir, we'll just go on and ransom them in the usual way.”"
+  ],
+  [
+    "“All right. I don't mind; but I say it's a fool way, anyhow. Say, do we kill the women, too?”",
+    "“All right. I don't mind, but I still think it's a foolish way to do things. Say, do we kill the women, too?”"
+  ],
+  [
+    "“Well, Ben Rogers, if I was as ignorant as you I wouldn't let on. Kill the women? No; nobody ever saw anything in the books like that. You fetch them to the cave, and you're always as polite as pie to them; and by and by they fall in love with you, and never want to go home any more.”",
+    "“Well, Ben Rogers, if I were as ignorant as you, I wouldn't let anyone know. Kill the women? No. Nobody ever saw anything like that in the books. You bring them to the cave and are always very polite to them. Before long, they fall in love with you and never want to go home again.”"
+  ],
+  [
+    "“Well, if that's the way I'm agreed, but I don't take no stock in it. Mighty soon we'll have the cave so cluttered up with women, and fellows waiting to be ransomed, that there won't be no place for the robbers. But go ahead, I ain't got nothing to say.”",
+    "“Well, if that's how we're going to do it, I agree, but I don't think much of it. Pretty soon, the cave will be so crowded with women and men waiting to be ransomed that there won't be any room for the robbers. But go ahead. I have nothing more to say.”"
+  ],
+  [
+    "make a body's mouth water",
+    "make your mouth water"
+  ],
+  [
+    "I went down to the front garden and clumb over the stile where you go through the high board fence.",
+    "I went down to the front garden and climbed over the stile that lets you pass through the high wooden fence."
+  ],
+  [
+    "“Yo' ole father doan' know yit what he's a-gwyne to do. Sometimes he spec he'll go 'way, en den agin he spec he'll stay. De bes' way is to res' easy en let de ole man take his own way. Dey's two angels hoverin' roun' 'bout him. One uv 'em is white en shiny, en t'other one is black. De white one gits him to go right a little while, den de black one sail in en bust it all up. A body can't tell yit which one gwyne to fetch him at de las'. But you is all right. You gwyne to have considable trouble in yo' life, en considable joy. Sometimes you gwyne to git hurt, en sometimes you gwyne to git sick; but every time you's gwyne to git well agin. Dey's two gals flyin' 'bout you in yo' life. One uv 'em's light en t'other one is dark. One is rich en t'other is po'. You's gwyne to marry de po' one fust en de rich one by en by. You wants to keep 'way fum de water as much as you kin, en don't run no resk, 'kase it's down in de bills dat you's gwyne to git hung.”",
+    "“Your old father doesn't know yet what he's going to do. Sometimes he thinks he'll go away, and other times he thinks he'll stay. The best thing to do is not to worry and to let the old man go his own way. There are two angels hovering around him. One is white and shining, and the other is black. The white one gets him to do the right thing for a little while, but then the black one swoops in and ruins everything. No one can tell yet which one will claim him in the end. But you're going to be all right. You're going to have considerable trouble in your life, and considerable joy. Sometimes you'll get hurt, and sometimes you'll get sick, but you'll recover every time. There are two girls who will come into your life. One is light, and the other is dark. One is rich, and the other is poor. You'll marry the poor one first and the rich one later. You should stay away from the water as much as you can and avoid taking risks, because it is foretold that you're going to be hanged.”"
+  ],
+  [
+    "YOU don't know about me without you have read a book by the name of The Adventures of Tom Sawyer; but that ain't no matter. That book was made by Mr. Mark Twain, and he told the truth, mainly. There was things which he stretched, but mainly he told the truth. That is nothing. I never seen anybody but lied one time or another, without it was Aunt Polly, or the widow, or maybe Mary. Aunt Polly--Tom's Aunt Polly, she is--and Mary, and the Widow Douglas is all told about in that book, which is mostly a true book, with some stretchers, as I said before.",
+    "You won't know anything about me unless you've read a book called The Adventures of Tom Sawyer, but that doesn't matter. Mr. Mark Twain wrote that book, and he mostly told the truth. There were things he exaggerated, but for the most part, he told the truth. That's nothing unusual. I've never known anyone who didn't lie at one time or another, except perhaps Aunt Polly, the widow, or Mary. Aunt Polly is Tom's aunt. Mary and Widow Douglas are all described in that book, which is mostly true, with a few exaggerations, as I said before."
+  ],
+  [
+    "Now the way that the book winds up is this: Tom and me found the money that the robbers hid in the cave, and it made us rich. We got six thousand dollars apiece--all gold. It was an awful sight of money when it was piled up. Well, Judge Thatcher he took it and put it out at interest, and it fetched us a dollar a day apiece all the year round--more than a body could tell what to do with. The Widow Douglas she took me for her son, and allowed she would sivilize me; but it was rough living in the house all the time, considering how dismal regular and decent the widow was in all her ways; and so when I couldn't stand it no longer I lit out. I got into my old rags and my sugar-hogshead again, and was free and satisfied. But Tom Sawyer he hunted me up and said he was going to start a band of robbers, and I might join if I would go back to the widow and be respectable. So I went back.",
+    "Here's how that book ends. Tom and I found the money the robbers had hidden in the cave, and it made us rich. We each got six thousand dollars, all in gold. It was an enormous amount of money when it was piled up. Judge Thatcher took it and invested it for us, and it earned each of us a dollar a day all year round, more than anyone could know what to do with. Widow Douglas took me in as her son and said she would civilize me. But it was hard living in the house all the time, considering how terribly orderly and respectable the widow was in everything she did. When I couldn't stand it any longer, I ran away. I put on my old rags and went back to my large sugar barrel, where I was free and content. But Tom Sawyer found me and said he was going to start a gang of robbers. I could join if I went back to the widow and behaved respectably. So I went back."
+  ],
+  [
+    "The widow she cried over me, and called me a poor lost lamb, and she called me a lot of other names, too, but she never meant no harm by it. She put me in them new clothes again, and I couldn't do nothing but sweat and sweat, and feel all cramped up. Well, then, the old thing commenced again. The widow rung a bell for supper, and you had to come to time. When you got to the table you couldn't go right to eating, but you had to wait for the widow to tuck down her head and grumble a little over the victuals, though there warn't really anything the matter with them,--that is, nothing only everything was cooked by itself. In a barrel of odds and ends it is different; things get mixed up, and the juice kind of swaps around, and the things go better.",
+    "The widow cried over me and called me a poor lost lamb. She called me a lot of other names, too, but she didn't mean any harm. She put me in those new clothes again, and all I could do was sweat and feel cramped. Well, then the same old routine began again. The widow rang a bell for supper, and you had to arrive on time. When you got to the table, you couldn't start eating right away. You had to wait for the widow to bow her head and murmur a few words over the food, though there wasn't really anything wrong with it, except that everything had been cooked separately. In a barrel full of odds and ends, it's different. Everything gets mixed together, the juices blend, and the food tastes better."
+  ],
+  [
+    "After supper she got out her book and learned me about Moses and the Bulrushers, and I was in a sweat to find out all about him; but by and by she let it out that Moses had been dead a considerable long time; so then I didn't care no more about him, because I don't take no stock in dead people.",
+    "After supper, she took out her book and taught me about Moses and the bulrushes. I was eager to learn all about him, but after a while she let slip that Moses had been dead for a very long time. Then I didn't care about him anymore, because I don't take much interest in dead people."
+  ],
+  [
+    "Pretty soon I wanted to smoke, and asked the widow to let me. But she wouldn't. She said it was a mean practice and wasn't clean, and I must try to not do it any more. That is just the way with some people. They get down on a thing when they don't know nothing about it. Here she was a-bothering about Moses, which was no kin to her, and no use to anybody, being gone, you see, yet finding a power of fault with me for doing a thing that had some good in it. And she took snuff, too; of course that was all right, because she done it herself.",
+    "Pretty soon I wanted to smoke and asked the widow to let me, but she refused. She said it was a nasty, dirty habit and that I must try to stop doing it. That's just how some people are. They criticize things they know nothing about. Here she was fussing over Moses, who wasn't related to her and wasn't any use to anyone, seeing that he was dead, yet she was finding all kinds of fault with me for doing something that had some good in it. And she took snuff, too. Of course, that was perfectly all right, because she did it herself."
+  ],
+  [
+    "Her sister, Miss Watson, a tolerable slim old maid, with goggles on, had just come to live with her, and took a set at me now with a spelling-book. She worked me middling hard for about an hour, and then the widow made her ease up. I couldn't stood it much longer. Then for an hour it was deadly dull, and I was fidgety. Miss Watson would say, “Don't put your feet up there, Huckleberry;” and “Don't scrunch up like that, Huckleberry--set up straight;” and pretty soon she would say, “Don't gap and stretch like that, Huckleberry--why don't you try to behave?” Then she told me all about the bad place, and I said I wished I was there. She got mad then, but I didn't mean no harm. All I wanted was to go somewheres; all I wanted was a change, I warn't particular. She said it was wicked to say what I said; said she wouldn't say it for the whole world; she was going to live so as to go to the good place. Well, I couldn't see no advantage in going where she was going, so I made up my mind I wouldn't try for it. But I never said so, because it would only make trouble, and wouldn't do no good.",
+    "Her sister, Miss Watson, a rather thin unmarried woman who wore spectacles, had just come to live with her. She started teaching me from a spelling book. She worked me fairly hard for about an hour, and then the widow made her let up. I couldn't have stood it much longer. The next hour was terribly dull, and I grew restless. Miss Watson would say, “Don't put your feet up there, Huckleberry,” and “Don't slouch like that, Huckleberry. Sit up straight.” Pretty soon she would say, “Don't yawn and stretch like that, Huckleberry. Why don't you try to behave?” Then she told me all about the bad place, and I said I wished I were there. She got angry, but I didn't mean any harm. All I wanted was to go somewhere else. I just wanted a change, and I wasn't particular about where I went. She said it was wicked to say such a thing and that she wouldn't say it for the whole world. She was going to live in such a way that she would go to the good place. Well, I couldn't see any advantage in going where she was going, so I decided I wouldn't try for it. But I never said so, because it would only cause trouble and wouldn't do any good."
+  ],
+  [
+    "Now she had got a start, and she went on and told me all about the good place. She said all a body would have to do there was to go around all day long with a harp and sing, forever and ever. So I didn't think much of it. But I never said so. I asked her if she reckoned Tom Sawyer would go there, and she said not by a considerable sight. I was glad about that, because I wanted him and me to be together.",
+    "Now that she had started, she went on and told me all about the good place. She said all anyone would have to do there was walk around with a harp and sing all day long, forever and ever. I didn't think much of that, but I never said so. I asked whether she thought Tom Sawyer would go there, and she said he certainly wouldn't. I was glad about that because I wanted him and me to be together."
+  ],
+  [
+    "Miss Watson she kept pecking at me, and it got tiresome and lonesome. By and by they fetched the niggers in and had prayers, and then everybody was off to bed. I went up to my room with a piece of candle, and put it on the table. Then I set down in a chair by the window and tried to think of something cheerful, but it warn't no use. I felt so lonesome I most wished I was dead. The stars were shining, and the leaves rustled in the woods ever so mournful; and I heard an owl, away off, who-whooing about somebody that was dead, and a whippowill and a dog crying about somebody that was going to die; and the wind was trying to whisper something to me, and I couldn't make out what it was, and so it made the cold shivers run over me. Then away out in the woods I heard that kind of a sound that a ghost makes when it wants to tell about something that's on its mind and can't make itself understood, and so can't rest easy in its grave, and has to go about that way every night grieving. I got so down-hearted and scared I did wish I had some company. Pretty soon a spider went crawling up my shoulder, and I flipped it off and it lit in the candle; and before I could budge it was all shriveled up. I didn't need anybody to tell me that that was an awful bad sign and would fetch me some bad luck, so I was scared and most shook the clothes off of me. I got up and turned around in my tracks three times and crossed my breast every time; and then I tied up a little lock of my hair with a thread to keep witches away. But I hadn't no confidence. You do that when you've lost a horseshoe that you've found, instead of nailing it up over the door, but I hadn't ever heard anybody say it was any way to keep off bad luck when you'd killed a spider.",
+    "Miss Watson kept nagging me, and it grew tiresome and lonely. After a while, they called in the enslaved members of the household for prayers, and then everyone went to bed. I went up to my room with a piece of candle and put it on the table. Then I sat in a chair by the window and tried to think of something cheerful, but it was no use. I felt so lonely that I almost wished I were dead. The stars were shining, and the leaves rustled mournfully in the woods. I heard an owl far away hooting about somebody who was dead, and a whip-poor-will and a dog crying about somebody who was going to die. The wind was trying to whisper something to me, but I couldn't make out what it was, and it sent cold shivers through me. Far out in the woods, I heard the kind of sound a ghost makes when it wants to talk about something on its mind but can't make itself understood. So it can't rest peacefully in its grave and has to wander around grieving every night. I felt so sad and frightened that I really wished I had some company. Soon a spider crawled up my shoulder. I flicked it off, and it landed in the candle flame. Before I could move, it had shriveled up. I didn't need anyone to tell me that this was a terrible sign and would bring me bad luck. I was so scared I nearly shook my clothes off. I got up, turned around three times in the same spot, and crossed myself each time. Then I tied a small lock of my hair with a thread to keep witches away. But I didn't have much confidence in it. That's what you do when you've lost a horseshoe you found instead of nailing it over the door. I'd never heard anyone say it would ward off bad luck after you killed a spider."
+  ],
+  [
+    "I set down again, a-shaking all over, and got out my pipe for a smoke; for the house was all as still as death now, and so the widow wouldn't know. Well, after a long time I heard the clock away off in the town go boom--boom--boom--twelve licks; and all still again--stiller than ever. Pretty soon I heard a twig snap down in the dark amongst the trees--something was a stirring. I set still and listened. Directly I could just barely hear a “me-yow! me-yow!” down there. That was good! Says I, “me-yow! me-yow!” as soft as I could, and then I put out the light and scrambled out of the window on to the shed. Then I slipped down to the ground and crawled in among the trees, and, sure enough, there was Tom Sawyer waiting for me.",
+    "I sat down again, shaking all over, and took out my pipe for a smoke. The house was as still as death by now, so the widow wouldn't know. After a long time, I heard the town clock in the distance. It struck twelve times, and then everything was quiet again, quieter than ever. Soon I heard a twig snap in the darkness among the trees. Something was stirring. I sat still and listened. A moment later, I could just barely hear a “meow, meow!” down there. That was good! I whispered, “Meow, meow!” as softly as I could. Then I put out the light and scrambled out the window onto the shed. I slipped down to the ground and crawled in among the trees. Sure enough, Tom Sawyer was waiting for me."
+  ]
+];
+// A book-wide rule-based draft. Original paragraph identities and pagination remain authoritative.
+function modernizeHuckParagraph(input, approved) {
+  const saved=[];
+  let text=input;
+  for(const [before,after] of approved) {
+    if(text.includes(before)){
+      const placeholder=`\uE100${saved.length}\uE101`;
+      saved.push(after);
+      text=text.replace(before,()=>placeholder);
+    }
+  }
+  const keepCase=(m,s)=>m===m.toUpperCase()&&m.length>1?s.toUpperCase():/^[A-Z]/.test(m)?s[0].toUpperCase()+s.slice(1):s;
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const phrase=(a,b)=>{text=text.replace(new RegExp("(?<![A-Za-z])"+esc(a)+"(?![A-Za-z])","gi"),m=>keepCase(m,b));};
+  const phraseMap=[
+    ["Jim was most ruined for a servant","Jim became much harder for those who enslaved him to control"],
+    ["de yuther servants","the other enslaved people"],
+    ["the Lord's poor servants","the Lord's humble followers"],
+    ["servant-girl","maid"],
+    ["servant girl","maid"],
+    ["my servant","my assistant"],
+    ["the old man's servant","the old man's assistant"],
+    ["a common servant","an ordinary domestic worker"],
+    ["a runaway nigger","a person fleeing slavery"],
+    ["runaway niggers","people fleeing slavery"],
+    ["runaway nigger's","escaped enslaved person's"],
+    ["runaway nigger","person fleeing slavery"],
+    ["free niggers","free Black people"],
+    ["free nigger","free Black person"],
+    ["nigger traders","slave traders"],
+    ["nigger trader","slave trader"],
+    ["nigger cabins","cabins of the enslaved people"],
+    ["nigger woman","Black woman"],
+    ["nigger women","Black women"],
+    ["nigger girl","Black girl"],
+    ["nigger boys","Black boys"],
+    ["nigger boy","Black boy"],
+    ["our niggers","the people we enslave"],
+    ["own nigger","own enslaved attendant"],
+    ["nigger's owner","enslaved person's enslaver"],
+    ["the Missouri negro dialect","the speech of Black Missourians"],
+    ["I'm a nigger","I'll be astonished"],
+    
+    ["dog my cats","I swear"],
+    ["by and by","before long"],
+    
+    ["a body can't","no one can"],
+    ["a body couldn't","no one could"],
+    ["a body can","a person can"],
+    ["a body could","a person could"],
+    ["a body would","a person would"],
+    ["a body ought","a person ought"],
+    ["a body's","one's"],
+    ["a body","a person"],
+    ["anywheres","anywhere"],["somewheres","somewhere"],["nowheres","nowhere"],["everywheres","everywhere"],
+    ["all of a sudden","suddenly"],["right smart","quite a lot"],["goodness sakes","for goodness' sake"],["goodness' sakes","for goodness' sake"],
+    ["I never seen","I never saw"],["I had seen","I had seen"],["there was things","there were things"],["there was two","there were two"],["never meant no harm","never meant any harm"],["in them new clothes","in those new clothes"],["couldn't stood","couldn't stand"],["had to took","had to take"],["learned me about","taught me about"],["set up straight","sit up straight"],["I says","I said"],["says I","I said"],["thinks I","I thought"],["I thinks","I thought"],["I seen","I saw"],["you seen","you saw"],["he seen","he saw"],["she seen","she saw"],["we seen","we saw"],["they seen","they saw"],
+    ["had went","had gone"],["have went","have gone"],["has went","has gone"],["had came","had come"],["have came","have come"],["has came","has come"],["had saw","had seen"],["have saw","have seen"],["had wrote","had written"],["have wrote","have written"],
+    ["I done","I did"],["you done","you did"],["he done","he did"],["she done","she did"],["we done","we did"],["they done","they did"],["anybody done","anybody did"],
+    ["had did it","had done it"],["have did it","have done it"],["has did it","has done it"],
+    ["set up all night","stay up all night"],["setting down","sitting down"],
+    ["betwixt","between"],["whilst","while"],["yonder","over there"],["nigh onto","nearly"],["nigh on","nearly"],["afore","before"],["henceforth","from now on"],
+    ["he spec","he expects"],["she spec","she expects"],["I spec","I expect"],["you spec","you expect"],["dey is","there are"],["dey's","there are"],
+    ["i's gwyne","I'm going"],["you's gwyne","you're going"],["he's a-gwyne","he's going"],["a-gwyne","going"],["gwyne","going"],["A-rabs","Arabs"],["sumter mules","pack mules"],["as you kin","as you can"],["as I kin","as I can"],["I kin","I can"],["you kin","you can"],["we kin","we can"],["he kin","he can"],["they kin","they can"],["fur to","to"],["fur me","for me"],["fur you","for you"],["fur him","for him"],["fur them","for them"],
+    ["i's","I'm"],["i'se","I'm"],["you is","you are"],["you's","you're"],["we's","we're"],["dey's","there are"],
+    ["more'n","more than"],["better'n","better than"],["out'n","out of"],["off'n","off of"],["less'n","less than"],
+    ["in a jiffy","in a moment"],
+  ];
+  for(const [a,b] of phraseMap)phrase(a,b);
+  // Dialect forms that occur in the manuscript. Ordinary English contractions,
+  // names, and deliberate narrative details are not globally rewritten.
+  const lex={
+    "di'monds":"diamonds","per'aps":"perhaps","doan'":"don't","doan":"don't","doan't":"don't","hain't":"ain't","ain'":"ain't","warn't":"wasn't","warn’ t":"wasn't","wuz":"was","uz":"was",
+    "t'other":"the other","s'i":"I said","s'e":"he said","s'pose":"suppose","spos'n":"supposing","reck'n":"reckon","reck'n'd":"reckoned","reck'ned":"reckoned",
+    "jis'":"just","jist":"just","jes'":"just","mos'":"almost","mo'":"more","yo'":"your","yo'self":"yourself","yo'sef":"yourself",
+    "ther'":"there","po'":"poor","roun'":"round","aroun'":"around","raf'":"raft","b'lieve":"believe","on'y":"only","los'":"lost","noth'n":"nothing","noth'n'":"nothing","sumf'n":"something","suthin'":"something","nuff'n":"nothing","k'n":"can","b'fo'":"before","befo'":"before","kep'":"kept","lan'":"land","fo'":"for","f'r":"for",
+    "islan'":"island","his'n":"his","her'n":"hers","your'n":"yours","their'n":"theirs","sha'n't":"shan't","res'":"rest","las'":"last","sho'":"sure","som'ers":"somewhere","whar":"where","wher'":"where","m'am":"ma'am","fren'":"friend","mawnin'":"morning","b'long":"belong","b'longs":"belongs","soun'":"sound","stan'":"stand","stannin'":"standing","cert'nly":"certainly","y'r":"your","bes'":"best","breas'":"breast","inves'":"invest","boun'":"bound","p'simmons":"persimmons","fas'":"fast","foun'":"found","o'er":"over","he'p":"help","g'yirls":"girls","thous'n":"thousand","thous'n's":"thousands","pow'ful":"powerful","hick'ry":"hickory","up'ards":"upwards","p'fessor":"professor","ghos'":"ghost","w'y":"why","resis'":"resist","breakfas'":"breakfast","p'int":"point","asho'":"ashore","spen'":"spend","for'rard":"forward","c'lumbus":"Columbus","k'yards":"cards","bo'd'n":"boarding","mids'":"midst","buil'":"built","worl'":"world","mongs'":"among","han'":"hand","ab'litionist":"abolitionist","smartes'":"smartest","i'spec":"I expect","sk'yerd":"scared","ha'nt":"haunt","ha'nting":"haunting",
+    "didn'":"didn't","couldn'":"couldn't","wouldn'":"wouldn't","hadn'":"hadn't","de":"the","dat":"that","dat's":"that's","dey":"they","dem":"them","den":"then","en":"and","uv":"of","fum":"from","agin":"again","git":"get","gits":"gets","gittin":"getting","gitting":"getting","yit":"yet","ole":"old","chile":"child","chillen":"children","yuther":"other","pooty":"pretty","pootiest":"prettiest","arter":"after","fust":"first","till":"until","gals":"girls","gal":"girl","sech":"such","sich":"such","sartin":"certain","sartinly":"certainly","truf":"truth","wid":"with","widout":"without","dis":"this","dis-yer":"this","dat-yer":"that","bofe":"both","nobuddy":"nobody","nuther":"another","nother":"another","kase":"because","considable":"considerable","resk":"risk","clumb":"climbed","knowed":"knew","catched":"caught","busted":"broke","heerd":"heard","hearn":"heard","brung":"brought","shet":"shut","howsomever":"however","govment":"government","gov'ment":"government","actuly":"actually","hifalutin":"highfalutin","ruther":"rather","pertickler":"particular","partickler":"particular","reckon":"think","reckoned":"thought","looky":"look","somever":"however","yaller":"yellow","sivilize":"civilize","sivilized":"civilized","tuck":"took"
+  };
+  text=text.replace(/(?<![A-Za-z])[A-Za-z]+(?:['’][A-Za-z]+)*['’]?(?![A-Za-z])/g,m=>{
+    const k=m.toLowerCase().replace(/’/g,"'");
+    if(["de","en","den","dem","dat","dis","uv","wid","uz"].includes(k)&&!/(?:\b(?:dey|dat|doan|gwyne|yo'|ole|yit|wuz|wid|fum|agin|git|kase|uv)\b|doan'|yo')/i.test(input))return m;
+    if(Object.prototype.hasOwnProperty.call(lex,k))return keepCase(m,lex[k]);
+    if(/^[a-z]{2,}in'$/.test(k)&&!["cousin'","within'","thin'","skin'"].includes(k))return keepCase(m,k.slice(0,-1)+"g");
+    return m;
+  });
+  for(const [a,b] of [["'em","them"],["'bout","about"],["'round","around"],["'way","away"],["'cause","because"],["'kase","because"],["'n'","and"],["'less","unless"],["'stead","instead"],["'twas","it was"],["'tis","it is"],["'ll","'ll"]])phrase(a,b);
+  // More reliable agreement and negative constructions, rather than guessing tense.
+  text=text.replace(/\b(we|you|they|the boys|the men|the women|the people|the children|the girls)\s+was\b/gi,(m,s)=>s+" were")
+    .replace(/\b(we|you|they)\s+wasn't\b/gi,(m,s)=>s+" weren't")
+    .replace(/\b(I|we|you|they)\s+is\b/gi,(m,s)=>s+(/^i$/i.test(s)?" am":" are"))
+    .replace(/\b(he|she|it|Jim|Tom|Pap|everybody|anybody|nobody|somebody)\s+don't\b/gi,(m,s)=>s+" doesn't")
+    .replace(/\b(I|we|you|they)\s+doesn't\b/gi,(m,s)=>s+" don't")
+    .replace(/\b(he|she|it)\s+have\b(?!\s+(?:to|got)\b)/gi,(m,s)=>s+" has")
+    .replace(/\b(he|she|it)\s+have to\b/gi,(m,s)=>s+" has to")
+    .replace(/\b(I|we|you|they)\s+has\b/gi,(m,s)=>s+" have")
+    .replace(/\b(I|we|you|they|he|she|Jim|Tom)\s+ain't\s+(?=got\b|been\b|seen\b|done\b|had\b|heard\b|made\b|told\b|come\b|gone\b)/gi,(m,s)=>s+(/^(he|she|Jim|Tom)$/i.test(s)?" hasn't ":" haven't "))
+    .replace(/\b(I|we|you|they|he|she|it|Jim|Tom|there|that)\s+ain't\b/gi,(m,s)=>s+(/^i$/i.test(s)?" am not":/^(we|you|they)$/i.test(s)?" aren't":" isn't"))
+    .replace(/\bain't\b/gi,m=>keepCase(m,"isn't"))
+    .replace(/\b(didn't|don't|doesn't|couldn't|wouldn't|can't|won't|shan't|haven't|hasn't|hadn't|wasn't|weren't|isn't|aren't|am not)([ \t]+(?:[A-Za-z']+[ \t]+){0,2})(nothing|nobody|nowhere|no)\b/gi,(m,a,b,c)=>a+b+({nothing:"anything",nobody:"anybody",nowhere:"anywhere",no:"any"}[c.toLowerCase()]))
+    .replace(/\b(he|she|it)\s+say\b/gi,(m,s)=>s+" says")
+    .replace(/\b(he|she|it)\s+think\b/gi,(m,s)=>s+" thinks")
+    .replace(/\b(I|we|you|they)\s+knows\b/gi,(m,s)=>s+" know")
+    .replace(/\b(he|she|it)\s+know\b/gi,(m,s)=>s+" knows")
+    .replace(/\b(I|we|you|they)\s+thinks\b/gi,(m,s)=>s+" think")
+    .replace(/\b(I|we|you|they)\s+goes\b/gi,(m,s)=>s+" go");
+  text=text.replace(/\uE100(\d+)\uE101/g,(m,n)=>saved[Number(n)]??m);
+  // Final, mandatory vocabulary pass. Never assume every Black character was enslaved.
+  text=text.replace(/\b(?:niggers|nigger|negroes|negro)\b/gi,m=>keepCase(m,/s$/i.test(m)?"Black people":"Black person"))
+    .replace(/\bservants?\b/gi,m=>keepCase(m,/s$/i.test(m)?"domestic workers":"domestic worker"));
+  return text;
+}
+function selectedParagraphs(){return (state.edition==='original'?pages[state.page]?.paragraphs:modernPages[state.page])||[];}
+function getText(){return selectedParagraphs().join(' ');}
+function updateEditionNotice(){
+ $('edition').value=state.edition==='original'?'original':'modern';
+ $('edition-note').textContent=state.edition==='original'?'Historical 1885 wording, including period racial slurs and stereotypes. Read aloud follows the original text.':'Modern English editorial draft: simplified dialect and respectful vocabulary, with historical context preserved. Some passages still need literary review.';
 }
 // Announce a section only on its first reading page, never on subsequent pages.
 function openingAnnouncementForSpeech(){
@@ -252,7 +452,8 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   figure.querySelector('figcaption').innerHTML='<em>Adventures of Huckleberry Finn</em> · Original historically inspired cover artwork for Ophelia’s Open Book, based on the style of 1885 editions.';
  }
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;return el}));
+ updateEditionNotice();
+ $('prose').replaceChildren(...selectedParagraphs().map(p=>{const el=document.createElement('p');el.textContent=p;return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
@@ -260,15 +461,18 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('bookmark').textContent=state.bookmark===state.page?'♥ Bookmarked':'♡ Bookmark this page';$('bookmarkhint').textContent=state.bookmark>=0?'Saved bookmark: page '+(state.bookmark+1):'No bookmark set';
  if(!isFirstRender)document.querySelector('.book').scrollIntoView({behavior:'instant',block:'start'});
 }
-function setupBook(raw){let parsed=parseText(raw);let paged=paginate(parsed);if(paged.length<60)throw Error('This book text seems too short. Please use the complete original edition.');segments=parsed;pages=paged;
+function setupBook(raw){let parsed=parseText(raw);let paged=paginate(parsed);if(paged.length<60)throw Error('This book text seems too short. Please use the complete original edition.');const adapted=paged.map(p=>p.paragraphs.map(par=>modernizeHuckParagraph(par,HUCK_APPROVED)));
+ if(adapted.some(p=>p.some(par=>/\b(?:niggers?|servants?|di['’]monds)\b/i.test(par))))throw Error('Modern English vocabulary check failed.');
+ segments=parsed;pages=paged;modernPages=adapted;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));$('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
  $('section').disabled=$('page').disabled=$('play').disabled=false;state.page=Math.max(0,Math.min(state.page,pages.length-1));$('loadbox').classList.add('hidden');render();save();note('The complete book is ready. Press Read aloud to begin.');
 }
 function updateVoices(){if(!('speechSynthesis' in window))return;voiceList=speechSynthesis.getVoices();$('voice').replaceChildren(new Option('Automatic English voice',''),...voiceList.filter(v=>/^en/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));$('voice').value=state.voice;}
-function applySettings(){$('speed').value=state.speed;$('speedview').value=state.speed+'×';$('size').value=state.size;$('sizeview').value=state.size+' px';$('dark').checked=state.night;$('autoturn').checked=state.autoTurn;document.body.classList.toggle('night',state.night);document.documentElement.style.setProperty('--text-size',state.size+'px');}
+function applySettings(){updateEditionNotice();$('speed').value=state.speed;$('speedview').value=state.speed+'×';$('size').value=state.size;$('sizeview').value=state.size+' px';$('dark').checked=state.night;$('autoturn').checked=state.autoTurn;document.body.classList.toggle('night',state.night);document.documentElement.style.setProperty('--text-size',state.size+'px');}
 ['prev','prev2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page-1)));
 ['next','next2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page+1)));
 $('play').onclick=togglePlay;
+$('edition').onchange=()=>{stop();speechResumeAt=0;state.edition=$('edition').value==='original'?'original':'modern';save();updateEditionNotice();render();note('Edition selected. Press Read aloud to hear this page.');};
 $('section').onchange=()=>go(pages.findIndex(p=>p.section===Number($('section').value)));
 $('page').onchange=()=>go(Number($('page').value));
 $('voice').onchange=()=>{stop();speechResumeAt=0;state.voice=$('voice').value;save();note('Voice selected. Press Read aloud to hear this page.');};
