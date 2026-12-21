@@ -6,7 +6,7 @@
 <meta name="description" content="Read and listen to the original 1900 novel Love and Mr. Lewisham by H. G. Wells, all 32 chapters.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Love and Mr. Lewisham · H. G. Wells · Ophelia’s Open Book">
-<meta property="og:description" content="A mysterious bandaged man arrives in a snowbound village, concealing an extraordinary and dangerous discovery.">
+<meta property="og:description" content="An ambitious young teacher finds his carefully planned career challenged by love, marriage and the realities of making a living.">
 <meta property="og:image" content="https://opheliasopenbooks.github.io/website/public/art/historical-cover-fallback.svg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -51,7 +51,7 @@
 </div>
 <div class="source"><em>Love and Mr. Lewisham</em> (1900), H. G. Wells. Original English text, Project Gutenberg edition 11640, prepared by Paul Murray, Brendan O’Connor and Distributed Proofreaders. All 32 chapters hosted locally. Narration uses browser/device speech.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.35"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -65,7 +65,7 @@ let soundOn=true;
 let initialRender=true;
 let segments=[],pages=[],voiceList=[],speechToken=0, speaking=false,paused=false, speechQueue=[],speechCursor=0,speechResumeAt=0,pageSpeechDone=false,startTimer=null,utterance=null;
 const note=text=>{$('message').textContent=text};
-function parseText(raw){const data=JSON.parse(raw);if(data.title!=='Love and Mr. Lewisham'||data.sections.length!==33||data.sections.slice(1).some((c,i)=>c.number!==i+1||!c.paragraphs.length))throw Error('Incomplete novel');return data.sections.map(s=>({name:s.name,paragraphs:s.paragraphs}));}
+function parseText(raw){const data=JSON.parse(raw);if(data.title!=='Love and Mr. Lewisham'||data.sections.length!==33||data.sections.slice(1).some((c,i)=>c.number!==i+1||!c.paragraphs.length))throw Error('Incomplete novel');return data.sections.map(s=>({name:s.name.replace('"as The Wind Blows."','"As the Wind Blows."'),paragraphs:s.paragraphs}));}
 function paginate(sections){
  const out=[];
  sections.forEach((part,section)=>{
@@ -99,7 +99,11 @@ function getText(){
  if(!pg)return '';
  const firstInSection=state.page===0||pages[state.page-1].section!==pg.section;
  const text=pg.paragraphs.join(' ');
- return (firstInSection?pg.sectionName+'. ':'')+text;
+ // Read the title and author only once, then use chapter headings only on their opening pages.
+ if(pg.section===0)return pg.paragraphs.join('. ')+'.';
+ const heading=pg.sectionName.replace(' · ','. ');
+ const ending=/[.!?]["'”’]?$/.test(heading)?' ':'. ';
+ return (firstInSection?heading+ending:'')+text;
 }
 function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/Sonia/i.test(v.name))||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
 // This function is copied from the original Alice reader to preserve its exact
@@ -215,7 +219,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
+ $('prose').replaceChildren(...(page.section===0?[]:page.paragraphs).map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
@@ -254,7 +258,7 @@ applySettings();
 (async()=>{
  // Complete public-domain novel and historical front matter are hosted locally. Speech uses device voices.
  try{const r=await fetch('public/books/love-and-mr-lewisham-wells-1900.json');if(!r.ok)throw Error('Local text file not found');setupBook(await r.text());}
- catch(e){$('loadbox').classList.remove('hidden');note('The complete book could not be loaded. Refresh or read from the source linked below.');console.error(e);}
+ catch(e){$('loadbox').classList.remove('hidden');note('The complete book could not be loaded. Please refresh or return to the catalog and try again.');console.error(e);}
 })();
 
 </script>
