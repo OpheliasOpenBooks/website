@@ -253,6 +253,9 @@ function recipeArtFor(page,i){
    if(title==='peacock and partridge')return edition.recipeArt['ancient-peacock-and-partridge']||null;
   }
   if(!page.names){
+   // Numbered standalone headings in the second collection.
+   const numberedHeading=title.match(/^[ivxlcdm]+\.\s+(.+?)\.?$/i);
+   if(numberedHeading && edition.recipeArt[numberedHeading[1].trim()])return edition.recipeArt[numberedHeading[1].trim()];
    if(/^i\.\s+for to make furmenty\.?$/.test(title.replace(/\s+/g,' ')))return edition.recipeArt['for to make furmenty']||null;
    if(/^ii\.\s+for to make pise of almayne\.?$/.test(title.replace(/\s+/g,' ')))return edition.recipeArt['for to make pise of almayne']||null;
    if(title==='iii.' && String(page.paragraphs[i+1]||'').toLowerCase().startsWith('cranys and herons'))return edition.recipeArt['ancient-roast-cranes-and-herons']||null;
