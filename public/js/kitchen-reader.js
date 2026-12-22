@@ -245,6 +245,12 @@ function recipeArtFor(page,i){
  if(!edition.recipeArt || (page.names && i%2!==0))return null;
  const raw=page.names?page.names[i/2]:page.paragraphs[i];
  const key=String(raw||'').trim().toLowerCase().replace(/(?:\.\s+[ivxlcdm]+(?:\.[ivxlcdm]+)*\.?|\s+[ivxlcdm]+(?:\.[ivxlcdm]+)+\.?)$/i,'').replace(/[.!?]+$/,'').trim();
+ // Two adjacent NOTA headings share the same historical title. Distinguish these recipes by their text.
+ if(key==='nota'){
+  const detail=String(page.names?page.paragraphs[i]:page.paragraphs[i+1]||'').trim().toLowerCase();
+  if(detail==='cranes and herons'||detail.startsWith('cranes and herouns shul be armed'))return edition.recipeArt['nota-cranes-and-herons']||null;
+  if(detail==='peacock and partridge'||detail.startsWith('pokok and partruch shul be parboiled'))return edition.recipeArt['nota-peacock-and-partridge']||null;
+ }
  return edition.recipeArt[key]||null;
 }
 function groupRecipeArt(page,paragraphs){
