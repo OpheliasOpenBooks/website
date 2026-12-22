@@ -253,6 +253,8 @@ function recipeArtFor(page,i){
  }
  // This recipe's heading ends the preceding manuscript page; show the art next to its instructions.
  if(!page.names){
+  if(key==='chastletes' && i===page.paragraphs.length-1)return null;
+  if(i===0 && key.startsWith('take and make a foyle of gode past with a roller of a foot brode'))return edition.recipeArt['chastletes']||null;
   if(key==='for to make pomme dorryle and oþer þnges' && i===page.paragraphs.length-1)return null;
   if(i===0 && key.startsWith('take þe lire of pork rawe. and grynde it smale.'))return edition.recipeArt['for to make pomme dorryle and oþer þnges']||null;
  }
@@ -267,7 +269,9 @@ function groupRecipeArt(page,paragraphs){
   const group=document.createElement('div');group.className='recipe-with-art';
   const copy=document.createElement('div');copy.className='recipe-copy';
   copy.append(paragraphs[i]);
-  if(i+1<paragraphs.length&&!recipeArtFor(page,i+1)){copy.append(paragraphs[i+1]);i++;}
+  if(!page.names && art===edition.recipeArt['chastletes'] && i===0){
+   while(i+1<paragraphs.length&&!recipeArtFor(page,i+1)){copy.append(paragraphs[i+1]);i++;}
+  }else if(i+1<paragraphs.length&&!recipeArtFor(page,i+1)){copy.append(paragraphs[i+1]);i++;}
   const figure=document.createElement('figure');figure.className='recipe-miniature';
   const img=document.createElement('img');img.src=art.src;img.alt=art.alt;
   img.width=400;img.height=400;img.loading='lazy';img.decoding='async';
