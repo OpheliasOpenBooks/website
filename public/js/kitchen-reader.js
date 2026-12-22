@@ -253,6 +253,8 @@ function recipeArtFor(page,i){
  }
  // This recipe's heading ends the preceding manuscript page; show the art next to its instructions.
  if(!page.names){
+  // This heading and the first quantities occur in a single manuscript paragraph.
+  if(key.startsWith('pur fait ypocras. xx.ix. xi. treys unces de canett.'))return edition.recipeArt['pur fait ypocras']||null;
   if(key==='chastletes' && i===page.paragraphs.length-1)return null;
   if(i===0 && key.startsWith('take and make a foyle of gode past with a roller of a foot brode'))return edition.recipeArt['chastletes']||null;
   if(key==='for to make pomme dorryle and oþer þnges' && i===page.paragraphs.length-1)return null;
