@@ -17,7 +17,7 @@
     ['My Bookshelf', 'my-bookshelf.html'],
     ['Correspondence', 'correspondence.html'],
     ['Write to the Editor', 'editor-desk.html'],
-    ['❦ Visit Our Tumblr', 'https://opheliasopenbooks.tumblr.com/']
+    ['Visit Our Tumblr', 'https://opheliasopenbooks.tumblr.com/']
   ];
   const styleText = `
     header .ophelia-unified-brand {
@@ -57,20 +57,7 @@
     header .ophelia-unified-nav a:focus-visible {
       outline:2px solid #946e35!important;outline-offset:4px;
     }
-    html body > header nav a.ophelia-tumblr-link {
-      display:inline-flex!important;align-items:center;justify-content:center;
-      flex:0 0 auto;gap:.35em;min-height:46px;max-width:100%;box-sizing:border-box;
-      padding:9px 20px;border:2px solid #c8a565;border-radius:26px;background:#762d3c;color:#fffcf3!important;
-      box-shadow:inset 0 0 0 2px #762d3c,inset 0 0 0 3px #e2c992;
-      font:bold italic 18px/1.3 Georgia,serif!important;text-decoration:none!important;text-align:center!important;white-space:normal!important;
-    }
-    html body > header nav a.ophelia-tumblr-link:hover {
-      background:#5c2030;color:#fffcf3!important;text-decoration:none!important;
-      box-shadow:inset 0 0 0 2px #5c2030,inset 0 0 0 3px #e2c992;
-    }
-    html body > header nav a.ophelia-tumblr-link:focus-visible {
-      outline:3px solid #c8a565!important;outline-offset:4px!important;
-    }
+    
     @media(max-width:760px){
       header .ophelia-unified-nav{flex:1 1 100%!important;gap:10px 16px!important}
       header .ophelia-unified-nav a{font-size:13px!important}
