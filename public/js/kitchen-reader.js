@@ -245,6 +245,22 @@ function recipeArtFor(page,i){
  if(!edition.recipeArt || (page.names && i%2!==0))return null;
  const raw=page.names?page.names[i/2]:page.paragraphs[i];
  const key=String(raw||'').trim().toLowerCase().replace(/(?:\.\s+[ivxlcdm]+(?:\.[ivxlcdm]+)*\.?|\s+[ivxlcdm]+(?:\.[ivxlcdm]+)+\.?)$/i,'').replace(/[.!?]+$/,'').trim();
+ // The second collection begins with numbered headings and two recipes with only a number.
+ if(page.section===13){
+  const title=String(page.paragraphs[i]||'').trim().toLowerCase();
+  if(page.names && !key){
+   if(title==='roast cranes and herons')return edition.recipeArt['ancient-roast-cranes-and-herons']||null;
+   if(title==='peacock and partridge')return edition.recipeArt['ancient-peacock-and-partridge']||null;
+  }
+  if(!page.names){
+   if(/^i\.\s+for to make furmenty\.?$/.test(title.replace(/\s+/g,' ')))return edition.recipeArt['for to make furmenty']||null;
+   if(/^ii\.\s+for to make pise of almayne\.?$/.test(title.replace(/\s+/g,' ')))return edition.recipeArt['for to make pise of almayne']||null;
+   if(title==='iii.' && String(page.paragraphs[i+1]||'').toLowerCase().startsWith('cranys and herons'))return edition.recipeArt['ancient-roast-cranes-and-herons']||null;
+   if(title==='iv.' && String(page.paragraphs[i+1]||'').toLowerCase().startsWith('pecokys and partrigchis'))return edition.recipeArt['ancient-peacock-and-partridge']||null;
+   if(title==='v. morterelys.')return edition.recipeArt['morterelys']||null;
+   if(title==='vi. caponys inc oneys.')return edition.recipeArt['caponys inc oneys']||null;
+  }
+ }
  // Two adjacent NOTA headings share the same historical title. Distinguish these recipes by their text.
  if(key==='nota'){
   const detail=String(page.names?page.paragraphs[i]:page.paragraphs[i+1]||'').trim().toLowerCase();
