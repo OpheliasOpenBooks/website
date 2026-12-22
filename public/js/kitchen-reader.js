@@ -143,6 +143,11 @@ function janeNarrationChunks(paragraphs,prepare){
  return out;
 }
 let janePageEndPause=0;
+// The middle dot in the historical collection headings is a section delimiter,
+ // not multiplication. Keep the source heading on the original edition but speak it naturally.
+function spokenCookbookHeading(name){
+ return edition.slug==='forme-of-cury'?name.replace(/^(Recipes|Receipts)\s*·\s*(\d+)$/,'$1, Part $2').replace(/^Ancient cookery\s*·\s*(\d+)$/i,'Ancient cookery, $1'):name;
+}
 function startSpeech(startAt=speechResumeAt){
  if(!soundOn){note('Sound is off. Select Sound on before starting narration.');return;}
  if(!pages.length)return;
@@ -164,7 +169,7 @@ function startSpeech(startAt=speechResumeAt){
    // A scan may contain both a standalone heading and a sentence beginning with it.
    while(lines.length>1 && words(lines[0]).length===heading.length &&
          beginsWithHeading(lines[0]) && beginsWithHeading(lines[1]))lines=lines.slice(1);
-   if(!beginsWithHeading(lines[0]))lines=[here.sectionName,...lines];
+   if(!beginsWithHeading(lines[0]))lines=[spokenCookbookHeading(here.sectionName),...lines];
    // A repeated opening can also occur within one imported paragraph.
    const prefix=words(lines[0]);
    if(heading.length && heading.every((w,i)=>prefix[i]===w && prefix[i+heading.length]===w)){
@@ -239,7 +244,7 @@ function showBloodCookNote(page){
 function recipeArtFor(page,i){
  if(!edition.recipeArt || (page.names && i%2!==0))return null;
  const raw=page.names?page.names[i/2]:page.paragraphs[i];
- const key=String(raw||'').trim().toLowerCase().replace(/[.!?]+$/,'').trim();
+ const key=String(raw||'').trim().toLowerCase().replace(/\.\s+[ivxlcdm]+\.?$/i,'').replace(/[.!?]+$/,'').trim();
  return edition.recipeArt[key]||null;
 }
 function groupRecipeArt(page,paragraphs){
@@ -340,7 +345,7 @@ function prepareEdition(data){
      const item=data[index++];
      if(item){recipes.push(item);total++}
    }
-   return {...p,sectionName:p.sectionName.replace('Receipts from the roll','Recipes from the scroll').replace('Receipts','Recipes'),recipes};
+   return {...p,sectionName:p.sectionName.replace('Receipts from the roll','Recipes from the scroll').replace(/^Receipts\s*·\s*(\d+)$/,'Recipes, Part $1').replace(/^Ancient cookery\s*·\s*(\d+)$/i,'Ancient cookery, $1').replace('Receipts','Recipes'),recipes};
  });
  if(total!==291||index!==591)throw Error('Unexpected scroll edition');
  return result.map((p,i)=>{
@@ -353,7 +358,7 @@ function chooseEdition(){
  pages=state.original||!modernPages?originals:modernPages;
  segments=originalSections.map((s,i)=>({name:pages.find(p=>p.section===i).sectionName}));
  $('editionChoice').value=pages===originals?'original':'modern';
- $('editionNote').textContent=pages===originals?'Original transcription and measures. ':medieval?'Modern English interpretation. Historical names appear below the titles. Some readings are uncertain. ':'Selected spellings and kitchen terms updated. Historical measures retained. ';
+ $('editionNote').textContent=pages===originals?'Original transcription and measures. ':medieval?'Modern English interpretation. Historical names appear below the titles. Unclear passages are omitted; the original text remains available. ':'Selected spellings and kitchen terms updated. Historical measures retained. ';
  $('section').replaceChildren(...segments.map((part,i)=>new Option(part.name,i)));
 }
 $('editionChoice').onchange=()=>{
