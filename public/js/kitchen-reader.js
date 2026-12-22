@@ -210,9 +210,38 @@ function togglePlay(){
  updatePlay();
 }
 function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.max(0,Math.min(p,pages.length-1));save();render();}
+// An edition may attach a small image to a historical recipe heading.
+// The same paragraph elements are preserved so search and narration keep their behavior.
+function recipeArtFor(page,i){
+ if(!edition.recipeArt || (page.names && i%2!==0))return null;
+ const raw=page.names?page.names[i/2]:page.paragraphs[i];
+ const key=String(raw||'').trim().toLowerCase().replace(/[.!?]+$/,'').trim();
+ return edition.recipeArt[key]||null;
+}
+function groupRecipeArt(page,paragraphs){
+ if(!edition.recipeArt)return paragraphs;
+ const result=[];
+ for(let i=0;i<paragraphs.length;i++){
+  const art=recipeArtFor(page,i);
+  if(!art){result.push(paragraphs[i]);continue;}
+  const group=document.createElement('div');group.className='recipe-with-art';
+  const copy=document.createElement('div');copy.className='recipe-copy';
+  copy.append(paragraphs[i]);
+  if(i+1<paragraphs.length&&!recipeArtFor(page,i+1)){copy.append(paragraphs[i+1]);i++;}
+  const figure=document.createElement('figure');figure.className='recipe-miniature';
+  const img=document.createElement('img');img.src=art.src;img.alt=art.alt;
+  img.width=400;img.height=400;img.loading='lazy';img.decoding='async';
+  img.addEventListener('error',()=>{figure.remove();group.style.gridTemplateColumns='1fr';});
+  figure.append(img);
+  if(art.label){const caption=document.createElement('figcaption');caption.textContent=art.label;figure.append(caption);}
+  group.append(copy,figure);result.push(group);
+ }
+ return result;
+}
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
- const plate=edition.images.find((a,i)=>Math.floor(i*pages.length/edition.images.length)===state.page);
+ const hasRecipeArt=page.paragraphs.some((_,i)=>recipeArtFor(page,i));
+ const plate=hasRecipeArt?null:edition.images.find((a,i)=>Math.floor(i*pages.length/edition.images.length)===state.page);
  $('story-figure').hidden=!plate;
  if(plate){
    $('opening-art').src='public/art/kitchen/'+plate[0]+'.webp';
@@ -220,7 +249,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
    $('credit').textContent='Illustration from '+plate[1];
  }
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map((p,i)=>{const el=document.createElement('p');if(edition.slug==='settlement' && p.endsWith('· original table')){
+ const rendered=page.paragraphs.map((p,i)=>{const el=document.createElement('p');if(edition.slug==='settlement' && p.endsWith('· original table')){
  const scan={'Food classification':23,'Relative value of food':24,'Canning fruit':440}[p.split(' ·')[0]];
  const a=document.createElement('a');a.href='public/art/kitchen/settlement-'+scan+'.webp';
  a.textContent='View '+p;a.target='_blank';a.rel='noopener';a.style.color='inherit';el.append(a);return el;
@@ -233,7 +262,8 @@ function render(){if(!pages.length)return;const page=pages[state.page];
    el.className='receipt';
    if(page.names[i/2])el.dataset.original=page.names[i/2];
  }
- return el}));
+ return el});
+ $('prose').replaceChildren(...groupRecipeArt(page,rendered));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';

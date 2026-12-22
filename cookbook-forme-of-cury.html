@@ -5,12 +5,22 @@
 <title>The Forme of Cury · Ophelia's Open Book</title>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="public/kitchen-reader.css">
-<style>#editionChoice{margin-bottom:12px}#prose [data-original]::after{display:block;content:attr(data-original);font:italic .82em/1.45 Georgia,serif;color:var(--muted);margin-top:.25em}</style></head>
+<style>#editionChoice{margin-bottom:12px}#prose [data-original]::after{display:block;content:attr(data-original);font:italic .82em/1.45 Georgia,serif;color:var(--muted);margin-top:.25em}
+/* Small original recipe miniatures; the recipe text remains the main reading column. */
+#prose .recipe-with-art{display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,20%,148px);align-items:start;gap:18px;margin:0 0 1.4em;padding:0 0 1.25em;border-bottom:1px solid var(--line)}
+#prose .recipe-with-art .receipt{margin-top:0;margin-bottom:.65em}
+#prose .recipe-with-art p:last-child{margin-bottom:0}
+#prose .recipe-miniature{margin:0;align-self:start;padding:3px;background:#f5ead1;border:1px solid #cbb38c;border-radius:4px}
+#prose .recipe-miniature img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+#prose .recipe-miniature figcaption{font:italic 12px/1.35 Georgia,serif;color:#63482e;text-align:center;margin:5px 3px 4px;overflow-wrap:anywhere}
+@media(max-width:520px){#prose .recipe-with-art{grid-template-columns:minmax(0,1fr) 94px;gap:12px}}
+@media(max-width:365px){#prose .recipe-with-art{grid-template-columns:1fr}#prose .recipe-miniature{grid-row:1;width:110px}}
+</style></head>
 <body>
 
 <div class="shell">
 <div class="reading-layout">
-<main data-edition="{&quot;slug&quot;: &quot;forme-of-cury&quot;, &quot;title&quot;: &quot;The Forme of Cury&quot;, &quot;author&quot;: &quot;Cooks of Richard II&quot;, &quot;edition&quot;: &quot;c. 1390 · Middle English&quot;, &quot;source&quot;: &quot;Project Gutenberg edition 8102&quot;, &quot;images&quot;: [[&quot;72482-120&quot;, &quot;Modern Cookery for Private Families&quot;], [&quot;72482-18&quot;, &quot;Modern Cookery for Private Families&quot;]], &quot;ocr&quot;: false}" class="book" aria-label="The Forme of Cury reader">
+<main data-edition="{&quot;slug&quot;:&quot;forme-of-cury&quot;,&quot;title&quot;:&quot;The Forme of Cury&quot;,&quot;author&quot;:&quot;Cooks of Richard II&quot;,&quot;edition&quot;:&quot;c. 1390 · Middle English&quot;,&quot;source&quot;:&quot;Project Gutenberg edition 8102&quot;,&quot;images&quot;:[[&quot;72482-120&quot;,&quot;Modern Cookery for Private Families&quot;],[&quot;72482-18&quot;,&quot;Modern Cookery for Private Families&quot;]],&quot;ocr&quot;:false,&quot;recipeArt&quot;:{&quot;for to make gronden benes&quot;:{&quot;src&quot;:&quot;public/art/kitchen/forme-of-cury/hulled-beans-with-bacon.webp&quot;,&quot;alt&quot;:&quot;Pale cooked broad beans and pieces of bacon in an earthenware bowl.&quot;,&quot;label&quot;:&quot;Hulled beans with bacon&quot;},&quot;for to make drawen benes&quot;:{&quot;src&quot;:&quot;public/art/kitchen/forme-of-cury/bean-puree-with-saffron.webp&quot;,&quot;alt&quot;:&quot;Golden saffron bean purée with softened onions in an earthenware bowl.&quot;,&quot;label&quot;:&quot;Bean purée with saffron&quot;},&quot;for to make grewel forced&quot;:{&quot;src&quot;:&quot;public/art/kitchen/forme-of-cury/enriched-gruel.webp&quot;,&quot;alt&quot;:&quot;Saffron-colored gruel with finely ground pork and a wooden spoon.&quot;,&quot;label&quot;:&quot;Enriched gruel&quot;},&quot;caboches in potage&quot;:{&quot;src&quot;:&quot;public/art/kitchen/forme-of-cury/cabbage-soup.webp&quot;,&quot;alt&quot;:&quot;Cabbage and sliced leeks in golden broth.&quot;,&quot;label&quot;:&quot;Cabbage soup&quot;},&quot;rapes in potage&quot;:{&quot;src&quot;:&quot;public/art/kitchen/forme-of-cury/turnip-soup.webp&quot;,&quot;alt&quot;:&quot;Quartered pale turnips and onions in broth.&quot;,&quot;label&quot;:&quot;Turnip soup&quot;},&quot;eowtes of flessh&quot;:{&quot;src&quot;:&quot;public/art/kitchen/forme-of-cury/greens-in-meat-broth.webp&quot;,&quot;alt&quot;:&quot;Finely chopped leafy greens and herbs in meat broth.&quot;,&quot;label&quot;:&quot;Greens in meat broth&quot;},&quot;hebolace&quot;:{&quot;src&quot;:&quot;public/art/kitchen/forme-of-cury/onion-and-herb-soup.webp&quot;,&quot;alt&quot;:&quot;Soft onion strips and herbs in golden broth, with a wooden spoon.&quot;,&quot;label&quot;:&quot;Onion and herb soup&quot;},&quot;gourdes in potage&quot;:{&quot;src&quot;:&quot;public/art/kitchen/forme-of-cury/gourd-soup.webp&quot;,&quot;alt&quot;:&quot;Tender pale-green gourd pieces in a golden, creamy soup.&quot;,&quot;label&quot;:&quot;Gourd soup&quot;}}}" class="book" aria-label="The Forme of Cury reader">
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Forme of Cury</h1><p class="byline">Cooks of Richard II · c. 1390</p><p class="historical"><span id="editionNote"></span>For historical reading only. Do not rely on old medical, preservation or safety advice.</p></div>
  <figure id="story-figure" hidden><img id="opening-art" alt=""><figcaption id="credit"></figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the cookbook…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
@@ -37,8 +47,8 @@
  <div class="load hidden" id="loadbox">This book could not load. <a href="">Try again</a></div>
  </aside>
 </div>
-<div class="source">Reading edition · Project Gutenberg edition 8102 · Front matter and reference material may be abridged. Illustrations are credited separately.</div>
+<div class="source">Reading edition · Project Gutenberg edition 8102 · Front matter and reference material may be abridged. Historical illustrations are credited separately. Recipe miniatures are modern artistic interpretations of the text, not images from the original manuscript.</div>
 </div>
 <script src="public/js/ophelia-narration.js?v=1.4.34"></script>
-<script src="public/js/kitchen-reader.js?v=20261219m"></script>
+<script src="public/js/kitchen-reader.js?v=20261221-recipe-art1"></script>
 <script defer src="public/js/ophelia-share.js"></script></body></html>
