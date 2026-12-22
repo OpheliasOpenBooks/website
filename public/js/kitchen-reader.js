@@ -244,7 +244,7 @@ function showBloodCookNote(page){
 function recipeArtFor(page,i){
  if(!edition.recipeArt || (page.names && i%2!==0))return null;
  const raw=page.names?page.names[i/2]:page.paragraphs[i];
- const key=String(raw||'').trim().toLowerCase().replace(/\.\s+[ivxlcdm]+(?:\.[ivxlcdm]+)*\.?$/i,'').replace(/[.!?]+$/,'').trim();
+ const key=String(raw||'').trim().toLowerCase().replace(/(?:\.\s+[ivxlcdm]+(?:\.[ivxlcdm]+)*\.?|\s+[ivxlcdm]+(?:\.[ivxlcdm]+)+\.?)$/i,'').replace(/[.!?]+$/,'').trim();
  return edition.recipeArt[key]||null;
 }
 function groupRecipeArt(page,paragraphs){
