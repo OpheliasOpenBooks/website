@@ -251,6 +251,11 @@ function recipeArtFor(page,i){
   if(detail==='cranes and herons'||detail.startsWith('cranes and herouns shul be armed'))return edition.recipeArt['nota-cranes-and-herons']||null;
   if(detail==='peacock and partridge'||detail.startsWith('pokok and partruch shul be parboiled'))return edition.recipeArt['nota-peacock-and-partridge']||null;
  }
+ // This recipe's heading ends the preceding manuscript page; show the art next to its instructions.
+ if(!page.names){
+  if(key==='for to make pomme dorryle and oþer þnges' && i===page.paragraphs.length-1)return null;
+  if(i===0 && key.startsWith('take þe lire of pork rawe. and grynde it smale.'))return edition.recipeArt['for to make pomme dorryle and oþer þnges']||null;
+ }
  return edition.recipeArt[key]||null;
 }
 function groupRecipeArt(page,paragraphs){
