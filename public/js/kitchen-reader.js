@@ -248,6 +248,8 @@ function recipeArtFor(page,i){
  // The second collection begins with numbered headings and two recipes with only a number.
  if(page.section===13){
   const title=String(page.paragraphs[i]||'').trim().toLowerCase();
+  // Keep this rice recipe distinct from the later sweet Blomanger.
+  if((page.names && key==='for to make blomanger')||(!page.names && title==='xiv. for to make blomanger.'))return edition.recipeArt['ancient13-for to make blomanger']||null;
   if(page.names && !key){
    if(title==='roast cranes and herons')return edition.recipeArt['ancient-roast-cranes-and-herons']||null;
    if(title==='peacock and partridge')return edition.recipeArt['ancient-peacock-and-partridge']||null;
