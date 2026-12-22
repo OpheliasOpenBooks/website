@@ -245,6 +245,15 @@ function recipeArtFor(page,i){
  if(!edition.recipeArt || (page.names && i%2!==0))return null;
  const raw=page.names?page.names[i/2]:page.paragraphs[i];
  const key=String(raw||'').trim().toLowerCase().replace(/(?:\.\s+[ivxlcdm]+(?:\.[ivxlcdm]+)*\.?|\s+[ivxlcdm]+(?:\.[ivxlcdm]+)+\.?)$/i,'').replace(/[.!?]+$/,'').trim();
+ // The following numbered collection includes an apple fritter title reused for a later recipe.
+ if(page.section===14){
+  const title=String(page.paragraphs[i]||'').trim().toLowerCase();
+  if((page.names && key==='for to make fruturs')||(!page.names && title==='xix. for to make fruturs.'))return edition.recipeArt['ancient14-for to make fruturs']||null;
+  if(!page.names){
+   const numberedHeading=title.match(/^[ivxlcdm]+\.\s+(.+?)\.?$/i);
+   if(numberedHeading && edition.recipeArt[numberedHeading[1].trim()])return edition.recipeArt[numberedHeading[1].trim()];
+  }
+ }
  // The second collection begins with numbered headings and two recipes with only a number.
  if(page.section===13){
   const title=String(page.paragraphs[i]||'').trim().toLowerCase();
