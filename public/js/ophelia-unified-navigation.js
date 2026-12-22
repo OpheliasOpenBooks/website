@@ -7,7 +7,6 @@
     ['Browse all books', 'catalog.html'],
     ['Featured books', 'index.html#books'],
     ['Children’s Library', 'childrens-library.html'],
-    ['Magazine Library', 'magazines.html'],
     ['Music Room', 'music.html'],
     ['Ophelia’s Kitchen', 'kitchen.html'],
     ['Braille resources', 'index.html#braille'],
@@ -121,7 +120,7 @@
   'use strict';
   const page = location.pathname.split('/').pop() || 'index.html';
   const publicPages = new Set(['index.html','catalog.html','childrens-library.html',
-    'magazines.html','music.html','my-bookshelf.html','support.html','get-the-app.html',
+    'music.html','my-bookshelf.html','support.html','get-the-app.html',
     'correspondence.html','editor-desk.html','international-literature.html']);
   if (!publicPages.has(page) || new Date().getMonth() !== 11) return;
   if (document.getElementById('ophelia-victorian-christmas-style')) return;
