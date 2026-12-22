@@ -253,6 +253,10 @@ function recipeArtFor(page,i){
  }
  // This recipe's heading ends the preceding manuscript page; show the art next to its instructions.
  if(!page.names){
+  // These manuscript headings are part of the same paragraphs as their recipe instructions.
+  if(key.startsWith('for to make mawmenny. xx.ix. xiiii.'))return edition.recipeArt['for to make maw menny']||null;
+  if(key.startsWith('the pety peruaunt. xx.ix. xv.'))return edition.recipeArt['the pety peruaunt']||null;
+  if(key.startsWith('payn puff. xx.ix. xvi.'))return edition.recipeArt['payn puff']||null;
   // This heading and the first quantities occur in a single manuscript paragraph.
   if(key.startsWith('pur fait ypocras. xx.ix. xi. treys unces de canett.'))return edition.recipeArt['pur fait ypocras']||null;
   if(key==='chastletes' && i===page.paragraphs.length-1)return null;
