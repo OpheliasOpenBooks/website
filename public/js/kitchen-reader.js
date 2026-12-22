@@ -172,6 +172,8 @@ function startSpeech(startAt=speechResumeAt){
      if(second)lines=[lines[0].slice(second.index),...lines.slice(1)];
    }
  }
+ const cookNote=bloodCookNoteFor(here);
+ if(cookNote)lines=[cookNote.title+'. '+cookNote.body+' '+cookNote.warning,...lines];
  const allChunks=janeNarrationChunks(lines,text=>
   speechChunks(text.replace(/\bMdlle\.(?=\s+\p{L})/giu,'Mademoiselle')).map(text=>({text,lang:'en'})));
  janePageEndPause=allChunks.at(-1)?.pauseMs||0;
@@ -212,6 +214,28 @@ function togglePlay(){
 function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.max(0,Math.min(p,pages.length-1));save();render();}
 // An edition may attach a small image to a historical recipe heading.
 // The same paragraph elements are preserved so search and narration keep their behavior.
+// Show a separate editorial safety note only when the recipe uses blood as an
+// ingredient. Do not flag genealogical references, color comparisons, or the
+// standalone instruction to drain blood rather than use it as an ingredient.
+function bloodCookNoteFor(page){
+ if(edition.slug!=='forme-of-cury'||!edition.bloodCookNote)return null;
+ const callsForBlood=page.paragraphs.some(p=>{
+  const text=p.replace(/\brestored in blood\b|\bals red as any blod\b|\btyl the blode be tryed out\b|\blatyn blod atte navel\b/gi,'');
+  return /\b(?:blood|blod|blode)\b/i.test(text);
+ });
+ return callsForBlood?edition.bloodCookNote:null;
+}
+function showBloodCookNote(page){
+ const box=$('modern-cooks-note');
+ if(!box)return;
+ const cookNote=bloodCookNoteFor(page);
+ box.hidden=!cookNote;
+ if(cookNote){
+  $('modern-cooks-note-title').textContent=cookNote.title;
+  $('modern-cooks-note-body').textContent=cookNote.body;
+  $('modern-cooks-note-warning').textContent=cookNote.warning;
+ }
+}
 function recipeArtFor(page,i){
  if(!edition.recipeArt || (page.names && i%2!==0))return null;
  const raw=page.names?page.names[i/2]:page.paragraphs[i];
@@ -263,6 +287,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
    if(page.names[i/2])el.dataset.original=page.names[i/2];
  }
  return el});
+ showBloodCookNote(page);
  $('prose').replaceChildren(...groupRecipeArt(page,rendered));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
