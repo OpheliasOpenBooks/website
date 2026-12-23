@@ -387,7 +387,7 @@ function prepareEdition(data){
  if(!data)throw Error('Missing edition');
  if(!medieval){
    const adapt=adaptText(data);
-   return originals.map(p=>({...p,sectionName:adapt(p.sectionName),paragraphs:p.paragraphs.map(adapt)}));
+   return originals.map(p=>({...p,sectionName:adapt(p.sectionName),paragraphs:p.paragraphs.flatMap(s=>edition.slug==='english-huswife' && s.startsWith('First then to speake of the inward vertues of her minde;') ? ["First, concerning the virtues of her character, she should, above all things, possess an honest and sincere religious faith, remaining devoted and steadfast in her beliefs.","Through her example, she should encourage her entire household to follow the same path. By the way she lives, she should demonstrate the virtues of a good and honorable life, pleasing both to God and His creation.","By this, I do not mean that she should display the excessive religious zeal shown by many women who mistakenly consider themselves exceptionally virtuous. Such women disregard the established ministry and believe that nothing is acceptable except their own ideas and interpretations.","They assume the authority to preach and interpret the Holy Scriptures, when they should instead listen, believe, or, at most, offer modest encouragement to others. Such conduct is not considered the proper duty of either a good housewife or a good woman.","Let our English housewife, therefore, be a devout, steadfast, and religious woman. She should learn from the teachings of a worthy preacher and the good example of her husband, carefully ensuring that these principles are practiced throughout her household and among her servants."] : [adapt(s)])}));
  }
  let index=0,total=0;
  const result=originals.map(p=>{
