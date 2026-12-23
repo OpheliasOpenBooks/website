@@ -366,6 +366,10 @@ function adaptText(data){
    return /^[A-Z]/.test(word)?value[0].toUpperCase()+value.slice(1):value;
  };
  return s=>{
+   if(early && s.startsWith('In which practise of hers, what particular rules'))return "As for the particular religious practices she should observe, I leave her to learn from qualified theologians who have written specifically on this subject. I will say only this, which personal experience will prove to be true: the more carefully the master and mistress of the household encourage their servants to practice their religious duties toward God, the more faithful and trustworthy they will find them in their daily responsibilities toward others. In doing so, they will also bring God's favor more abundantly upon the entire household. Therefore, a little time spent each morning and evening in prayer and other religious practices will prove to be time well spent by the end of the week.";
+   if(early && s==='Shee must bee temperate.')return 'She Must Practice Moderation';
+   if(early && s==='Of her garments.')return 'Her Clothing';
+   if(early && s==='Of her diet.')return 'Her Diet';
    if(s.endsWith('· original table'))return s;
    if(early && s.startsWith('HAuing already in a summary'))return 'We have briefly covered the outdoor work of the husbandman, the father and head of the household, whose duties mostly take him out to the fields and yard. Now let us turn to the English housewife, the mother and mistress of the family. Most of her work takes place indoors. Through her example and practical knowledge, the household learns to serve God and provide for one another.'+s.slice(s.indexOf('.')+1);
    if(glasse)s=s.replace(/\bflow fire\b/gi,'slow fire').replace(/\bcrawfifl\)/gi,'crayfish').replace(/\bfoies(?=,)/gi,'soles').replace(/\bfiring (round|around)\b/gi,'string '+ '$1');
