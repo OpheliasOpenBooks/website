@@ -27,7 +27,7 @@
  <label for="edition">Read and listen in</label><select id="edition" aria-describedby="edition-note"><option value="modern">Modern English (editorial draft)</option><option value="original">Original text (1885)</option></select>
  <p id="edition-note" class="hint" role="status">Modern English is a work-in-progress adaptation with simplified language and respectful terminology. The original edition remains available.</p>
  <label for="section">Chapters</label><select id="section" aria-label="Select chapter" disabled><option>Preparing book…</option></select>
- <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressbar"></div></div><p id="progresslabel">0% read · Explanatory</p>
+ <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressbar"></div></div><p id="progresslabel">0% read</p>
  <div id="pagecount" class="pagecount">Page 1</div>
  <div class="transport"><button type="button" class="nav-arrow" id="prev" disabled aria-label="Previous page" title="Previous page">←</button><button type="button" id="play" class="play" disabled>▶ Read aloud</button><button type="button" class="nav-arrow" id="next" disabled aria-label="Next page" title="Next page">→</button></div>
  <button type="button" class="quiet" id="sound" aria-pressed="false">Sound on</button>
@@ -45,7 +45,7 @@
  <div class="load hidden" id="loadbox"><strong>Load the 1885 book text</strong><p>The full book should be included on this website. If it cannot load, you may import a TXT file manually.</p><a href="https://www.gutenberg.org/cache/epub/76/pg76.txt">Huckleberry Finn book text</a><label for="upload">Choose TXT file</label><input id="upload" type="file" accept=".txt,text/plain"></div>
  </aside>
 </div>
-<div class="source">The complete 1885 text · Original website reading system · Narration uses your browser’s speech voices (not LibriVox). <a href="https://www.gutenberg.org/ebooks/76" target="_blank" rel="noopener">Text source &amp; license information</a>. Historical note: the original edition retains period language, including racial slurs and stereotypes. Modern English is a separate editorial draft, not an original Mark Twain edition.</div>
+<div class="source">The complete 1885 text · Original website reading system · Narration uses your browser’s speech voices (not LibriVox). <a href="https://www.gutenberg.org/ebooks/76" target="_blank" rel="noopener">Text source &amp; license information</a>. Historical note: the original edition retains period language, including racial slurs and stereotypes. Modern English is a separate literary adaptation, not an original Mark Twain edition.</div>
 </div>
 <script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
@@ -450,8 +450,21 @@ function togglePlay(){
    if(!window.OpheliaNarration?.resumeReading?.())speechSynthesis.resume();note('Narration resumed.');}
  updatePlay();
 }
-function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.max(0,Math.min(p,pages.length-1));save();render();}
-function render(){if(!pages.length)return;const page=pages[state.page];
+// Keep the original page indices stable for reviewed prose, bookmarks, and pronunciation fixes.
+function firstReadablePage(){
+ if(state.edition==='original')return 0;
+ return Math.max(0,pages.findIndex(p=>p.section===1));
+}
+function clampReadingPage(p){return Math.max(firstReadablePage(),Math.min(Number.isFinite(p)?p:firstReadablePage(),pages.length-1));}
+function refreshEditionNavigation(){
+ if(!pages.length)return;
+ const first=firstReadablePage();
+ $('section').replaceChildren(...segments.flatMap((s,i)=>state.edition==='original'||i!==0?[new Option(s.name,i)]:[]));
+ $('page').replaceChildren(...pages.flatMap((_,i)=>i>=first?[new Option('Page '+(i+1),i)]:[]));
+ state.page=clampReadingPage(state.page);
+}
+function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=clampReadingPage(p);save();render();}
+function render(){if(!pages.length)return;state.page=clampReadingPage(state.page);const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  const chapterArt={
   1:{src:'public/art/huckleberry-finn-chapter-01.png',alt:'Huck Finn seated uneasily in the Widow Douglas’s parlor beside the Widow and Miss Watson',caption:'Huck sits uneasily in the Widow Douglas’s parlor while the Widow and Miss Watson try to civilize him.'},
@@ -474,29 +487,31 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   image.alt='Original Victorian-style deep-green cloth book cover for Adventures of Huckleberry Finn by Mark Twain, with gold lettering and an engraved riverbank scene showing Huck Finn in a straw hat';
   figure.querySelector('figcaption').innerHTML='<em>Adventures of Huckleberry Finn</em> · Original historically inspired cover artwork for Ophelia’s Open Book, based on the style of 1885 editions.';
  }
- $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
+ const first=firstReadablePage(),readableCount=pages.length-first,readPercent=(state.page-first+1)/readableCount*100;
+ $('progresslabel').textContent=Math.round(readPercent)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  updateEditionNotice();
  $('prose').replaceChildren(...selectedParagraphs().map(p=>{const el=document.createElement('p');el.textContent=p;return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
- ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
- $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
- document.querySelector('.progress').setAttribute('aria-valuenow',Math.round((state.page+1)/pages.length*100));
- $('bookmark').textContent=state.bookmark===state.page?'♥ Bookmarked':'♡ Bookmark this page';$('bookmarkhint').textContent=state.bookmark>=0?'Saved bookmark: page '+(state.bookmark+1):'No bookmark set';
+ ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=first);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
+ $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=readPercent.toFixed(2)+'%';
+ document.querySelector('.progress').setAttribute('aria-valuenow',Math.round(readPercent));
+ $('bookmark').textContent=state.bookmark===state.page?'♥ Bookmarked':'♡ Bookmark this page';
+ $('bookmarkhint').textContent=state.bookmark<0?'No bookmark set':state.bookmark<first?'Saved bookmark: Explanatory note (original edition only)':'Saved bookmark: page '+(state.bookmark+1);
  if(!isFirstRender)document.querySelector('.book').scrollIntoView({behavior:'instant',block:'start'});
 }
 function setupBook(raw){let parsed=parseText(raw);let paged=paginate(parsed);if(paged.length<60)throw Error('This book text seems too short. Please use the complete original edition.');const adapted=paged.map(p=>p.paragraphs.map(par=>modernizeHuckParagraph(par,HUCK_APPROVED)));
  applyReviewedEdition(raw,paged,adapted);
  if(adapted.some(p=>p.some(par=>/\b(?:niggers?|servants?|di['’]monds)\b/i.test(par))))throw Error('Modern English vocabulary check failed.');
  segments=parsed;pages=paged;modernPages=adapted;
- $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));$('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
- $('section').disabled=$('page').disabled=$('play').disabled=false;state.page=Math.max(0,Math.min(state.page,pages.length-1));$('loadbox').classList.add('hidden');render();save();note('The complete book is ready. Press Read aloud to begin.');
+ refreshEditionNavigation();
+ $('section').disabled=$('page').disabled=$('play').disabled=false;state.page=clampReadingPage(state.page);$('loadbox').classList.add('hidden');render();save();note('The complete book is ready. Press Read aloud to begin.');
 }
 function updateVoices(){if(!('speechSynthesis' in window))return;voiceList=speechSynthesis.getVoices();$('voice').replaceChildren(new Option('Automatic English voice',''),...voiceList.filter(v=>/^en/i.test(v.lang)).map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)));$('voice').value=state.voice;}
 function applySettings(){updateEditionNotice();$('speed').value=state.speed;$('speedview').value=state.speed+'×';$('size').value=state.size;$('sizeview').value=state.size+' px';$('dark').checked=state.night;$('autoturn').checked=state.autoTurn;document.body.classList.toggle('night',state.night);document.documentElement.style.setProperty('--text-size',state.size+'px');}
 ['prev','prev2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page-1)));
 ['next','next2'].forEach(id=>$(id).addEventListener('click',()=>go(state.page+1)));
 $('play').onclick=togglePlay;
-$('edition').onchange=()=>{stop();speechResumeAt=0;state.edition=$('edition').value==='original'?'original':'modern';save();updateEditionNotice();render();note('Edition selected. Press Read aloud to hear this page.');};
+$('edition').onchange=()=>{stop();speechResumeAt=0;state.edition=$('edition').value==='original'?'original':'modern';refreshEditionNavigation();save();updateEditionNotice();render();note('Edition selected. Press Read aloud to hear this page.');};
 $('section').onchange=()=>go(pages.findIndex(p=>p.section===Number($('section').value)));
 $('page').onchange=()=>go(Number($('page').value));
 $('voice').onchange=()=>{stop();speechResumeAt=0;state.voice=$('voice').value;save();note('Voice selected. Press Read aloud to hear this page.');};
@@ -505,7 +520,7 @@ $('size').oninput=()=>{state.size=Number($('size').value);applySettings();save()
 $('dark').onchange=()=>{state.night=$('dark').checked;applySettings();save();};
 $('autoturn').onchange=()=>{state.autoTurn=$('autoturn').checked;save();};
 $('bookmark').onclick=()=>{state.bookmark=state.bookmark===state.page?-1:state.page;save();render();};
-$('bookmarkhint').onclick=()=>{if(state.bookmark>=0)go(state.bookmark)};
+$('bookmarkhint').onclick=()=>{if(state.bookmark<0)return;if(state.bookmark<firstReadablePage()){note('Select Original text (1885) to open your saved explanatory note.');return;}go(state.bookmark);};
 $('settings-toggle').onclick=()=>{const show=$('reader-options').hidden;$('reader-options').hidden=!show;$('settings-toggle').setAttribute('aria-expanded',String(show));};
 $('sound').onclick=()=>{soundOn=!soundOn;if(!soundOn&&speaking){stop();} $('sound').textContent=soundOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(!soundOn));note(soundOn?'Sound is on.':'Sound is off.');};
 $('upload').onchange=async()=>{const f=$('upload').files?.[0];if(!f)return;try{setupBook(await f.text());note('Text imported for this browser session. To publish for all visitors, put the TXT into public/books/huckleberry-finn-1885.txt.');}catch(e){note(e.message);$('loadbox').classList.remove('hidden');}};
