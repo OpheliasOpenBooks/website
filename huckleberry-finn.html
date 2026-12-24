@@ -421,7 +421,9 @@ function startSpeech(startAt=speechResumeAt){
  speechQueue=chunks.map((t,i)=>{
    // On pages 84 and 87, every occurrence of lead refers to the metal (pronounced led).
    // Change only the speech input, not the displayed text or other uses of lead.
-   const spoken=(state.page===83||state.page===86)?t.replace(/\blead\b/gi,'led'):t;
+   let spoken=(state.page===83||state.page===86)?t.replace(/\blead\b/gi,'led'):t;
+   // On page 107, read is a past-tense verb in both editions (pronounced red).
+   if(state.page===106)spoken=spoken.replace(/\bread\b/gi,'red');
    const u=new SpeechSynthesisUtterance(spoken);let ended=false;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
