@@ -419,7 +419,10 @@ function startSpeech(startAt=speechResumeAt){
  const voice=pickVoice();
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((t,i)=>{
-   const u=new SpeechSynthesisUtterance(t);let ended=false;
+   // On pages 84 and 87, every occurrence of lead refers to the metal (pronounced led).
+   // Change only the speech input, not the displayed text or other uses of lead.
+   const spoken=(state.page===83||state.page===86)?t.replace(/\blead\b/gi,'led'):t;
+   const u=new SpeechSynthesisUtterance(spoken);let ended=false;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
