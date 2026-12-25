@@ -47,7 +47,7 @@
 </div>
 <div class="source">The complete 1885 text · Original website reading system · Narration uses your browser’s speech voices (not LibriVox). <a href="https://www.gutenberg.org/ebooks/76" target="_blank" rel="noopener">Text source &amp; license information</a>. Historical note: the original edition retains period language, including racial slurs and stereotypes. Modern English is a separate literary adaptation, not an original Mark Twain edition.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.36"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -424,6 +424,8 @@ function startSpeech(startAt=speechResumeAt){
    let spoken=(state.page===83||state.page===86)?t.replace(/\blead\b/gi,'led'):t;
    // On page 107, read is a past-tense verb in both editions (pronounced red).
    if(state.page===106)spoken=spoken.replace(/\bread\b/gi,'red');
+   // Page 196: bows of greeting or acknowledgment, pronounced like cows.
+   if(state.page===195)spoken=spoken.replace(/\b(loveliest\s+)bows\b/gi,'$1boughs');
    const u=new SpeechSynthesisUtterance(spoken);let ended=false;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
