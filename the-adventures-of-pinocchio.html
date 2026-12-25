@@ -183,7 +183,15 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
+ const prepare=text=>window.OpheliaNarration?.flowingTextChunks?.(text,speechChunks)||speechChunks(text);
+ const page=pages[state.page],heading=page?.paragraphs[0]||'';
+ const first=page?.section>0&&pages[state.page-1]?.section!==page.section;
+ const narration=getText();
+ // Separate unpunctuated chapter headings so the voice pauses before the story.
+ const at=first&&heading&&!/[.!?]$/.test(heading)?narration.indexOf(heading):-1;
+ const end=at<0?0:at+heading.length;
+ const lead=end?prepare(narration.slice(0,end)+'.'):[];
+ const chunks=lead.concat(prepare(narration.slice(end).trimStart())).slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;
@@ -192,6 +200,7 @@ function startSpeech(startAt=speechResumeAt){
  // Queue all grammatical sentences for this page, as Alice does.
  speechQueue=chunks.map((t,i)=>{
    const u=new SpeechSynthesisUtterance(t);let ended=false;
+   if(startAt+i===lead.length-1)u.__opheliaPauseMs=500;
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
    u.rate=state.speed;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
