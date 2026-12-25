@@ -169,6 +169,10 @@
 
   function normalizeForSpeech(value){
     let text=aliceVocabularyForSpeech(removeFootnoteMarkersForSpeech(value));
+    // Pinocchio, page 5: pronounce the plural letter C as a single syllable.
+    if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
+      text=text.replace(/\bA\s+B\s+C['’]s\b/g,'ay bee sees');
+    }
     // Ann Veronica: emphatic verb live, not the adjective.
     text=text.replace(/\b(you\s+DO\s+)live(?=,\s+you\s+DO\s+exist)/gi,'$1liv');
     // Expand plural military rank without changing the printed text.
@@ -692,6 +696,10 @@
       wineds:'winds',mister:'mr',doctor:'dr',missus:'mrs',miz:'ms',
       one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',
       seven:'7',eight:'8',nine:'9',ten:'10'};
+    if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
+      const letterNames={a:'ay',b:'bee',cs:'sees'};
+      if(letterNames[clean])return letterNames[clean];
+    }
     return aliases[clean]||clean;
   }
   // One historical currency token may expand to several spoken words:
@@ -1235,5 +1243,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.36',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.37',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
