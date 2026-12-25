@@ -172,6 +172,7 @@
     // Pinocchio, page 5: pronounce the plural letter C as a single syllable.
     if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
       text=text.replace(/\bA\s+B\s+C['’]s\b/g,'ay bee sees');
+      text=text.replace(/\bE--tchee!/g,'Achoo!').replace(/!--(?=Achoo!)/g,'! ');
       text=text.replace(/\b([Cc])ri-cri-cri\b/g,'$1hirp, chirp, chirp');
     }
     // Ann Veronica: emphatic verb live, not the adjective.
@@ -750,6 +751,14 @@
       let node;
       while((node=walker.nextNode())){
         for(const span of wordSpans(node.textContent)){
+          // Match each spoken sneeze to both halves of the printed spelling.
+          if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
+            if(span.word==='E' && node.textContent.startsWith('E--tchee!',span.start)){
+              visible.push({...span,node,end:span.start+8,key:'achoo'});
+              continue;
+            }
+            if(span.word==='tchee' && node.textContent.startsWith('E--tchee!',span.start-3))continue;
+          }
           // Keep all three spoken chirps aligned with the single printed call.
           if(/^[Cc]ri-cri-cri$/.test(span.word) &&
              /(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
@@ -1250,5 +1259,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.39',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.40',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
