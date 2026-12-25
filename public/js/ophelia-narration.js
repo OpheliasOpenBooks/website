@@ -172,6 +172,7 @@
     // Pinocchio, page 5: pronounce the plural letter C as a single syllable.
     if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
       text=text.replace(/\bA\s+B\s+C['’]s\b/g,'ay bee sees');
+      text=text.replace(/\bCri-cri-cri!/g,'Chirp, chirp, chirp!');
     }
     // Ann Veronica: emphatic verb live, not the adjective.
     text=text.replace(/\b(you\s+DO\s+)live(?=,\s+you\s+DO\s+exist)/gi,'$1liv');
@@ -749,6 +750,12 @@
       let node;
       while((node=walker.nextNode())){
         for(const span of wordSpans(node.textContent)){
+          // Keep all three spoken chirps aligned with the single printed call.
+          if(span.word==='Cri-cri-cri' && node.textContent[span.end]==='!' &&
+             /(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
+            for(let n=0;n<3;n++)visible.push({...span,node,key:'chirp'});
+            continue;
+          }
           const money=currencyVisualKeys(span,node.textContent);
           if(money)for(const key of money)visible.push({...span,node,key});
           else visible.push({...span,node,key:comparableWord(span.word)});
@@ -1243,5 +1250,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.37',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.38',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
