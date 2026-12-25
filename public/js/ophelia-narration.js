@@ -172,6 +172,8 @@
     // Pinocchio, page 5: pronounce the plural letter C as a single syllable.
     if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
       text=text.replace(/\bA\s+B\s+C['’]s\b/g,'ay bee sees');
+      // Read both shivers as a single syllable.
+      text=text.replace(/\bbrr+\b!*/gi,'Burr!');
       text=text.replace(/\bE--tchee!/g,'Achoo!').replace(/!--(?=Achoo!)/g,'! ');
       text=text.replace(/\b([Cc])ri-cri-cri\b/g,'$1hirp, chirp, chirp');
     }
@@ -699,6 +701,7 @@
       one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',
       seven:'7',eight:'8',nine:'9',ten:'10'};
     if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
+      if(/^brr+$/.test(clean))return 'burr';
       const letterNames={a:'ay',b:'bee',cs:'sees'};
       if(letterNames[clean])return letterNames[clean];
     }
@@ -1259,5 +1262,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.40',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.41',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
