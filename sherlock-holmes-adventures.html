@@ -44,6 +44,7 @@
  <figure id="page-70-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-070.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Outside St. Saviour’s Church, Mary Sutherland clutches her wedding bouquet as the cabman peers into Hosmer Angel’s empty carriage."><figcaption>The Vanishing Bridegroom</figcaption></figure>
  <figure id="page-75-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-075.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes points to the typewritten signature of Hosmer Angel at the bottom of a letter as Watson leans in to examine it."><figcaption>The Typewritten Signature</figcaption></figure>
  <figure id="page-80-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-080.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes rests his feet on the mantelpiece as he explains Windibank’s deception. Windibank bows his head while Watson looks on."><figcaption>The Deception Exposed</figcaption></figure>
+ <figure id="page-85-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-085.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes, in a grey travelling cloak and cloth cap, greets Watson beside a steam train at Paddington Station."><figcaption>The 11:15 from Paddington</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -277,6 +278,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-70-art').hidden=state.page!==69;
  $('page-75-art').hidden=state.page!==74;
  $('page-80-art').hidden=state.page!==79;
+ $('page-85-art').hidden=state.page!==84;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
