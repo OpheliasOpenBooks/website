@@ -39,6 +39,7 @@
  <figure id="page-45-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-045.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes curls up in his armchair with a black clay pipe between his lips while Watson dozes by the window."><figcaption>A Three-Pipe Problem</figcaption></figure>
  <figure id="page-50-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-050.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes, holding his hunting crop, welcomes Watson as Peter Jones and Mr. Merryweather wait by the window at Baker Street."><figcaption>The Midnight Adventure</figcaption></figure>
  <figure id="page-55-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-055.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Lantern light illuminates a young man peering through an opening in the stone floor of the bank vault."><figcaption>A Light Beneath the Stones</figcaption></figure>
+ <figure id="page-60-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-060.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes gestures toward the rooftops of London at twilight while Watson listens by the fire with a newspaper on his lap."><figcaption>Life Is Stranger Than Fiction</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -267,6 +268,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-45-art').hidden=state.page!==44;
  $('page-50-art').hidden=state.page!==49;
  $('page-55-art').hidden=state.page!==54;
+ $('page-60-art').hidden=state.page!==59;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
