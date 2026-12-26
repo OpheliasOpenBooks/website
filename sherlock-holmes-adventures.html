@@ -34,6 +34,7 @@
  <figure id="page-20-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-020.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes, disguised as a clergyman in a broad black hat and white tie, walks with Watson outside Briony Lodge at dusk."><figcaption>Holmes in Disguise</figcaption></figure>
  <figure id="page-25-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-025.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Irene Adler draws a photograph from behind the sliding panel above the bell-pull as Holmes watches from the sofa."><figcaption>The Hidden Photograph</figcaption></figure>
  <figure id="page-30-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-030.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Jabez Wilson, a stout man with fiery red hair, half-rises to greet Watson while Holmes watches with his fingertips together."><figcaption>A Most Unusual Client</figcaption></figure>
+ <figure id="page-35-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-035.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Vincent Spaulding points to a newspaper advertisement as Jabez Wilson looks up from his ledger in the pawnshop."><figcaption>The Curious Advertisement</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -256,6 +257,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-20-art').hidden=state.page!==19;
  $('page-25-art').hidden=state.page!==24;
  $('page-30-art').hidden=state.page!==29;
+ $('page-35-art').hidden=state.page!==34;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
