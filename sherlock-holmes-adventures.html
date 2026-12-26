@@ -30,6 +30,7 @@
  <figure id="story-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-story-01.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" alt="A masked visitor in a blue cloak lined with flame-colored silk enters Baker Street as Holmes and Watson look up."><figcaption>The Mysterious Visitor</figcaption></figure>
  <figure id="page-5-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-005.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Watson looks up from the unsigned pink letter while Holmes watches from his armchair by the fire."><figcaption>The Mysterious Pink Letter</figcaption></figure>
  <figure id="page-10-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-010.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Watson searches Holmes’s index for Irene Adler as Holmes listens with his eyes closed and the King of Bohemia sits with his mask at his feet."><figcaption>The King’s Secret</figcaption></figure>
+ <figure id="page-15-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-015.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Irene Adler, wearing a teal dress and rose-trimmed bonnet, sets out from Briony Lodge in an open carriage."><figcaption>Irene Adler’s Afternoon Drive</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -247,6 +248,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('story-art').hidden=state.page!==0;
  $('page-5-art').hidden=state.page!==4;
  $('page-10-art').hidden=state.page!==9;
+ $('page-15-art').hidden=state.page!==14;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
