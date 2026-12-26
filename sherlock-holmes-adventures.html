@@ -117,6 +117,7 @@ function spokenParagraphs(){
  const romans={I:'one',II:'two',III:'three',IV:'four',V:'five',VI:'six'};
  return pages[state.page].paragraphs.map(p=>p
   .replace(/^([IV]+)\.$/,(m,n)=>romans[n]?'Section '+romans[n]+'.':m)
+  .replace('we all three read it together.','we all three red it together.')
   .replace(/--+/g,'—')
   .replace(/([.!?:;][”’"')\]]*)[\s\u2060]*[—–][\s\u2060]*/gu,'$1 ')
   .replace(/\bMdlle\.(?=\s+\p{L})/giu,'Mademoiselle'));
