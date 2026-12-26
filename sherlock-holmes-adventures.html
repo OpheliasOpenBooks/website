@@ -47,6 +47,7 @@
  <figure id="page-85-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-085.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes, in a grey travelling cloak and cloth cap, greets Watson beside a steam train at Paddington Station."><figcaption>The 11:15 from Paddington</figcaption></figure>
  <figure id="page-90-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-090.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes gestures as he discusses the evidence with Watson, who sits opposite with folded arms as the countryside passes their train window."><figcaption>A Question of Evidence</figcaption></figure>
  <figure id="page-95-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-095.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="James McCarthy runs past a fold of grey cloth in the grass toward his fallen father beside Boscombe Pool."><figcaption>The Disappearing Clue</figcaption></figure>
+ <figure id="page-100-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-100.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Watson touches the back of his head as he reads the surgeon’s testimony in the county newspaper. A yellow novel lies on the carpet."><figcaption>Watson’s Medical Deduction</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -283,6 +284,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-85-art').hidden=state.page!==84;
  $('page-90-art').hidden=state.page!==89;
  $('page-95-art').hidden=state.page!==94;
+ $('page-100-art').hidden=state.page!==99;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
