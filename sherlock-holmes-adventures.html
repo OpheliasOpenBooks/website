@@ -124,6 +124,7 @@ function spokenParagraphs(){
   .replace(/^([IV]+)\.$/,(m,n)=>romans[n]?'Section '+romans[n]+'.':m)
   .replace('we all three read it together.','we all three red it together.')
   .replace(/\bI might get on to the B['’]s\b/g,'I might get on to the bees')
+  .replace('to say nothing of the minute knowledge','to say nothing of the my noot knowledge')
   .replace(/--+/g,'—')
   .replace(/([.!?:;][”’"')\]]*)[\s\u2060]*[—–][\s\u2060]*/gu,'$1 ')
   .replace(/\bMdlle\.(?=\s+\p{L})/giu,'Mademoiselle'));
