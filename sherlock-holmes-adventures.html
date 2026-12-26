@@ -52,6 +52,7 @@
  <figure id="page-110-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-110.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes lifts his hand to reveal the name Ballarat on a map of Victoria as Watson leans in, astonished."><figcaption>The Ballarat Clue</figcaption></figure>
  <figure id="page-115-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-115.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="John Turner grips his walking stick and raises a hand in refusal as Charles McCarthy leans toward him outside the manor."><figcaption>A Father’s Defiance</figcaption></figure>
  <figure id="page-118-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-118.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Dr. Watson turns a page of his case notes by lamplight. Five orange pips lie beside an open envelope on his desk."><figcaption>Among Watson’s Case Notes</figcaption></figure>
+ <figure id="page-123-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-123.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Colonel Elias Openshaw pauses with his cane and cigar to glance back at the gate of his Sussex garden."><figcaption>The Reclusive Colonel</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -293,6 +294,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-110-art').hidden=state.page!==109;
  $('page-115-art').hidden=state.page!==114;
  $('page-118-art').hidden=state.page!==117;
+ $('page-123-art').hidden=state.page!==122;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
