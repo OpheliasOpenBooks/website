@@ -173,6 +173,8 @@
     if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
       text=text.replace(/\bA\s+B\s+C['’]s\b/g,'ay bee sees');
       text=text.replace(/\bcuckoo\b/gi,word=>word[0]==='C'?'Kookoo':'kookoo');
+      // Page 148: content means satisfaction, with stress on the second syllable.
+      text=text.replace(/\b(with\s+great\s+)content\b/gi,'$1kuhntent');
       // Read both shivers as a single syllable.
       text=text.replace(/\bbrr+\b!*/gi,'Burr!');
       text=text.replace(/\bE--tchee!/g,'Achoo!').replace(/!--(?=Achoo!)/g,'! ');
@@ -1264,5 +1266,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.42',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.43',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
