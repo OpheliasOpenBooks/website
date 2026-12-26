@@ -1053,7 +1053,7 @@ any other to show the kindness of his heart.
 After sneezing, Fire Eater, ugly as ever, cried to Pinocchio:
 
 “Stop crying! Your wails give me a funny feeling down here in my stomach
-and--E--tchee!--E--tchee!” Two loud sneezes finished his speech.
+and—Achoo! Achoo!” Two loud sneezes finished his speech.
 
 “God bless you!” said Pinocchio.
 
@@ -1062,8 +1062,8 @@ and--E--tchee!--E--tchee!” Two loud sneezes finished his speech.
 “My father, yes. My mother I have never known.”
 
 “Your poor father would suffer terribly if I were to use you as
-firewood. Poor old man! I feel sorry for him! E--tchee! E--tchee!
-E--tchee!” Three more sneezes sounded, louder than ever.
+firewood. Poor old man! I feel sorry for him! Achoo! Achoo!
+Achoo!” Three more sneezes sounded, louder than ever.
 
 “God bless you!” said Pinocchio.
 
@@ -3304,20 +3304,20 @@ either! You are alone, you know, and we are seven.”
 
 “Pinocchio, apologize for that, or look out!”
 
-“Cuck--oo!” said the Marionette, mocking them with his thumb to his
+“Cuckoo!” said the Marionette, mocking them with his thumb to his
 nose.
 
 “You’ll be sorry!”
 
-“Cuck--oo!”
+“Cuckoo!”
 
 “We’ll whip you soundly!”
 
-“Cuck--oo!”
+“Cuckoo!”
 
 “You’ll go home with a broken nose!”
 
-“Cuck--oo!”
+“Cuckoo!”
 
 “Very well, then! Take that, and keep it for your supper,” called out
 the boldest of his tormentors.
@@ -4049,7 +4049,7 @@ it! How happy we should all be!”
 goes to bed, and next morning, the good times begin all over again. What
 do you think of it?”
 
-“H’m--!” said Pinocchio, nodding his wooden head, as if to say, “It’s
+“Hmm!” said Pinocchio, nodding his wooden head, as if to say, “It’s
 the kind of life which would agree with me perfectly.”
 
 “Do you want to go with me, then? Yes or no? You must make up your
@@ -4175,7 +4175,7 @@ or not?”
 
 “Never, never, never!”
 
-“What a wonderful, beautiful, marvelous country! Oh--h--h!!”
+“What a wonderful, beautiful, marvelous country! Oh!”
 
 
 
@@ -5512,7 +5512,7 @@ them,” answered the Marionette.
 Pinocchio turned the key and the door opened. As soon as they went in,
 they looked here and there and everywhere but saw no one.
 
-“Oh--ho, where is the owner of the hut?” cried Pinocchio, very much
+“Oho, where is the owner of the hut?” cried Pinocchio, very much
 surprised.
 
 “Here I am, up here!”
