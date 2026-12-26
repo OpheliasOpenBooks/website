@@ -101,7 +101,9 @@ function romanToNumber(s){
  return n;
 }
 function parseText(raw){
- const t=raw.replace(/\r\n?/g,'\n').trim();
+ // Older copies split this exclamation into letters during narration.
+ const t=raw.replace(/\r\n?/g,'\n')
+  .replace(/\bOh(?:\s*[-–—]+\s*h)+!+/gi,'Oh!').trim();
  if(!t.startsWith('THE ADVENTURES OF PINOCCHIO\n')||!t.includes('Translated from the Italian by Carol Della Chiesa')||!t.endsWith('have become a real boy!”'))
   throw Error('The complete Carol Della Chiesa translation was not loaded.');
  const heads=[...t.matchAll(/^CHAPTER\s+(\d+)$/gm)];
@@ -343,7 +345,7 @@ window.addEventListener('pagehide',stop);if('speechSynthesis' in window){updateV
 applySettings();
 (async()=>{
  // The complete public-domain translation is hosted locally; narration uses device/browser voices.
- try{const r=await fetch('public/books/the-adventures-of-pinocchio-collodi-della-chiesa.txt?v=joined-sounds');if(!r.ok)throw Error('Local novel not found');setupBook(await r.text());}
+ try{const r=await fetch('public/books/the-adventures-of-pinocchio-collodi-della-chiesa.txt?v=joined-sounds-2');if(!r.ok)throw Error('Local novel not found');setupBook(await r.text());}
  catch{$('loadbox').classList.remove('hidden');note('The Adventures of Pinocchio could not be loaded. Refresh or consult Project Gutenberg.');}
 })();
 
