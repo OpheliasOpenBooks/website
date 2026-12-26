@@ -28,6 +28,7 @@
  <figure id="story-figure" hidden><img id="opening-art" src="public/art/the-adventures-of-sherlock-holmes-cover.webp?v=8d36af40" alt="The Adventures of Sherlock Holmes — Holmes examines a letter by lamplight as Dr. Watson looks on" loading="lazy"><figcaption><em>The Adventures of Sherlock Holmes</em> · Cover by Ophelia’s Open Books</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div>
  <figure id="story-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-story-01.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" alt="A masked visitor in a blue cloak lined with flame-colored silk enters Baker Street as Holmes and Watson look up."><figcaption>The Mysterious Visitor</figcaption></figure>
+ <figure id="page-5-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-005.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Watson looks up from the unsigned pink letter while Holmes watches from his armchair by the fire."><figcaption>The Mysterious Pink Letter</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -242,6 +243,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
  $('story-art').hidden=state.page!==0;
+ $('page-5-art').hidden=state.page!==4;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
