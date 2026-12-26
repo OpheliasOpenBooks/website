@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" width="480" height="720">
+<title>Daniel Deronda by George Eliot</title>
+<rect width="480" height="720" fill="#472f53"/>
+<g fill="none" stroke="#dab678"><rect x="19" y="19" width="442" height="682" stroke-width="3"/><path d="M70 31H410Q410 70 449 70V650Q410 650 410 689H70Q70 650 31 650V70Q70 70 70 31Z"/>
+<path id="rule" d="M90 225H215L240 210 265 225H390M215 225L240 240 265 225M231 225L240 219 249 225 240 231Z"/><use href="#rule" y="232"/>
+</g><g text-anchor="middle" font-family="Georgia,serif" transform="translate(240)" fill="#f2d69e">
+<text y="149" font-size="30" letter-spacing="5">GEORGE ELIOT</text>
+<g font-size="64" fill="#fff3d6"><text y="310">Daniel</text><text y="390">Deronda</text></g>
+<text y="558" font-size="27" letter-spacing="4">1876</text>
+<text y="642" font-size="16" letter-spacing="3">OPHELIA’S OPEN BOOKS</text></g></svg>
