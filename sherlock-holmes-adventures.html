@@ -53,7 +53,7 @@
 </div>
 <div class="source">The complete twelve-story 1892 collection, with all original story text and subdivisions, from <a href="https://www.gutenberg.org/ebooks/1661" target="_blank" rel="noopener">Project Gutenberg eBook 1661</a> (public domain in the United States); source mirrored by <a href="https://github.com/GITenberg/The-Adventures-of-Sherlock-Holmes_1661" target="_blank" rel="noopener">GITenberg</a>. Cover artwork by Ophelia’s Open Books. Read-aloud uses the browser/device voice; sound quality varies by device. This 1892 volume is complete but is not the entire later Sherlock Holmes canon.</div>
 </div>
-<script src="public/js/ophelia-narration.js?v=1.4.31"></script>
+<script src="public/js/ophelia-narration.js?v=1.4.43"></script>
 <script>
 'use strict';
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
@@ -111,8 +111,15 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
-function getText(){const romans={I:'one',II:'two',III:'three',IV:'four',V:'five',VI:'six'};return pages[state.page]?.paragraphs.map(p=>romans[p.trim().replace(/\.$/,'')]&&/^(?:I|II|III|IV|V|VI)\.$/.test(p.trim())?'Section '+romans[p.trim().slice(0,-1)]+'.':p).join(' ')||'';}
-function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
+function spokenParagraphs(){
+ const romans={I:'one',II:'two',III:'three',IV:'four',V:'five',VI:'six'};
+ return pages[state.page].paragraphs.map(p=>p
+  .replace(/^([IV]+)\.$/,(m,n)=>romans[n]?'Section '+romans[n]+'.':m)
+  .replace(/--+/g,'—')
+  .replace(/([.!?:;][”’"')\]]*)[\s\u2060]*[—–][\s\u2060]*/gu,'$1 ')
+  .replace(/\bMdlle\.(?=\s+\p{L})/giu,'Mademoiselle'));
+}
+function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice&&/^en(?:-|$)/i.test(v.lang))||window.OpheliaNarration?.preferredEnglishVoices?.(voiceList)?.[0]||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
 function speechChunks(text){
@@ -172,11 +179,15 @@ function speechChunks(text){
  return chunks;
 }
 
+let pageEndPause=0;
 function finishPage(token){
  if(token!==speechToken)return;
  speaking=false;paused=false;pageSpeechDone=false;speechQueue=[];updatePlay();
  note('Finished page '+(state.page+1)+'.');
- if(state.autoTurn&&state.page<pages.length-1){state.page++;save();render();startSpeech(0);}
+ if(state.autoTurn&&state.page<pages.length-1){
+  const advance=()=>{if(token!==speechToken)return;state.page++;save();render();startSpeech(0);};
+  if(pageEndPause)startTimer=setTimeout(advance,pageEndPause);else advance();
+ }
  else if(state.page===pages.length-1)note('You have finished all twelve Adventures of Sherlock Holmes.');
 }
 function startSpeech(startAt=speechResumeAt){
@@ -187,17 +198,22 @@ function startSpeech(startAt=speechResumeAt){
  stop();
  const synth=window.speechSynthesis;
  synth.resume();
- const chunks=(window.OpheliaNarration?.flowingTextChunks?.(getText(),speechChunks)||speechChunks(getText())).slice(startAt);
+ const engine=window.OpheliaNarration;
+ const paragraphs=spokenParagraphs();
+ const allChunks=engine?.flowingProse?.(paragraphs,speechChunks)||
+   speechChunks(paragraphs.join(' ')).map(text=>({text}));
+ pageEndPause=allChunks.at(-1)?.pauseMs||0;
+ const chunks=allChunks.slice(startAt);
  speechResumeAt=0;speechCursor=startAt;pageSpeechDone=false;
  if(!chunks.length){note('There is no text to narrate on this page.');return;}
  speaking=true;paused=false;const token=speechToken;
  let started=false,completed=0;
  const voice=pickVoice();
- // Queue all grammatical sentences for this page, as Alice does.
- speechQueue=chunks.map((t,i)=>{
-   const u=new SpeechSynthesisUtterance(t);let ended=false;
+ speechQueue=chunks.map((part,i)=>{
+   const u=new SpeechSynthesisUtterance(part.text);let ended=false;
+   u.__opheliaPauseMs=engine?.flowingPauseAfter?.(part,chunks[i+1]);
    u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;
-   u.rate=state.speed;u.volume=1;
+   u.rate=state.speed;u.pitch=1;u.volume=1;
    u.onstart=()=>{if(token!==speechToken||!speaking)return;
      started=true;utterance=u;speechCursor=startAt+i;clearTimeout(startTimer);
      note('Reading page '+(state.page+1)+' of '+pages.length+'…');updatePlay();};
