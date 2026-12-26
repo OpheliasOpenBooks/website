@@ -36,6 +36,7 @@
  <figure id="page-30-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-030.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Jabez Wilson, a stout man with fiery red hair, half-rises to greet Watson while Holmes watches with his fingertips together."><figcaption>A Most Unusual Client</figcaption></figure>
  <figure id="page-35-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-035.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Vincent Spaulding points to a newspaper advertisement as Jabez Wilson looks up from his ledger in the pawnshop."><figcaption>The Curious Advertisement</figcaption></figure>
  <figure id="page-40-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-040.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Duncan Ross points to the first volume of the Encyclopaedia Britannica as Jabez Wilson clutches his worn top hat."><figcaption>A Most Extraordinary Employment</figcaption></figure>
+ <figure id="page-45-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-045.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes curls up in his armchair with a black clay pipe between his lips while Watson dozes by the window."><figcaption>A Three-Pipe Problem</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -261,6 +262,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-30-art').hidden=state.page!==29;
  $('page-35-art').hidden=state.page!==34;
  $('page-40-art').hidden=state.page!==39;
+ $('page-45-art').hidden=state.page!==44;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
