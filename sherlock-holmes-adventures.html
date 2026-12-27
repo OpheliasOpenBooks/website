@@ -82,6 +82,7 @@
  <figure id="page-245-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-245.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Victor Hatherley looks up from his engineering drawings as the gaunt Colonel Lysander Stark enters his office."><figcaption>The Mysterious Client</figcaption></figure>
  <figure id="page-250-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-250.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Victor Hatherley looks out of a railway carriage at the gaslit platform as steam rises beneath the glass roof of Paddington Station."><figcaption>The Night Train from Paddington</figcaption></figure>
  <figure id="page-255-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-255.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="By the light of a lamp on the harmonium, a woman in emerald silk clasps her hands and begs Victor Hatherley to leave."><figcaption>The Desperate Warning</figcaption></figure>
+ <figure id="page-260-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-260.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Victor Hatherley braces one hand against the iron floor beneath the descending press as light shines through an opening in the wooden wall."><figcaption>A Glimmer of Hope</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -354,6 +355,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-245-art').hidden=state.page!==244;
  $('page-250-art').hidden=state.page!==249;
  $('page-255-art').hidden=state.page!==254;
+ $('page-260-art').hidden=state.page!==259;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
