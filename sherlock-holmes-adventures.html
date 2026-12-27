@@ -88,6 +88,7 @@
  <figure id="page-274-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-274.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Hatty Doran, wearing a sapphire-blue coat and bonnet over her wedding dress, glances back at a footman as she slips out of the house at Lancaster Gate."><figcaption>The Vanishing Bride</figcaption></figure>
  <figure id="page-279-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-279.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Hatty Doran, in her wedding gown and veil, meets the gaze of the man in the front pew as he returns her fallen bouquet."><figcaption>The Fallen Bouquet</figcaption></figure>
  <figure id="page-284-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-284.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Lestrade and Holmes face each other across the bride’s soaked gown, veil, wreath and satin shoes. A gold wedding ring rests on the silk."><figcaption>The Evidence from the Serpentine</figcaption></figure>
+ <figure id="page-294-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-294.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Lord St. Simon bows to Hatty and Frank Moulton across the untouched supper table at Baker Street."><figcaption>A Very Good-Night</figcaption></figure>
  <figure id="page-298-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-298.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes leans toward a tearful Alexander Holder in a red armchair while Watson watches from beside the window overlooking snowy Baker Street."><figcaption>“I See That You Have Had Some Great Trouble.”</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
@@ -367,6 +368,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-274-art').hidden=state.page!==273;
  $('page-279-art').hidden=state.page!==278;
  $('page-284-art').hidden=state.page!==283;
+ $('page-294-art').hidden=state.page!==293;
  $('page-298-art').hidden=state.page!==297;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
