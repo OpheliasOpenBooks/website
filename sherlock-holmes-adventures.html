@@ -97,6 +97,7 @@
  <figure id="page-317-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-317.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Mr. Holder recoils as Holmes leans toward him across the dressing table. The gold coronet is missing a cluster of three beryls on the left."><figcaption>“Might I Beg That You Will Break It Off?”</figcaption></figure>
  <figure id="page-322-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-322.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Alexander Holder weeps with joy at the sight of the three recovered beryls in their gold setting as Holmes watches from beside the fireplace."><figcaption>“I Am Saved! I Am Saved!”</figcaption></figure>
  <figure id="page-327-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-327.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes studies bare footprints and boot tracks in the snow along the stable lane."><figcaption>A Story Written in the Snow</figcaption></figure>
+ <figure id="page-332-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-332.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes smokes his cherrywood pipe while Watson frowns at him across the breakfast table by the Baker Street fire."><figcaption>A Difference of Opinion</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -384,6 +385,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-317-art').hidden=state.page!==316;
  $('page-322-art').hidden=state.page!==321;
  $('page-327-art').hidden=state.page!==326;
+ $('page-332-art').hidden=state.page!==331;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
