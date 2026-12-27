@@ -55,6 +55,7 @@
  <figure id="page-123-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-123.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Colonel Elias Openshaw pauses with his cane and cigar to glance back at the gate of his Sussex garden."><figcaption>The Reclusive Colonel</figcaption></figure>
  <figure id="page-128-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-128.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="John Openshaw kneels beside a lantern as he finds his uncle lying face down among the reeds in the garden pool."><figcaption>The Discovery at the Garden Pool</figcaption></figure>
  <figure id="page-133-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-133.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes draws the lamp closer as he and Watson study a torn blue diary page dated March 1869. John Openshaw watches anxiously."><figcaption>The Torn Diary Page</figcaption></figure>
+ <figure id="page-138-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-138.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="A mail steamer pulls ahead of an American schooner as sunlight breaks through storm clouds over the sea."><figcaption>Seven Weeks Behind</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -300,6 +301,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-123-art').hidden=state.page!==122;
  $('page-128-art').hidden=state.page!==127;
  $('page-133-art').hidden=state.page!==132;
+ $('page-138-art').hidden=state.page!==137;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
