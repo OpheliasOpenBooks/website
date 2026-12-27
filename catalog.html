@@ -1240,7 +1240,19 @@ if('serviceWorker' in navigator){
   const response=await fetch('index.html',{cache:'no-store'});
   if(!response.ok)throw Error('Cannot load the bookshelf');
   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
-  books=extract(doc);
+  // Children's Library is the authoritative collection; never duplicate its readers here.
+  const childrenReaders=new Set(["the-aesop-for-children.html","millions-of-cats.html","the-velveteen-rabbit.html","winnie-the-pooh.html","the-house-at-pooh-corner.html","bambi.html","the-wind-in-the-willows.html","black-beauty.html","the-life-and-adventures-of-santa-claus.html","twas-the-night-before-christmas.html","the-tale-of-peter-rabbit.html","the-tale-of-squirrel-nutkin.html","the-tailor-of-gloucester.html","the-tale-of-benjamin-bunny.html","the-tale-of-two-bad-mice.html","the-tale-of-mrs-tiggy-winkle.html","the-tale-of-mr-jeremy-fisher.html","the-tale-of-tom-kitten.html","the-tale-of-jemima-puddle-duck.html","the-tale-of-the-flopsy-bunnies.html","the-nutcracker.html","reader.html","through-the-looking-glass.html","andersen-fairy-tales.html","grimms-fairy-tales.html","more-grimm-fairy-tales.html","tales-of-mother-goose.html","the-adventures-of-pinocchio.html","the-wonderful-wizard-of-oz.html","peter-pan.html","five-children-and-it.html","the-phoenix-and-the-carpet.html","the-enchanted-castle.html","the-book-of-dragons.html","the-princess-and-the-goblin.html","the-princess-and-curdie.html","a-wonder-book.html","tanglewood-tales.html","the-water-babies.html","the-blue-fairy-book.html","the-red-fairy-book.html","the-green-fairy-book.html","the-yellow-fairy-book.html","the-story-of-doctor-dolittle.html","the-secret-garden.html","anne-of-green-gables.html","rebecca-of-sunnybrook-farm.html","heidi.html","little-women.html","penrod.html","little-men.html","jos-boys.html","little-lord-fauntleroy.html","the-railway-children.html","pollyanna.html","a-little-princess.html","pollyanna-grows-up.html","tom-sawyer.html","huckleberry-finn.html","the-swiss-family-robinson.html","treasure-island.html","the-jungle-book.html","the-second-jungle-book.html","swallows-and-amazons.html","the-secret-of-the-old-clock.html","the-hidden-staircase.html","the-bungalow-mystery.html","the-mystery-at-lilac-inn.html","the-children-of-the-new-forest.html","hans-brinker.html","the-story-of-king-arthur-and-his-knights.html","merry-adventures-of-robin-hood.html","raton-perez-es.html","fabulas-literarias-es.html","la-edad-de-oro-es.html","cuentos-de-la-selva-es.html","platero-y-yo-es.html","cuentos-pintados-es.html","cuentos-morales-es.html","fabulas-samaniego-es.html","cuentos-fernan-caballero-es.html","fabulas-y-cuentos-en-verso-es.html","cuentos-para-ninos-coloma-es.html","cuentos-de-navidad-y-reyes-es.html","cuore-it.html","pinocchio-it.html","cera-una-volta-capuana-it.html","piccoli-eroi-it.html","casse-noisette-fr.html"]);
+  try{
+   const childResponse=await fetch('childrens-library.html',{cache:'no-store'});
+   if(childResponse.ok){
+    const childDoc=new DOMParser().parseFromString(await childResponse.text(),'text/html');
+    for(const link of childDoc.querySelectorAll('.book-card a.read-button[href]')){
+     const href=link.getAttribute('href').split(/[?#]/)[0];
+     if(href)childrenReaders.add(href);
+    }
+   }
+  }catch{} // Keep the known exclusions if the children's page is temporarily unavailable.
+  books=extract(doc).filter(book=>!childrenReaders.has(book.href.split(/[?#]/)[0]));
   if(!books.length)throw Error('The bookshelf is empty');
   const genres=[...new Set(books.map(b=>b.genre))].sort((a,b)=>a.localeCompare(b));
   $('genre').replaceChildren(new Option('All genres',''),...genres.map(g=>new Option(g,g)));
