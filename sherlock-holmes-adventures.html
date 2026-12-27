@@ -68,6 +68,7 @@
  <figure id="page-182-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-182.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Watson raises his eyebrows as the battered black hat slips over Holmes’s eyes and rests on the bridge of his nose."><figcaption>A Question of Cubic Capacity</figcaption></figure>
  <figure id="page-187-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-187.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Watson and Peterson watch Holmes write a newspaper notice. The blue jewel glints beside the battered black hat."><figcaption>The Advertisement</figcaption></figure>
  <figure id="page-192-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-192.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes points to Breckinridge’s empty marble counter as Watson looks on and a boy closes the market stall for the night."><figcaption>The Goose Seller of Covent Garden</figcaption></figure>
+ <figure id="page-197-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-197.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes holds the blue carbuncle up to the light between his left thumb and forefinger. James Ryder braces himself against the mantel and stares at the jewel."><figcaption>The Jewel Revealed</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -326,6 +327,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-182-art').hidden=state.page!==181;
  $('page-187-art').hidden=state.page!==186;
  $('page-192-art').hidden=state.page!==191;
+ $('page-197-art').hidden=state.page!==196;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
