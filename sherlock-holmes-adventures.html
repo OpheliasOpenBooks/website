@@ -95,6 +95,7 @@
  <figure id="page-307-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-307.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Mary Holder turns from the hall window overlooking a snowy lane to glance at her uncle as he descends the stairs."><figcaption>The Hall Window</figcaption></figure>
  <figure id="page-312-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-312.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="A constable taps the exposed floorboards while a detective searches beneath a red armchair cushion for the missing beryls."><figcaption>The Search for the Missing Beryls</figcaption></figure>
  <figure id="page-317-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-317.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Mr. Holder recoils as Holmes leans toward him across the dressing table. The gold coronet is missing a cluster of three beryls on the left."><figcaption>“Might I Beg That You Will Break It Off?”</figcaption></figure>
+ <figure id="page-322-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-322.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Alexander Holder weeps with joy at the sight of the three recovered beryls in their gold setting as Holmes watches from beside the fireplace."><figcaption>“I Am Saved! I Am Saved!”</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -380,6 +381,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-307-art').hidden=state.page!==306;
  $('page-312-art').hidden=state.page!==311;
  $('page-317-art').hidden=state.page!==316;
+ $('page-322-art').hidden=state.page!==321;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
