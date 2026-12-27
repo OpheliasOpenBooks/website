@@ -61,6 +61,7 @@
  <figure id="page-150-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-150.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Still wearing his ragged disguise, Holmes throws back his head in laughter as he walks beside Watson along the gaslit docks."><figcaption>The Disguise Falls Away</figcaption></figure>
  <figure id="page-155-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-155.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Mrs. St. Clair holds the lid of a wooden box as brightly painted toy bricks spill across the table. The inspector leans closer."><figcaption>The Box of Children’s Bricks</figcaption></figure>
  <figure id="page-160-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-160.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="On the Thames mudbank, the inspector lifts the pocket flap of Neville St. Clair’s coat to reveal a mass of copper coins."><figcaption>The Coat at Low Tide</figcaption></figure>
+ <figure id="page-165-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-165.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Mrs. St. Clair holds a hand to her heart as Holmes and Watson study the letter. Neville’s gold signet ring rests on the envelope."><figcaption>The Letter and the Signet Ring</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -312,6 +313,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-150-art').hidden=state.page!==149;
  $('page-155-art').hidden=state.page!==154;
  $('page-160-art').hidden=state.page!==159;
+ $('page-165-art').hidden=state.page!==164;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
