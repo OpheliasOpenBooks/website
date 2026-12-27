@@ -65,6 +65,7 @@
  <figure id="page-170-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-170.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Through the grating, Hugh Boone sleeps on a cell cot. Bright red hair falls over his brow, and a scar draws up his lip to expose three teeth."><figcaption>The Sleeping Prisoner</figcaption></figure>
  <figure id="page-175-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-175.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Disguised as Hugh Boone, Neville St. Clair leans out of an upstairs window as his coin-laden coat falls toward the Thames."><figcaption>The Desperate Deception</figcaption></figure>
  <figure id="page-177-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-177.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="A battered black hat hangs on a chair above a magnifying glass and forceps. Holmes lounges in a purple dressing gown while Watson warms his hands by the fire."><figcaption>The Mystery of the Battered Hat</figcaption></figure>
+ <figure id="page-182-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-182.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Watson raises his eyebrows as the battered black hat slips over Holmes’s eyes and rests on the bridge of his nose."><figcaption>A Question of Cubic Capacity</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -320,6 +321,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-170-art').hidden=state.page!==169;
  $('page-175-art').hidden=state.page!==174;
  $('page-177-art').hidden=state.page!==176;
+ $('page-182-art').hidden=state.page!==181;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
