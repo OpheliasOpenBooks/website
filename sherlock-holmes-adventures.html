@@ -79,6 +79,7 @@
  <figure id="page-234-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-234.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes stares in horror at the ventilator above the bed as Watson looks on. The bell-rope’s golden tassel rests on the pillow."><figcaption>The Dreadful Shriek</figcaption></figure>
  <figure id="page-239-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-239.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="A yellow snake with brown speckles coils around Dr. Roylott’s brow as he sits motionless beside a lantern, a saucer of milk and an open safe."><figcaption>The Speckled Band Revealed</figcaption></figure>
  <figure id="page-240-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-240.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Dr. Watson sits at his consulting room desk beside an open ledger and a medical bag. Steam rises above Paddington Station outside his window."><figcaption>Dr. Watson’s Consulting Room</figcaption></figure>
+ <figure id="page-245-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-245.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Victor Hatherley looks up from his engineering drawings as the gaunt Colonel Lysander Stark enters his office."><figcaption>The Mysterious Client</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -348,6 +349,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-234-art').hidden=state.page!==233;
  $('page-239-art').hidden=state.page!==238;
  $('page-240-art').hidden=state.page!==239;
+ $('page-245-art').hidden=state.page!==244;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
