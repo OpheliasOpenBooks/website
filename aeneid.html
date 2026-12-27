@@ -30,6 +30,8 @@
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Virgil · Dryden translation, 1697</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
 <aside class="reader-controls" aria-label="Reading and listening controls">
+ <label for="edition">Read and listen in</label><select id="edition" aria-describedby="edition-note" disabled><option value="modern">Modern English</option><option value="original">Original text (1697)</option></select>
+ <p id="edition-note" class="hint" role="status"></p>
  <label for="section">The Twelve Books</label><select id="section" aria-label="Select book" disabled><option>Preparing book…</option></select>
  <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressbar"></div></div><p id="progresslabel">0% read · Book I</p>
  <div id="pagecount" class="pagecount">Page 1</div>
@@ -57,7 +59,7 @@
 /* All source is editable. Narration reuses Alice’s grammar-aware sentence segmentation and queued speech strategy. Browser/device voices provide the actual spoken sound. */
 const $=id=>document.getElementById(id);
 const STORAGE='ophelia-aeneid-dryden-1697-alice-voice-v1';
-let state={page:0, voice:'', speed:1, size:20, night:false, autoTurn:true, bookmark:-1};
+let state={edition:"modern",page:0, voice:'', speed:1, size:20, night:false, autoTurn:true, bookmark:-1};
 try{Object.assign(state,JSON.parse(localStorage.getItem(STORAGE)||'{}'));}catch{}
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}};
 let soundOn=true;
@@ -107,7 +109,14 @@ function stop(){window.OpheliaNarration?.clearReading?.();
  speaking=false;paused=false;speechQueue=[];speechCursor=0;pageSpeechDone=false;utterance=null;updatePlay();
 }
 function updatePlay(){$('play').textContent=speaking?(paused?'▶ Resume':'Ⅱ Pause'):'▶ Read aloud';}
-function getText(){return pages[state.page]?.paragraphs.join(' ')||'';}
+function selectedParagraphs(){
+ const page=pages[state.page];
+ return (state.edition==='original' && page?.original)||page?.paragraphs||[];
+}
+$('edition').onchange=()=>{
+ stop();speechResumeAt=0;state.edition=$('edition').value;
+ save();render();note('Edition selected. Press Read aloud to hear this page.');
+};
 function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice&&/^en(?:-|$)/i.test(v.lang))||window.OpheliaNarration?.preferredEnglishVoices?.(voiceList)?.[0]||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
 // This function is copied from the original Alice reader to preserve its exact
 // sentence-boundary, abbreviation, punctuation, and Victorian-clause rules.
@@ -222,7 +231,7 @@ function startSpeech(startAt=speechResumeAt){
  const synth=window.speechSynthesis;
  synth.resume();
  // A single English voice reads the complete dialogue, including quoted speech.
- const allChunks=janeNarrationChunks(pages[state.page]?.paragraphs||[],text=>
+ const allChunks=janeNarrationChunks(selectedParagraphs(),text=>
   speechChunks(text).map(text=>({text,lang:'en'})));
  janePageEndPause=allChunks.at(-1)?.pauseMs||0;
  const chunks=allChunks.slice(startAt);
@@ -261,10 +270,12 @@ function togglePlay(){
 }
 function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.max(0,Math.min(p,pages.length-1));save();render();}
 function render(){if(!pages.length)return;const page=pages[state.page];
+ $('edition').value=page.original?state.edition:'modern';
+ if(page.original)$('edition-note').textContent=state.edition==='original'?'Dryden’s original spelling and punctuation.':'Dryden’s verse with updated spelling and punctuation.';
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
- $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
+ $('prose').replaceChildren(...selectedParagraphs().map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
@@ -272,9 +283,25 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('bookmark').textContent=state.bookmark===state.page?'♥ Bookmarked':'♡ Bookmark this page';$('bookmarkhint').textContent=state.bookmark>=0?'Saved bookmark: page '+(state.bookmark+1):'No bookmark set';
  if(!isFirstRender)document.querySelector('.book').scrollIntoView({behavior:'instant',block:'start'});
 }
-function setupBook(raw){
+function setupBook(raw,original){
  const parsed=parseText(raw),paged=paginate(parsed);
  if(parsed.length!==12||paged.length<260)throw Error('The Aeneid appears incomplete. All twelve books are required.');
+ // Match by verse line so longer modern spellings never shift bookmarks.
+ $('edition').disabled=true;
+ $('edition-note').textContent='Only this text is available.';
+ if(original){
+  try{
+   const lines=parseText(original).flatMap(book=>book.paragraphs.flatMap(p=>p.split('\n')));
+   let i=0;
+   const aligned=paged.map(page=>page.paragraphs.map(p=>{
+    const start=i;i+=p.split('\n').length;
+    return lines.slice(start,i).join('\n');
+   }));
+   if(i!==lines.length)throw Error('Edition line count mismatch');
+   paged.forEach((page,n)=>page.original=aligned[n]);
+   $('edition').disabled=false;
+  }catch(error){console.warn(error);}
+ }
  segments=parsed;pages=paged;
  $('section').replaceChildren(...segments.map((s,i)=>new Option(s.name,i)));
  $('page').replaceChildren(...pages.map((_,i)=>new Option('Page '+(i+1),i)));
@@ -303,7 +330,14 @@ window.addEventListener('pagehide',stop);if('speechSynthesis' in window){updateV
 applySettings();
 (async()=>{
  // The complete Aeneid text is served from this website. Narration uses the local browser speech system; no audio file is loaded.
- try{const r=await fetch('public/books/aeneid-dryden-1697.txt?v=20261226-modern');if(!r.ok)throw Error('Local text file not found');setupBook(await r.text());}
+ try{
+  const [r,original]=await Promise.all([
+   fetch('public/books/aeneid-dryden-1697.txt?v=20261226-modern'),
+   fetch('public/books/aeneid-dryden-1697-original.txt').then(r=>r.ok?r.text():null).catch(()=>null)
+  ]);
+  if(!r.ok)throw Error('Local text file not found');
+  setupBook(await r.text(),original);
+ }
  catch{$('loadbox').classList.remove('hidden');note('The Aeneid could not be loaded. Please try again or import the public-domain TXT file below.');}
 })();
 
