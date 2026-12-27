@@ -309,6 +309,21 @@ function setupBook(raw,original){
  state.page=Math.max(0,Math.min(state.page,pages.length-1));
  $('loadbox').classList.add('hidden');render();save();note('All twelve books are ready. Press Read aloud to begin.');
 }
+function applySettings(){
+ $('size').value=state.size;
+ $('sizeview').value=state.size+' px';
+ document.documentElement.style.setProperty('--text-size',state.size+'px');
+ $('speed').value=state.speed;
+ $('speedview').value=state.speed+'×';
+ $('dark').checked=state.night;
+ document.body.classList.toggle('night',state.night);
+ $('autoturn').checked=state.autoTurn;
+}
+$('play').onclick=togglePlay;
+$('prev').onclick=$('prev2').onclick=()=>go(state.page-1);
+$('next').onclick=$('next2').onclick=()=>go(state.page+1);
+$('page').onchange=()=>go(Number($('page').value));
+$('section').onchange=()=>go(pages.findIndex(p=>p.section===Number($('section').value)));
 function updateVoices(){
  if(!('speechSynthesis' in window))return;
  voiceList=speechSynthesis.getVoices();
