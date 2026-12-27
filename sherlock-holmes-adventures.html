@@ -75,6 +75,7 @@
  <figure id="page-214-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-214.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Helen, wrapped in a teal shawl, catches her twin sister Julia as she staggers through the lamplit doorway."><figcaption>A Cry in the Night</figcaption></figure>
  <figure id="page-219-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-219.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Dr. Grimesby Roylott towers over Holmes and Watson in the Baker Street doorway, a hunting crop in his gloved hand."><figcaption>Which of You Is Holmes?</figcaption></figure>
  <figure id="page-224-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-224.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes examines the three bedroom windows at Stoke Moran while Helen Stoner and Dr. Watson watch from the lawn near the empty scaffolding."><figcaption>The Three Windows of Stoke Moran</figcaption></figure>
+ <figure id="page-229-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-229.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes and Watson sit facing each other at the Crown Inn. Through the window, a single light shines at Stoke Moran at dusk."><figcaption>“Then I Shall Certainly Come.”</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -340,6 +341,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-214-art').hidden=state.page!==213;
  $('page-219-art').hidden=state.page!==218;
  $('page-224-art').hidden=state.page!==223;
+ $('page-229-art').hidden=state.page!==228;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
