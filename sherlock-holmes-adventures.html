@@ -84,6 +84,7 @@
  <figure id="page-255-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-255.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="By the light of a lamp on the harmonium, a woman in emerald silk clasps her hands and begs Victor Hatherley to leave."><figcaption>The Desperate Warning</figcaption></figure>
  <figure id="page-260-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-260.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Victor Hatherley braces one hand against the iron floor beneath the descending press as light shines through an opening in the wooden wall."><figcaption>A Glimmer of Hope</figcaption></figure>
  <figure id="page-265-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-265.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes points to the center of a circle on a map spread across a railway carriage seat as Victor Hatherley and Inspector Bradstreet look on."><figcaption>“You Are All Wrong.”</figcaption></figure>
+ <figure id="page-269-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-269.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes returns from the rain to find Watson reclining among newspapers and a crested envelope waiting on the table at Baker Street."><figcaption>A Very Fashionable Epistle</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -358,6 +359,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-255-art').hidden=state.page!==254;
  $('page-260-art').hidden=state.page!==259;
  $('page-265-art').hidden=state.page!==264;
+ $('page-269-art').hidden=state.page!==268;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
