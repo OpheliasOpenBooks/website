@@ -103,6 +103,7 @@
  <figure id="page-347-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-347.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Violet Hunter sees Mrs. Rucastle weeping by the nursery window while her son sulks among his toys."><figcaption>A Secret Sorrow</figcaption></figure>
  <figure id="page-352-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-352.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Violet Hunter meets the eyes of Carlo the mastiff through a gap in the shed planks as Mr. Rucastle laughs behind her."><figcaption>Two Glowing Eyes</figcaption></figure>
  <figure id="page-357-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-357.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Violet Hunter recoils as a shadow breaks the thin line of light beneath a door barred with iron, a padlock and cord."><figcaption>The Shadow Beneath the Door</figcaption></figure>
+ <figure id="page-362-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-362.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Holmes and Watson walk beneath copper beeches in the evening sun as Violet Hunter smiles from the doorstep."><figcaption>Beneath the Copper Beeches</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -396,6 +397,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-347-art').hidden=state.page!==346;
  $('page-352-art').hidden=state.page!==351;
  $('page-357-art').hidden=state.page!==356;
+ $('page-362-art').hidden=state.page!==361;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
