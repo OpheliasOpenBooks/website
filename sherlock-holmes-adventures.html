@@ -101,6 +101,7 @@
  <figure id="page-337-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-337.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Mr. Rucastle beams as he offers a banknote to a wary Violet Hunter while Miss Stoper watches from behind her ledger."><figcaption>An Offer Too Good to Be True</figcaption></figure>
  <figure id="page-342-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-342.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Violet Hunter smiles as she descends the Baker Street stairs while a worried Holmes watches from the doorway."><figcaption>A Troubled Farewell</figcaption></figure>
  <figure id="page-347-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-347.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Violet Hunter sees Mrs. Rucastle weeping by the nursery window while her son sulks among his toys."><figcaption>A Secret Sorrow</figcaption></figure>
+ <figure id="page-352-art" hidden style="margin:0 auto 1.25em"><img src="public/art/sherlock-holmes-page-352.webp" width="1536" height="1024" style="height:auto;max-height:none;object-fit:contain" loading="lazy" alt="Violet Hunter meets the eyes of Carlo the mastiff through a gap in the shed planks as Mr. Rucastle laughs behind her."><figcaption>Two Glowing Eyes</figcaption></figure>
  <div id="prose"><p>Preparing all twelve original Sherlock Holmes stories…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Arthur Conan Doyle · Complete 1892 collection</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -392,6 +393,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
  $('page-337-art').hidden=state.page!==336;
  $('page-342-art').hidden=state.page!==341;
  $('page-347-art').hidden=state.page!==346;
+ $('page-352-art').hidden=state.page!==351;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
