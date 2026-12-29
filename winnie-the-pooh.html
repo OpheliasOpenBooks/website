@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Winnie-the-Pooh · A. A. Milne · Ophelia’s Open Book</title>
-<meta name="description" content="Read and listen to A. A. Milne's complete 1926 Winnie-the-Pooh, including all ten chapters, dedication and introduction, with E. H. Shepard's historic first-edition cover.">
+<meta name="description" content="Read and listen to A. A. Milne's 1926 Winnie-the-Pooh, including the introduction and all ten chapters, with E. H. Shepard's historic first-edition cover.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Winnie-the-Pooh · A. A. Milne · Ophelia’s Open Book">
 <meta property="og:description" content="Meet Pooh, Piglet, Eeyore, Christopher Robin and the Hundred Acre Wood in A. A. Milne's original ten enchanting stories.">
@@ -23,10 +23,10 @@
 <div class="shell">
 <div class="reading-layout">
 <main class="book" aria-label="Winnie-the-Pooh reader">
- <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Winnie-the-Pooh</h1><p class="byline">A. A. Milne · First published 1922</p><p class="edition-note">Complete 1926 original edition · Dedication, Introduction and ten chapters · Original illustrations by E. H. Shepard.</p></div>
+ <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>Winnie-the-Pooh</h1><p class="byline">A. A. Milne · First published 1926</p><p class="edition-note">Introduction and ten chapters · Original illustrations by E. H. Shepard.</p></div>
  <figure id="story-figure" hidden><img id="opening-art" src="https://commons.wikimedia.org/wiki/Special:FilePath/Winnie-the-Pooh%20%28book%29.png?width=700" alt="1926 British first-edition Winnie-the-Pooh cover designed by E. H. Shepard" loading="lazy" onerror="this.onerror=null;this.src='public/art/historical-cover-fallback.svg'"><figcaption>Original 1926 Methuen first-edition cover · E. H. Shepard · Public domain in the United States</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the complete novel…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
- <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Winnie-the-Pooh · Complete 1922 edition</span><button type="button" id="next2" disabled>Next page →</button></div>
+ <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">Winnie-the-Pooh · 1926 edition</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
 <aside class="reader-controls" aria-label="Reading and listening controls">
  <label for="section">Choose a chapter or story</label><select id="section" aria-label="Select chapter or story" disabled><option>Preparing the complete work…</option></select>
@@ -48,7 +48,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>This book is hosted on the website. Refresh to try again, or see <a href="https://www.gutenberg.org/ebooks/67098" target="_blank" rel="noopener">the original public-domain source</a>.</p></div>
  </aside>
 </div>
-<div class="source"><em>Winnie-the-Pooh</em> (1926) by A. A. Milne, originally illustrated by E. H. Shepard. Complete first book, with dedication, introduction and ten stories. Source: <a href="https://www.gutenberg.org/ebooks/67098" target="_blank" rel="noopener">Project Gutenberg ebook 67098</a>, public domain in the United States. Historical cover: <a href="https://commons.wikimedia.org/wiki/File:Winnie-the-Pooh_(book).png" target="_blank" rel="noopener">1926 original Methuen first edition</a>. This edition is distinct from modern adaptations. Narration uses browser/device voices.</div>
+<div class="source"><em>Winnie-the-Pooh</em> (1926) by A. A. Milne, originally illustrated by E. H. Shepard. Introduction and all ten stories. Source: <a href="https://www.gutenberg.org/ebooks/67098" target="_blank" rel="noopener">Project Gutenberg ebook 67098</a>, public domain in the United States. Historical cover: <a href="https://commons.wikimedia.org/wiki/File:Winnie-the-Pooh_(book).png" target="_blank" rel="noopener">1926 original Methuen first edition</a>. This edition is distinct from modern adaptations. Narration uses browser/device voices.</div>
 </div>
 <script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
@@ -67,7 +67,7 @@ const note=text=>{$('message').textContent=text};
 function parseText(raw){
  const data=JSON.parse(raw);
  if(!data||!Array.isArray(data.sections)||data.sections.length!==EXPECTED_SECTIONS)
-  throw Error('The complete unabridged edition must include all expected chapters, stories and original front matter.');
+  throw Error('The reader requires the introduction and all ten chapters.');
  const parts=data.sections.map((part,i)=>{
   let paragraphs=part.paragraphs;
   if(!Array.isArray(paragraphs)&&typeof part.source==='string'){
@@ -273,7 +273,7 @@ window.addEventListener('pagehide',stop);if('speechSynthesis' in window){updateV
 applySettings();
 (async()=>{
  // The entire original published book is served from this website. Speech uses device voices.
- try{const r=await fetch('public/books/winnie-the-pooh.json');if(!r.ok)throw Error('Local text file not found');setupBook(await r.text());}
+ try{const r=await fetch('public/books/winnie-the-pooh.json?v=dde91eeb');if(!r.ok)throw Error('Local text file not found');setupBook(await r.text());}
  catch(e){$('loadbox').classList.remove('hidden');note('The complete book could not be loaded. Refresh or read from the source linked below.');console.error(e);}
 })();
 
