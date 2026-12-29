@@ -242,11 +242,16 @@ function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.m
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  const figure=$('story-figure'), art=$('opening-art');
- const balloon=state.page===3;
- figure.hidden=state.page!==0&&!balloon;
- if(!figure.hidden){
-  const src=balloon?'public/art/winnie-the-pooh-page-004.webp?v=4e37bbf7':'public/art/winnie-the-pooh-page-001.webp?v=191d1385';
-  art.alt=balloon?'Christopher Robin cheers as muddy Pooh floats above the clearing with a blue balloon.':'Christopher Robin bringing Pooh downstairs';
+ const illustration={
+  0:['001','191d1385','Christopher Robin bringing Pooh downstairs'],
+  3:['004','4e37bbf7','Christopher Robin cheers as muddy Pooh floats above the clearing with a blue balloon.'],
+  7:['008','ad3dee35','Pooh cups a paw beside his mouth and calls into Rabbit’s burrow beneath an oak tree.']
+ }[state.page];
+ figure.hidden=!illustration;
+ if(illustration){
+  const [number,version,description]=illustration;
+  const src='public/art/winnie-the-pooh-page-'+number+'.webp?v='+version;
+  art.alt=description;
   if(art.getAttribute('src')!==src)art.src=src;
  }
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
