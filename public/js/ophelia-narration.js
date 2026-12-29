@@ -1,5 +1,5 @@
 /* Ophelia's Open Book — shared spoken-text preparation.
- * Version 1.4.34. Load before each reader's inline narration code.
+ * Version 1.4.44. Load before each reader's inline narration code.
  *
  * Normalize only the words sent to speech synthesis: the printed book,
  * headings, pagination, bookmarks and original manuscripts are unchanged.
@@ -169,6 +169,9 @@
 
   function normalizeForSpeech(value){
     let text=aliceVocabularyForSpeech(removeFootnoteMarkersForSpeech(value));
+    // A full stop trapped between closing quotes can be read aloud as “dot”.
+    // Keep the sentence stop and outer quote for Jane Eyre's pause rules.
+    text=text.replace(/(^|[\s“"])['‘](\p{L}[\p{L} -]{0,160})['’](?=\.[”"](?:\s|$))/gu,'$1$2');
     // Pinocchio, page 5: pronounce the plural letter C as a single syllable.
     if(/(?:^|\/)the-adventures-of-pinocchio\.html$/i.test(root.location?.pathname||'')){
       text=text.replace(/\bA\s+B\s+C['’]s\b/g,'ay bee sees');
@@ -1266,5 +1269,5 @@
     if(/[;:—–,]$/.test(clean))return 15;
     return 0;
   }
-  root.OpheliaNarration=Object.freeze({version:'1.4.43',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
+  root.OpheliaNarration=Object.freeze({version:'1.4.44',libraryRate,normalizeForSpeech,speechChunks,preferredEnglishVoices,speakWithPauses,pauseAfter,flowingProse,flowingTextChunks,flowingPauseAfter,pauseReading,resumeReading,clearReading});
 })(window);
