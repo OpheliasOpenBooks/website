@@ -126,7 +126,11 @@ function getText(){
  const pg=pages[state.page];
  if(!pg)return '';
  const firstInSection=state.page===0||pages[state.page-1].section!==pg.section;
- const text=pg.paragraphs.join(' ');
+ // Avoid a spoken “dot” from the nested closing quotes in Owl’s reply.
+ const text=pg.paragraphs.join(' ').replace(
+  `"What I said was, 'First Issue a Reward'."`,
+  'What I said was, First Issue a Reward.'
+ );
  return (firstInSection?pg.sectionName+'. ':'')+text;
 }
 function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
