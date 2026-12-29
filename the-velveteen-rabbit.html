@@ -23,9 +23,9 @@
 <div class="shell">
 <div class="reading-layout">
 <main class="book" aria-label="The Velveteen Rabbit reader">
- <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Velveteen Rabbit</h1><p class="byline">Margery Williams · First published 1922</p><p class="edition-note">Complete 1922 story · <em>Or How Toys Become Real</em> · New watercolor cover by Ophelia’s Open Book.</p></div>
+ <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The Velveteen Rabbit</h1><p class="byline">Margery Williams · First published 1922</p><p class="edition-note">Complete 1922 story · <em>Or How Toys Become Real</em> · Watercolor cover and page 1 illustration by Ophelia’s Open Books.</p></div>
  <figure id="story-figure" hidden><a href="public/art/the-velveteen-rabbit-cover.webp" target="_blank" rel="noopener noreferrer" title="Enlarge cover"><img id="opening-art" src="public/art/the-velveteen-rabbit-cover.webp" alt="Original watercolor cover for The Velveteen Rabbit by Margery Williams, showing a beloved stuffed rabbit without hind legs" loading="lazy" decoding="async"></a><figcaption>New cover illustration by Ophelia’s Open Book</figcaption></figure>
- <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the complete novel…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
+ <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><figure id="christmas-morning" hidden style="margin:1em 0"><a href="public/art/velveteen-rabbit-page-001-christmas-morning.webp" target="_blank" rel="noopener noreferrer" title="Enlarge illustration"><img src="public/art/velveteen-rabbit-page-001-christmas-morning.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="The Velveteen Rabbit holds holly in the Boy’s Christmas stocking beside a toy engine and a clockwork mouse."></a></figure><div id="prose"><p>Preparing the complete novel…</p></div><div class="endmark" aria-hidden="true">— ❧ —</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">The Velveteen Rabbit · Complete 1922 edition</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
 <aside class="reader-controls" aria-label="Reading and listening controls">
@@ -48,7 +48,7 @@
  <div class="load hidden" id="loadbox"><strong>Unable to load the complete book</strong><p>This book is hosted on the website. Refresh to try again, or see <a href="https://www.gutenberg.org/ebooks/11757" target="_blank" rel="noopener">the original public-domain source</a>.</p></div>
  </aside>
 </div>
-<div class="source"><em>The Velveteen Rabbit; Or How Toys Become Real</em> (1922) by Margery Williams, originally illustrated by William Nicholson. Complete story from <a href="https://www.gutenberg.org/ebooks/11757" target="_blank" rel="noopener">Project Gutenberg ebook 11757</a>, public domain in the United States. New cover illustration by Ophelia’s Open Book. Historical cover reference: <a href="https://commons.wikimedia.org/wiki/File:The_Velveteen_Rabbit_pg_1.jpg" target="_blank" rel="noopener">original 1922 Heinemann edition</a>. Narration uses browser/device voices.</div>
+<div class="source"><em>The Velveteen Rabbit; Or How Toys Become Real</em> (1922) by Margery Williams, originally illustrated by William Nicholson. Complete story from <a href="https://www.gutenberg.org/ebooks/11757" target="_blank" rel="noopener">Project Gutenberg ebook 11757</a>, public domain in the United States. Watercolor cover and page 1 illustration by Ophelia’s Open Books. Historical cover reference: <a href="https://commons.wikimedia.org/wiki/File:The_Velveteen_Rabbit_pg_1.jpg" target="_blank" rel="noopener">original 1922 Heinemann edition</a>. Narration uses browser/device voices.</div>
 </div>
 <script src="public/js/ophelia-narration.js?v=1.4.31"></script>
 <script>
@@ -234,6 +234,7 @@ function go(p){if(!pages.length)return;stop();speechResumeAt=0;state.page=Math.m
 function render(){if(!pages.length)return;const page=pages[state.page];
  const isFirstRender=initialRender;initialRender=false;
  $('story-figure').hidden=state.page!==0;
+ $('christmas-morning').hidden=state.page!==0;
  $('progresslabel').textContent=Math.round((state.page+1)/pages.length*100)+'% read · '+page.sectionName;$('chaptername').textContent=page.sectionName;
  $('prose').replaceChildren(...page.paragraphs.map(p=>{const el=document.createElement('p');el.textContent=p;if(/^THE ARGUMENT\.$/.test(p.trim()))el.classList.add('argument');return el}));
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
