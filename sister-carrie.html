@@ -117,7 +117,8 @@ function getText(){
  const pg=pages[state.page];
  if(!pg)return '';
  const firstInSection=state.page===0||pages[state.page-1].section!==pg.section;
- const text=pg.paragraphs.join(' ');
+ // Speak the whispered signal as one interjection, preserving the printed spelling.
+ const text=pg.paragraphs.join(' ').replace(/\bS[‑-]s[‑-]t\b/g,'Psst');
  return (firstInSection?pg.sectionName+'. ':'')+text;
 }
 function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
