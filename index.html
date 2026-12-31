@@ -34,9 +34,115 @@ html.december-home .december-feature .december-hero{margin:0;min-width:0;padding
 @media(max-width:950px){html.december-home .december-feature{grid-template-columns:minmax(0,1fr)}}
 .december-reading h3{margin:0 0 10px}.december-reading ul{margin:0;padding-left:24px}
 </style>
-<script>if(new Date().getMonth()===11)document.documentElement.classList.add('december-home');</script>
-</head><body class="ophelia-holiday"><a class="skip" href="#main">Skip to content</a><header><div class="wrap header"><a class="brand" href="index.html" aria-label="Ophelia’s Open Book home"><span class="seal" aria-hidden="true">O.</span><span>Ophelia’s<small>OPEN BOOK</small></span></a><nav aria-label="Main navigation"><a href="catalog.html">Browse all books</a><a href="#books">Featured books</a><a href="music.html">Music Room</a><a href="#braille">Braille resources</a><a href="#about">Our story</a><a class="support-nav" href="support.html">Support the library ❦</a><a href="get-the-app.html">Get the App</a><a href="my-bookshelf.html">My Bookshelf</a><a href="correspondence.html">Correspondence</a><a href="editor-desk.html">Write to the Editor</a><a class="ophelia-tumblr-link" href="https://opheliasopenbooks.tumblr.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Our Tumblr (opens in a new tab)">Visit Our Tumblr</a></nav></div></header>
-<main id="main"><div class="december-feature"><nav class="december-book-panel" aria-labelledby="december-book-panel-title"><h2 id="december-book-panel-title">More Christmas Books</h2><ul><li><a href="a-christmas-carol.html">A Christmas Carol</a></li><li><a href="twas-the-night-before-christmas.html">’Twas the Night Before Christmas</a></li><li><a href="the-gift-of-the-magi.html">The Gift of the Magi</a></li><li><a href="christmas-at-thompson-hall.html">Christmas at Thompson Hall</a></li><li><a href="christmas-every-day-and-other-stories.html">Christmas Every Day and Other Stories</a></li></ul></nav><section class="hero december-hero" aria-labelledby="december-title"><div><div class="eyebrow">❦ &nbsp; Christmas at Ophelia’s</div><h1 id="december-title">The Life and Adventures of Santa Claus</h1><div class="eyebrow">L. Frank Baum · 1902</div><p>Follow Claus from the enchanted forest of Burzee to the Laughing Valley in this Christmas tale by the author of <em>The Wizard of Oz</em>.</p><div class="actions"><a class="button" href="the-life-and-adventures-of-santa-claus.html">Read &amp; Listen &nbsp; →</a></div></div><figure><a href="the-life-and-adventures-of-santa-claus.html" aria-label="Open The Life and Adventures of Santa Claus"><img src="public/art/baum-december-hero.webp" alt="Necile discovers the infant Claus beneath a tree in the forest of Burzee" width="1050" height="840" fetchpriority="high"></a><figcaption class="caption">Necile discovers the infant Claus in the forest of Burzee.</figcaption></figure></section></div><section class="wrap hero"><div><div class="eyebrow">A little wonder. Open to everyone.</div><h1>Old stories.<br>New discoveries.<br><em>Yours to enjoy.</em></h1><p>Welcome to Ophelia’s Open Book—a growing collection of free public-domain classics, brought to life with original illustrations and read-aloud listening.</p><div class="actions"><a class="button" href="catalog.html">Browse the library &nbsp; ↗</a><a class="support-button" href="https://www.paypal.com/donate/?hosted_button_id=VXVK7J9WYCE5C" target="_blank" rel="noopener noreferrer" aria-label="Help Keep the Stories Alive: donate securely through PayPal (opens a new tab)">❦ Help Keep the Stories Alive</a><a href="#braille">Find books in braille</a></div><p class="fine">No subscription. No library card. Just a love of stories.</p><p id="returning" hidden style="margin-top:18px"><a id="continue" href="reader.html">Continue reading Alice →</a></p></div><figure><img src="public/alice-riverbank.png" alt="Alice follows the White Rabbit through a sunlit meadow beside a river." width="768" height="480" fetchpriority="high"><figcaption class="caption">Step into Wonderland. Stay for the wonder.</figcaption></figure></section>
+<script>
+const winterDate = new Date();
+if (winterDate < new Date(2027,1,1)) document.documentElement.classList.add('jazz');
+else if(winterDate.getMonth()===11) document.documentElement.classList.add('december-home');
+</script>
+<style>
+#jazz,#midnight{display:none}
+.jazz{--night:#071415;--foil:#f5ce83;--cream:#fff2d5}
+.jazz body{background:#fff9ed}
+.jazz .hero,.jazz #books > article.book:nth-of-type(-n+3){display:none}
+.jazz #books > article.book:is(:nth-of-type(5),.the-great-gatsby,.the-sun-also-rises){display:grid}
+.jazz header,.jazz #jazz{background:var(--night);color:var(--cream);border-color:#c79e5b}
+.jazz .header{max-width:1520px;padding:18px 4%;align-items:center;gap:16px}
+.jazz header .brand{font:italic clamp(23px,2.65vw,44px)/1.2 Georgia,serif!important;white-space:nowrap}
+.jazz header .brand svg{width:1.85em;color:var(--foil)}
+.jazz header nav.ophelia-unified-nav{justify-content:flex-end;gap:2vw!important;font:clamp(16px,1.28vw,22px) Georgia,serif!important;flex:auto!important}
+.jazz header nav a:hover,.jazz summary:hover{color:var(--foil)!important}
+.jazz details{position:relative}
+.jazz summary{cursor:pointer}
+.jazz details div{position:absolute;right:0;top:140%;z-index:5;background:var(--night);border:1px solid var(--foil);padding:12px;width:230px;text-align:left;max-height:60vh;overflow:auto}
+.jazz details a{display:block;padding:7px;color:var(--cream)!important}
+.jazz #midnight{display:flex;align-items:center;justify-content:center;gap:1em;background:linear-gradient(105deg,#bc8c46,#ffedbe,#e4b969);color:#141914;font:bold clamp(13px,1.25vw,20px) Georgia,serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 0}
+#midnight span{font:600 1.12em monospace;letter-spacing:.05em}
+.jazz #jazz{display:block}
+.stage{overflow:hidden;position:relative;isolation:isolate;max-width:1920px;margin:auto;background:radial-gradient(ellipse at 25% 50%,#064846,#002529 65%)}
+.stage:after{content:"";position:absolute;inset:11px;border:1px solid #e4b961;outline:3px double #d2a753;outline-offset:5px;pointer-events:none;}
+.stage img{position:absolute;right:0;width:62%;height:100%;object-fit:cover;object-position:60% 50%;mask-image:linear-gradient(to right,transparent,#000 21%);z-index:-1}
+.jcopy{width:46%;padding:4.2% 1% 4.2% 3%;text-align:center;color:var(--cream);font-size:min(2vw,38px);line-height:1.35}
+.jcopy h1{white-space:nowrap;font:normal 3.14em/.98 'Times New Roman',serif;letter-spacing:-.035em;text-transform:uppercase;color:var(--foil);margin:.34em -40%;transform:scaleX(.63)}
+.jcopy p{font-style:italic;margin:0 0 1.2em}
+.jcopy b{display:flex;gap:1em;align-items:center;justify-content:center;font-size:.66em;letter-spacing:.33em}
+.jcopy b:before,.jcopy b:after{content:"";width:15%;border-block:1px solid #d2a04e;height:4px}
+.jcopy a{border:3px double var(--foil);outline:1px solid var(--foil);outline-offset:4px;text-decoration:none;display:inline-block;padding:.4em 1em;font-weight:bold;color:var(--foil);background:#002525}
+.jcopy a:hover,.jcopy a:focus-visible{background:var(--foil);color:var(--night)}
+.jazz #bookmark{display:flex;align-items:center;gap:1em;margin:0;padding:1em 5%;border-block:3px double #cea855;font-size:clamp(17px,1.6vw,26px)}
+#bookmark small{color:var(--foil);text-transform:uppercase;letter-spacing:.14em}
+#bookmark a{margin-left:auto;text-decoration:none}
+#bookmark a:hover{text-decoration:underline}
+.jazz .ribbon{background:#083737;color:#fff2d5}
+@media(max-width:900px){
+.jazz .header{flex-direction:column;gap:10px;padding:12px 1%}
+.jazz header nav.ophelia-unified-nav{justify-content:center;font-size:14px!important;gap:3vw!important}
+.jazz header .brand{font-size:28px!important}
+.jcopy{font-size:2.15vw}
+.jcopy h1{font-size:2.9em}
+}
+@media(max-width:680px){
+.jazz #midnight{letter-spacing:.04em;gap:.55em}
+.jazz header nav.ophelia-unified-nav{font-size:clamp(12px,3.5vw,16px)!important}
+.stage img{position:relative;width:100%;height:auto;display:block;mask-image:linear-gradient(black 85%,transparent)}
+.jcopy{width:100%;padding:0 6% 32px;font-size:clamp(17px,4.6vw,24px);margin-top:-3%}
+.jcopy h1{font-size:2.68em;margin:.23em -40%}
+.jcopy p{margin-bottom:1em}
+.jazz #bookmark{flex-wrap:wrap;gap:4px;padding:14px 5%;font-size:16px}
+#bookmark small{width:100%;font-size:11px}
+#bookmark a{margin-left:0}
+}
+</style></head><body class="ophelia-holiday"><a class="skip" href="#main">Skip to content</a><div id="midnight" hidden>Countdown to 2027 <span role="timer" aria-label="Time until local midnight"></span></div><header><div class="wrap header"><a class="brand" href="index.html" aria-label="Ophelia’s Open Book home"><span class="seal" aria-hidden="true">O.</span><span>Ophelia’s<small>OPEN BOOK</small></span></a><nav aria-label="Main navigation"><a href="catalog.html">Browse all books</a><a href="#books">Featured books</a><a href="music.html">Music Room</a><a href="#braille">Braille resources</a><a href="#about">Our story</a><a class="support-nav" href="support.html">Support the library ❦</a><a href="get-the-app.html">Get the App</a><a href="my-bookshelf.html">My Bookshelf</a><a href="correspondence.html">Correspondence</a><a href="editor-desk.html">Write to the Editor</a><a class="ophelia-tumblr-link" href="https://opheliasopenbooks.tumblr.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Our Tumblr (opens in a new tab)">Visit Our Tumblr</a></nav></div></header>
+<main id="main"><section id="jazz" aria-labelledby="jazzTitle">
+<div class="stage">
+<img alt="A reader in pearls raises a glass over her open book against the moonlit New York skyline." width="1536" height="1024" fetchpriority="high">
+<div class="jcopy"><b>JANUARY 2027</b>
+<h1 id="jazzTitle">The Roaring<br>Twenties</h1>
+<p>A little glamour. A little scandal.<br>A great deal of literature.<br>— Ophelia</p>
+<a href="catalog.html">Explore the Library →</a></div></div>
+<div id="bookmark"><small>Continue reading</small><i>Alice’s Adventures in Wonderland</i><a href="reader.html">Read &amp; Listen →</a></div>
+</section>
+<script>
+if(document.documentElement.classList.contains('jazz')){
+ document.querySelector('.stage img').src='public/art/roaring-twenties-2027.webp';
+ const clock=document.getElementById('midnight');
+ const midnight=new Date(2027,0,1).getTime();
+ const end=new Date(2027,0,2).getTime();
+ function tick(){
+   const now=Date.now();
+   if(now>=end){clock.hidden=true;return}
+   clock.hidden=false;
+   const seconds=Math.ceil((midnight-now)/1000);
+   if(seconds<=0){
+     clock.textContent='✦ Happy New Year! 2027 ✦';
+     setTimeout(tick,end-now);
+     return;
+   }
+   clock.querySelector('span').textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+   setTimeout(tick,midnight-now-(seconds-1)*1000);
+ }
+ tick();
+ window.addEventListener('DOMContentLoaded',()=>queueMicrotask(()=>{
+   document.documentElement.classList.remove('ophelia-victorian-christmas');
+   const brand=document.querySelector('header .brand');
+   brand.innerHTML='<svg viewBox="0 0 100 55" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 47H97M5 42Q23 31 50 43Q77 31 95 42M12 34V18Q33 18 50 43Q67 18 88 18V34M24 20V9Q42 13 50 43Q58 13 76 9V20M39 16L50 3 61 16M50 3V43"/></svg>Ophelia’s Open Book';
+   const nav=document.querySelector('header nav');
+   const menu=document.createElement('details');
+   menu.innerHTML='<summary>More</summary><div></div>';
+   for(const a of [...nav.children]){
+     if(a.getAttribute('href')==='catalog.html')a.textContent='Browse Books';
+     else if(!['music.html','my-bookshelf.html'].includes(a.getAttribute('href')))menu.lastChild.append(a);
+   }
+   nav.append(menu);
+   document.addEventListener('click',e=>{if(!menu.firstChild.contains(e.target))menu.open=false});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.firstChild.focus()}});
+   if(!document.getElementById('returning').hidden){
+     const link=document.querySelector('#bookmark a');
+     link.href=document.getElementById('continue').href;
+     link.textContent='Resume · page '+new URL(link.href).searchParams.get('page')+' →';
+   }
+ }));
+}
+</script><div class="december-feature"><nav class="december-book-panel" aria-labelledby="december-book-panel-title"><h2 id="december-book-panel-title">More Christmas Books</h2><ul><li><a href="a-christmas-carol.html">A Christmas Carol</a></li><li><a href="twas-the-night-before-christmas.html">’Twas the Night Before Christmas</a></li><li><a href="the-gift-of-the-magi.html">The Gift of the Magi</a></li><li><a href="christmas-at-thompson-hall.html">Christmas at Thompson Hall</a></li><li><a href="christmas-every-day-and-other-stories.html">Christmas Every Day and Other Stories</a></li></ul></nav><section class="hero december-hero" aria-labelledby="december-title"><div><div class="eyebrow">❦ &nbsp; Christmas at Ophelia’s</div><h1 id="december-title">The Life and Adventures of Santa Claus</h1><div class="eyebrow">L. Frank Baum · 1902</div><p>Follow Claus from the enchanted forest of Burzee to the Laughing Valley in this Christmas tale by the author of <em>The Wizard of Oz</em>.</p><div class="actions"><a class="button" href="the-life-and-adventures-of-santa-claus.html">Read &amp; Listen &nbsp; →</a></div></div><figure><a href="the-life-and-adventures-of-santa-claus.html" aria-label="Open The Life and Adventures of Santa Claus"><img src="public/art/baum-december-hero.webp" alt="Necile discovers the infant Claus beneath a tree in the forest of Burzee" width="1050" height="840" fetchpriority="high"></a><figcaption class="caption">Necile discovers the infant Claus in the forest of Burzee.</figcaption></figure></section></div><section class="wrap hero"><div><div class="eyebrow">A little wonder. Open to everyone.</div><h1>Old stories.<br>New discoveries.<br><em>Yours to enjoy.</em></h1><p>Welcome to Ophelia’s Open Book—a growing collection of free public-domain classics, brought to life with original illustrations and read-aloud listening.</p><div class="actions"><a class="button" href="catalog.html">Browse the library &nbsp; ↗</a><a class="support-button" href="https://www.paypal.com/donate/?hosted_button_id=VXVK7J9WYCE5C" target="_blank" rel="noopener noreferrer" aria-label="Help Keep the Stories Alive: donate securely through PayPal (opens a new tab)">❦ Help Keep the Stories Alive</a><a href="#braille">Find books in braille</a></div><p class="fine">No subscription. No library card. Just a love of stories.</p><p id="returning" hidden style="margin-top:18px"><a id="continue" href="reader.html">Continue reading Alice →</a></p></div><figure><img src="public/alice-riverbank.png" alt="Alice follows the White Rabbit through a sunlit meadow beside a river." width="768" height="480" fetchpriority="high"><figcaption class="caption">Step into Wonderland. Stay for the wonder.</figcaption></figure></section>
 <div class="ribbon"><div class="wrap"><span>Free books to read online</span><span>Read-aloud at your pace</span><span>Original story illustrations</span><span>Connections to braille resources</span></div></div>
 <section class="wrap section" id="books"><div class="eyebrow">Featured from our bookshelf</div><h2>Your next adventure starts here.</h2><p class="section-intro">Enjoy a few featured classics below, or visit the complete searchable library to explore every title by author, subject, or the alphabet.</p><article class="book"><img src="public/art/a-christmas-carol-ophelia-cover.webp" alt="Marley’s ghostly face appears at Scrooge’s door, framed in gilt holly" width="760" height="1140" loading="lazy" class="featured-portrait-cover"><div><span class="pill">New · Free to read</span><h3>A Christmas Carol</h3><div class="eyebrow">Charles Dickens · 1843</div><p>On a bitter Christmas Eve, the miserly Ebenezer Scrooge receives three extraordinary visitors who lead him through memories, merriment, and visions of what is yet to come. Dickens’s beloved ghost story is a warm, enchanting celebration of generosity, compassion, and the possibility of a changed heart.</p><p class="fine">Victorian Christmas story · Original Ophelia cover</p><a class="button" href="a-christmas-carol.html">Read &amp; Listen &nbsp; →</a></div></article>
 <article class="book"><img src="public/art/twas-the-night-before-christmas-ophelia-cover.webp" alt="A man opens his shutters to a mysterious shadow on the snow, framed in cranberry and gold" width="760" height="1140" loading="lazy" class="featured-portrait-cover"><div><span class="pill">Available now · Free to read</span><h3>’Twas the Night Before Christmas</h3><div class="eyebrow">Troy Sentinel · 1823</div><p>A quiet Christmas Eve turns magical when St. Nicholas arrives with a sleigh and eight tiny reindeer.</p><p class="fine">Complete 1823 poem · Original Ophelia cover</p><a class="button" href="twas-the-night-before-christmas.html">Read &amp; Listen &nbsp; →</a></div></article>
