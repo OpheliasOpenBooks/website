@@ -118,7 +118,7 @@ function getText(){
  if(!pg)return '';
  const firstInSection=state.page===0||pages[state.page-1].section!==pg.section;
  // Speak the whispered signal as one interjection, preserving the printed spelling.
- const text=pg.paragraphs.join(' ').replace(/\bS[‑-]s[‑-]t\b/g,'Psst');
+ const text=pg.paragraphs.join(' ').replace(/\bS(?:[‑-]s[‑-]t|st)\b/g,'Psst');
  return (firstInSection?pg.sectionName+'. ':'')+text;
 }
 function pickVoice(){return voiceList.find(v=>v.voiceURI===state.voice)||voiceList.find(v=>/^en-GB/i.test(v.lang))||voiceList.find(v=>/^en/i.test(v.lang))||null;}
