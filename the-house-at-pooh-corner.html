@@ -29,6 +29,7 @@
  <div class="book-heading"><div class="eyebrow">OPHELIA’S OPEN BOOK</div><h1>The House at Pooh Corner</h1><p class="byline">A. A. Milne · 1928 · London, United Kingdom · Methuen &amp; Co.</p><p class="edition-note">Pooh, Piglet and Christopher Robin return for ten adventures in the Forest, welcoming a bouncy new friend named Tigger.</p></div>
  <figure id="story-figure" hidden><a href="public/art/the-house-at-pooh-corner-cover.webp" target="_blank" rel="noopener noreferrer" title="Enlarge cover"><img id="opening-art" src="public/art/the-house-at-pooh-corner-cover.webp" alt="Original watercolor cover for The House at Pooh Corner by A. A. Milne" loading="lazy" decoding="async"></a><figcaption>New cover illustration by Ophelia’s Open Book</figcaption></figure>
  <figure id="page-art" hidden><a href="public/art/the-house-at-pooh-corner-page-004.webp?v=2d8638e3" target="_blank" rel="noopener noreferrer" title="Enlarge illustration"><img src="public/art/the-house-at-pooh-corner-page-004.webp?v=2d8638e3" width="1536" height="1024" alt="Footprints in the snow lead to Piglet’s open door. A fire glows beside an empty chair." loading="lazy" decoding="async"></a><figcaption>Illustration · Ophelia’s Open Books</figcaption></figure>
+ <figure id="page-art-007" hidden><a href="public/art/the-house-at-pooh-corner-page-007.webp?v=4235cde7" target="_blank" rel="noopener noreferrer" title="Enlarge illustration"><img src="public/art/the-house-at-pooh-corner-page-007.webp?v=4235cde7" width="1536" height="1024" alt="Snow dusts Eeyore’s back as he raises a hoof to knock on Christopher Robin’s green door." loading="lazy" decoding="async"></a><figcaption>Illustration · Ophelia’s Open Books</figcaption></figure>
  <article class="content" id="content"><div class="chapter-row"><span id="chaptername" class="chapter"></span></div><div id="prose"><p>Preparing the text…</p></div><div id="poem-end" class="endmark" hidden>The End</div></article>
  <div class="footer-nav"><button type="button" id="prev2" disabled>← Previous page</button><span id="footcount">The House at Pooh Corner · Complete story</span><button type="button" id="next2" disabled>Next page →</button></div>
 </main>
@@ -267,6 +268,7 @@ function render(){if(!pages.length)return;const page=pages[state.page];
   $('poem-end').hidden=state.page!==pages.length-1;
  $('story-figure').hidden=state.page!==0;
  $('page-art').hidden=state.page!==3;
+ $('page-art-007').hidden=state.page!==6;
  $('pagecount').textContent='Page '+(state.page+1)+' of '+pages.length;$('footcount').textContent=page.sectionName;
  ['prev','prev2'].forEach(id=>$(id).disabled=state.page<=0);['next','next2'].forEach(id=>$(id).disabled=state.page>=pages.length-1);
  $('page').value=String(state.page);$('section').value=String(page.section);$('progressbar').style.width=((state.page+1)/pages.length*100).toFixed(2)+'%';
